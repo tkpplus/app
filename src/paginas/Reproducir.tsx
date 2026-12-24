@@ -83,16 +83,42 @@ function Sala({ v, n }: { v: Video; n: number }) {
   useEffect(() => { if (!aviso || fase !== 'viendo') return; const x = setTimeout(() => setAviso(false), 9000); return () => clearTimeout(x); }, [aviso, fase]);
   useEffect(() => { if (fase === 'fin' && repetir) otraVez(); });
 
-  // En pantalla completa los controles se recogen mientras el video corre. Vuelven con el teclado, al bajar el mouse o al pausar.
-  const guardable = llena && fase === 'viendo' && !ajustes && matchMedia('(hover: hover)').matches;
+  // En pantalla completa los controles se recogen mientras el video corre. Vuelven al mover el mouse, tocar, usar el teclado o pausar.
+  const escenario = useRef<HTMLDivElement>(null);
+  const consola = useRef<HTMLDivElement>(null);
+  const guardable = llena && fase === 'viendo' && !ajustes;
   useEffect(() => {
+    const el = escenario.current!;
     if (!guardable) { setQuieta(false); return; }
-    if (quieta) return;
-    let x = setTimeout(() => setQuieta(true), 3000);
-    const mover = () => { clearTimeout(x); x = setTimeout(() => setQuieta(true), 3000); };
-    window.addEventListener('pointermove', mover); window.addEventListener('keydown', mover);
-    return () => { clearTimeout(x); window.removeEventListener('pointermove', mover); window.removeEventListener('keydown', mover); };
+    // El reproductor de YouTube no avisa del mouse que pasa por encima. Antes de recoger se le quita un momento para ver si se mueve.
+    let x = 0, base: { x: number; y: number } | null = null, sonda = quieta;
+    const esperar = () => { clearTimeout(x); sonda = false; el.classList.remove('sonda'); x = window.setTimeout(() => { sonda = true; base = null; el.classList.add('sonda'); x = window.setTimeout(() => setQuieta(true), 400); }, 3000); };
+    const mover = (e: Event) => {
+      if (sonda && e.type === 'pointermove') {
+        // El navegador manda un movimiento falso cuando cambia lo que hay bajo un mouse quieto: solo cuenta si se desplazó.
+        const { clientX, clientY } = e as globalThis.PointerEvent;
+        base ??= { x: clientX, y: clientY };
+        if (Math.hypot(clientX - base.x, clientY - base.y) < 5) return;
+      }
+      if (quieta) setQuieta(false); else esperar();
+    };
+    if (!quieta) esperar();
+    const avisos = ['pointermove', 'pointerdown', 'keydown'];
+    avisos.forEach((n) => window.addEventListener(n, mover));
+    return () => { clearTimeout(x); el.classList.remove('sonda'); avisos.forEach((n) => window.removeEventListener(n, mover)); };
   }, [guardable, quieta]);
+  // Con los controles a la vista el video se encoge lo justo para que quepan debajo: nunca lo tapan.
+  useEffect(() => {
+    const el = escenario.current!, c = consola.current!;
+    if (!llena) return;
+    const medir = () => {
+      const alto = el.clientHeight, video = el.querySelector<HTMLElement>('.pantalla')!.offsetHeight, hueco = c.offsetHeight;
+      el.style.setProperty('--encoge', String(Math.min(1, (alto - hueco - 12) / video)));
+      el.style.setProperty('--sube', `${(-hueco) / 2}px`);
+    };
+    const o = new ResizeObserver(medir); o.observe(el); o.observe(c);
+    return () => o.disconnect();
+  }, [llena]);
 
   const asomar = (e: PointerEvent<HTMLInputElement>) => {
     if (e.pointerType === 'touch') return;
@@ -117,7 +143,7 @@ function Sala({ v, n }: { v: Video; n: number }) {
         <div className="aviso-vuelta" role="status">{aviso && <><span>Seguimos en {duracion(desde)}</span><button className="boton" onClick={() => { setAviso(false); otraVez(); }}><RotateCcw size={18} />Desde el inicio</button></>}</div>
       </div>
       <div className={`cine ${conLista && g.lista && !g.cine ? 'con-lista' : ''}`}>
-        <div className={`escenario ${v.corto ? 'vertical-v' : ''} ${quieta ? 'quieta' : ''}`}>
+        <div className={`escenario ${v.corto ? 'vertical-v' : ''} ${quieta ? 'quieta' : ''}`} ref={escenario}>
           <div className="pantalla">
             {(fase === 'cargando' || fase === 'error') && <img className="poster" src={imagenVideo(v, v.corto ? 'vertical' : 'grande')} alt="" />}
             <div ref={caja} title={v.titulo} />
@@ -127,7 +153,7 @@ function Sala({ v, n }: { v: Video; n: number }) {
             )}
             {fase === 'fin' && !repetir && <Final v={v} sig={sig} n={n} ruta={ruta} tope={peques ? 2 : 3} seguir={g.seguir} repetir={otraVez} />}
           </div>
-          <div className="consola" onPointerEnter={() => setQuieta(false)}>
+          <div className="consola" ref={consola}>
             <div className="linea"><span>{duracion(t)}</span>
               <span className="riel">
                 <input type="range" aria-label="Avance del video" min={0} max={Math.max(1, Math.floor(total))} value={Math.floor(t)} aria-valuetext={`${duracion(t)} de ${duracion(total)}`} onChange={(e) => ir(+e.target.value)}

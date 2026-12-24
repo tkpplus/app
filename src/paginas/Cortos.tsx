@@ -1,8 +1,8 @@
-import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BookOpen, Captions, Check, ChevronDown, ChevronUp, Pause, Play, Share2, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, ChevronUp, Play, Share2, Volume2, VolumeX } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { LIBROS, type Video, color, cortos, duracion, imagenVideo, parashot, videosDeParasha } from '../lib/datos';
+import { LIBROS, type Video, color, cortos, imagenVideo, parashot, videosDeParasha } from '../lib/datos';
 import { cambiarGustos, usarGustos } from '../lib/gustos';
 import { anotarAvance } from '../lib/perfil';
 import { usarYouTube } from '../lib/youtube';
@@ -48,7 +48,6 @@ function Tira({ lista }: { lista: Video[] }) {
 
 function Corto({ v, n, ultimo, activo, cerca, ir }: { v: Video; n: number; ultimo: boolean; activo: boolean; cerca: boolean; ir: (n: number) => void }) {
   const [mando, setMando] = useState<HTMLElement | null>(null);
-  const [barra, setBarra] = useState<HTMLElement | null>(null);
   const [copiado, setCopiado] = useState(false);
   const p = v.parasha ? parashot[v.parasha - 1] : null;
   const largo = p ? videosDeParasha(p.n).find((x) => !x.corto) : undefined;
@@ -70,9 +69,8 @@ function Corto({ v, n, ultimo, activo, cerca, ir }: { v: Video; n: number; ultim
       <div className="centro-corto">
         <div className="tele" style={tono(color(v.id))}>
           <img src={imagenVideo(v, 'vertical')} alt="" loading="lazy" />
-          {activo && <Activo v={v} mando={mando} barra={barra} alTerminar={() => (ultimo ? ir(0) : ir(n + 1))} />}
+          {activo && <Activo v={v} mando={mando} alTerminar={() => (ultimo ? ir(0) : ir(n + 1))} />}
         </div>
-        <div className="barra-corto" ref={setBarra} />
       </div>
       <div className="lado">
         <div className="mandos-corto" ref={setMando} />
@@ -87,26 +85,25 @@ function Corto({ v, n, ultimo, activo, cerca, ir }: { v: Video; n: number; ultim
   );
 }
 
-/** El corto que se está viendo. Sus controles se dibujan fuera del video, en los huecos que deja cada ficha. */
-function Activo({ v, mando, barra, alTerminar }: { v: Video; mando: HTMLElement | null; barra: HTMLElement | null; alTerminar: () => void }) {
+/** El corto que se está viendo, sin controles de video: se pausa tocándolo (o con espacio) y al terminar pasa al siguiente. Solo queda el sonido, junto a los demás botones. */
+function Activo({ v, mando, alTerminar }: { v: Video; mando: HTMLElement | null; alTerminar: () => void }) {
   const caja = useRef<HTMLDivElement>(null);
   const g = usarGustos();
   const callado = g.mudo || !g.volumen;
-  const { fase, andando, t, d, rep, ir, alternar } = usarYouTube(caja, v.id, 0, (a, b) => anotarAvance(v.id, a, b), (r) => { r.setVolume(g.volumen || 100); if (callado) r.mute(); else r.unMute(); }, !!v.cc && g.subtitulos);
+  const { fase, rep, alternar } = usarYouTube(caja, v.id, 0, (a, b) => anotarAvance(v.id, a, b), (r) => { r.setVolume(g.volumen || 100); if (callado) r.mute(); else r.unMute(); }, !!v.cc && g.subtitulos);
   const fin = useRef(alTerminar); fin.current = alTerminar;
   useEffect(() => { if (fase === 'fin') fin.current(); }, [fase]);
   const sonido = () => { if (callado) { rep.current?.unMute(); rep.current?.setVolume(g.volumen || 100); cambiarGustos({ mudo: false, volumen: g.volumen || 100 }); } else { rep.current?.mute(); cambiarGustos({ mudo: true }); } };
-  const total = d || v.seg;
+  const pausar = useRef(alternar); pausar.current = alternar;
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if ((e.key === ' ' && !document.activeElement?.matches('button, a')) || e.key.toLowerCase() === 'k') { e.preventDefault(); pausar.current(); } };
+    window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h);
+  }, []);
   return (
     <>
       <div ref={caja} title={v.titulo} />
       {fase === 'error' && <div className="final" role="alert"><p>Este corto no se pudo abrir. Pasa al siguiente.</p></div>}
-      {mando && createPortal(<>
-        <button className="icono principal" onClick={alternar} aria-label={andando ? 'Pausar' : 'Reproducir'}>{andando ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}</button>
-        <button className="icono" onClick={sonido} aria-label={callado ? 'Activar sonido' : 'Silenciar'}>{callado ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>
-        {v.cc && <button className="icono" aria-pressed={g.subtitulos} aria-label="Subtítulos" onClick={() => cambiarGustos({ subtitulos: !g.subtitulos })}><Captions size={23} /></button>}
-      </>, mando)}
-      {barra && createPortal(<input type="range" aria-label="Avance del corto" min={0} max={Math.max(1, Math.floor(total))} value={Math.floor(t)} aria-valuetext={`${duracion(t)} de ${duracion(total)}`} onChange={(e) => ir(+e.target.value)} style={{ '--pos': `${(t / total) * 100}%`, '--carga': '0%' } as CSSProperties} />, barra)}
+      {mando && createPortal(<button className="icono" onClick={sonido} aria-label={callado ? 'Activar sonido' : 'Silenciar'}>{callado ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>, mando)}
     </>
   );
 }

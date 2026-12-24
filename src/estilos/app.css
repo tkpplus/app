@@ -348,15 +348,19 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 
 /* Pantalla completa */
 .sala.llena .arriba, .sala.llena .despues, .sala.llena .pie, .sala.llena .episodios { display: none; }
-.sala.llena .cine { position: fixed; inset: 0; z-index: var(--z-barra); display: block; padding: 0; background: #000; }
-.sala.llena .escenario { width: 100%; height: 100%; display: flex; flex-direction: column; }
-.sala.llena .pantalla { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
-.sala.llena .consola { flex: none; padding: 8px var(--orilla) max(12px, env(safe-area-inset-bottom)); }
-/* Al recogerse queda la barra de avance: con acercar el mouse vuelve todo. */
-.sala.llena .quieta .consola { padding: 0; }
-.sala.llena .quieta .mandos-video, .sala.llena .quieta .linea > span:not(.riel) { display: none; }
-.sala.llena .quieta input[type=range] { height: 14px; }
-.sala.llena .quieta input[type=range]::-webkit-slider-thumb { opacity: 0; }
+/* El video ocupa toda la pantalla. Al salir los controles se encoge y sube; detrás queda la luz del propio video, nunca negro ni nada encima. */
+.sala.llena .halo { position: fixed; z-index: var(--z-barra); inset: 0; height: auto; mask-image: none; background: var(--fondo); opacity: 1; }
+.sala.llena .halo img { transform: scale(26); } .sala.llena .halo::after { background: linear-gradient(180deg, rgb(11 10 14 / .18) 55%, rgb(11 10 14 / .6)); }
+.sala.llena .cine { position: fixed; inset: 0; z-index: calc(var(--z-barra) + 1); display: block; padding: 0; }
+.sala.llena .escenario { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+.sala.llena .escenario .pantalla { width: min(100dvw, 100dvh * 16 / 9); aspect-ratio: 16/9; border-radius: 18px; box-shadow: 0 0 110px 10px rgb(0 0 0 / .4); transform: translateY(var(--sube, 0)) scale(var(--encoge, 1)); transition: transform 460ms var(--salida), border-radius 460ms; }
+.sala.llena .escenario.vertical-v .pantalla { width: min(100dvw, 100dvh * 9 / 16); aspect-ratio: 9/16; }
+.sala.llena .consola { position: absolute; inset: auto 0 0; max-height: calc(100dvh - 212px); overflow-y: auto; scrollbar-width: none; padding: 6px var(--orilla) max(12px, env(safe-area-inset-bottom)); transition: transform 460ms var(--salida), opacity 300ms, visibility 460ms; }
+.sala.llena .quieta { cursor: none; }
+.sala.llena .quieta .pantalla { transform: none; border-radius: 0; }
+.sala.llena .quieta .consola { transform: translateY(60%); opacity: 0; visibility: hidden; }
+.sala.llena :is(.quieta, .sonda) iframe { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sala.llena .escenario .pantalla, .sala.llena .consola { transition: none; } }
 
 .final { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: var(--e-3); padding: var(--e-4); text-align: center; background: var(--fondo); overflow-y: auto; }
 .final .proximo { width: clamp(120px, 34%, 300px); height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; }
@@ -383,25 +387,23 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .cortos-temas { position: fixed; z-index: 5; inset: var(--barra-alto) 0 auto; display: flex; gap: var(--e-2); padding: 6px var(--orilla); overflow-x: auto; scrollbar-width: none; }
 .cortos-temas .ficha { flex: none; background: rgb(11 10 14 / .5); } .cortos-temas .ficha:hover { background: rgb(11 10 14 / .8); } .cortos-temas .ficha[aria-pressed=true] { background: var(--hueso-0); }
 .cortos { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
-.cortos article { --alto: min(calc(100dvh - var(--barra-alto) - 118px), 900px); position: relative; isolation: isolate; overflow: hidden; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); align-content: center; padding: calc(var(--barra-alto) + 60px) var(--orilla) 12px; }
+.cortos article { --alto: min(calc(100dvh - var(--barra-alto) - 86px), 900px); position: relative; isolation: isolate; overflow: hidden; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); align-content: center; padding: calc(var(--barra-alto) + 60px) var(--orilla) 12px; }
 .cortos .velo { position: absolute; z-index: -1; inset: 0; background: var(--fondo); }
 .cortos .velo img { position: absolute; left: 50%; top: 50%; width: 160px; height: 110px; margin: -55px 0 0 -80px; object-fit: cover; filter: blur(9px) saturate(1.6) brightness(.6); transform: scale(17); }
 .cortos .velo::after { content: ''; position: absolute; inset: 0; background: rgb(11 10 14 / .45); }
 .cortos .tele { position: relative; height: var(--alto); aspect-ratio: 9/16; border-radius: var(--radio-g); overflow: hidden; background: var(--tono); box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8); }
 .cortos .tele > img { width: 100%; height: 100%; object-fit: cover; }
 .cortos .tele iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.barra-corto { display: flex; height: 32px; padding: 0 6px; }
-.cortos .datos { align-self: end; justify-self: end; max-width: 25rem; padding-bottom: 40px; display: grid; gap: var(--e-3); }
+.cortos .datos { align-self: end; justify-self: end; max-width: 25rem; padding-bottom: 8px; display: grid; gap: var(--e-3); }
 .cortos .datos h2 { font-size: var(--t-2xl); font-weight: 800; } .cortos .datos p { font-size: 1.125rem; } .cortos .datos .acciones { margin-top: var(--e-2); }
-.cortos .lado, .mandos-corto { display: grid; gap: var(--e-3); align-content: end; justify-items: start; } .cortos .lado { padding-bottom: 40px; position: relative; }
+.cortos .lado, .mandos-corto { display: grid; gap: var(--e-3); align-content: end; justify-items: start; } .cortos .lado { padding-bottom: 8px; position: relative; }
 .cortos .lado .icono { position: static; opacity: 1; background: rgb(11 10 14 / .5); width: 52px; height: 52px; } .cortos .lado .icono:hover { background: rgb(11 10 14 / .85); } .cortos .lado .icono:disabled { opacity: .35; }
-.cortos .lado .principal, .cortos .lado .principal:hover { background: var(--hueso-0); color: var(--tinta-0); }
-@media (max-width: 760px) {
-  .cortos article { --alto: min(calc(100dvh - var(--barra-alto) - 288px), calc((100vw - 92px) * 16 / 9)); grid-template-columns: minmax(0, 1fr) 52px; align-content: start; gap: 0 var(--e-3); padding-inline: 14px; }
+@media (max-width: 1000px) {
+  .cortos article { --alto: min(calc(100dvh - var(--barra-alto) - 260px), calc((100vw - 92px) * 16 / 9)); grid-template-columns: minmax(0, 1fr) 52px; align-content: start; gap: 0 var(--e-3); padding-inline: 14px; }
   .centro-corto { justify-self: center; }
-  .cortos .datos { grid-row: 2; grid-column: 1/-1; justify-self: start; max-width: none; width: 100%; padding: 4px 0 0; gap: 4px; }
+  .cortos .datos { grid-row: 2; grid-column: 1/-1; justify-self: start; max-width: none; width: 100%; padding: 12px 0 0; gap: 4px; }
   .cortos .datos h2 { font-size: var(--t-l); } .cortos .datos p { display: none; } .cortos .datos .acciones { flex-wrap: nowrap; gap: 8px; } .cortos .datos .boton { min-height: 44px; padding: 0 13px; font-size: var(--t-s); min-width: 0; gap: 7px; }
-  .cortos .lado, .mandos-corto { gap: 6px; } .cortos .lado { padding-bottom: 32px; } .cortos .lado .icono { width: 46px; height: 46px; }
+  .cortos .lado, .mandos-corto { gap: 6px; } .cortos .lado { padding-bottom: 0; } .cortos .lado .icono { width: 46px; height: 46px; }
 }
 
 /* ---------- Jugar ---------- */

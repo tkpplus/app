@@ -51,6 +51,7 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 - El calendario de parashot y fiestas (`src/data/calendario.json`) sigue el orden de la diáspora y termina en 2032.
 - **Perfiles.** «Familia» muestra todo. «Peques» abre con amigos, juegos y cuentos, lee la versión corta, pregunta antes de seguir después de dos videos y quita los enlaces a otros sitios en el pie y en las lecturas.
 - **Subtítulos.** El botón sale en los videos con `"cc": true` en `videos.json`, los que tienen subtítulos en español subidos por el canal. `npm run video` lo detecta al agregar uno nuevo. Si se suben a un video que ya estaba, hay que poner esa línea a mano.
+- **Pantalla completa.** El video ocupa toda la pantalla y los controles salen al mover el mouse o tocar: el video se encoge para dejarles lugar sobre su propia luz de fondo. YouTube no permite poner nada encima de su reproductor.
 - **Reproductor.** T es modo cine, F pantalla completa, C subtítulos. Los ajustes muestran los demás atajos.
 - **Entrada.** Se ve una vez por visita al abrir el inicio. No sale en enlaces directos ni si el aparato pide menos movimiento. Cuadritos que arman las letras, una gota de vidrio y la pantalla que se abre; sin personajes.
 - **Parashá completa.** `/aprender/parasha/N` reúne episodio, cuento, micro midrashim y corto. Al abrir cualquiera desde ahí (`/reproducir/ID?parasha=N`) los demás siguen solos. El orden de los relatos es el campo `orden` de cada video y las reglas viven en `src/lib/parasha.ts`.
