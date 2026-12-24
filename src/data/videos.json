@@ -1,0 +1,2194 @@
+[
+ {
+  "id": "8QRqldeFeRE",
+  "titulo": "Ki Tavó Completa",
+  "desc": "Las cinco historias de Ki Tavó en un solo episodio: un hilo rojo, una antorcha en la oscuridad, doce piedras enormes, dos montañas y el secreto de dar con alegría.",
+  "seg": 353,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 50,
+  "fiesta": null,
+  "corto": false,
+  "orden": 0,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "ya9k0qbBAGY",
+  "titulo": "El Cumpleaños del Mundo",
+  "desc": "¿Qué pasó el sexto día de la creación? Avraham cuenta por qué Rosh Hashaná es el cumpleaños de Adam y Javá, y el día en que fueron juzgados y perdonados por primera vez.",
+  "seg": 273,
+  "serie": "relatos-avraham",
+  "otras": [
+   "rosh-hashana"
+  ],
+  "parasha": null,
+  "fiesta": "rosh-hashana",
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false
+ },
+ {
+  "id": "7QysHcE-oXc",
+  "titulo": "El Llanto Compartido",
+  "desc": "Una niña se lastima y su mamá, que la oye desde lejos, también llora. Un Midrash de Vaielaj para los días tristes: Hashem nos acompaña y nunca estamos solos.",
+  "seg": 80,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 52,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "dm2MUfgzDqk",
+  "titulo": "La Espada del Rey",
+  "desc": "Alguien le regala al rey una espada llena de diamantes, y el rey lo echa con ella. Moshé sintió algo parecido, hasta que descubrió la sorpresa que había detrás.",
+  "seg": 79,
+  "serie": "relatos-avraham",
+  "otras": [],
+  "parasha": 52,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "wTbLKrP-bGw",
+  "titulo": "El Árbol que Caminó",
+  "desc": "En plena discusión de los Sabios, un árbol camina y las paredes se doblan. Rabí Iehoshua responde con una idea que hace sonreír a todos: la Torá no está en el cielo.",
+  "seg": 81,
+  "serie": "relatos-avraham",
+  "otras": [],
+  "parasha": 51,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "LZTK1FxEbR4",
+  "titulo": "La Telaraña y la Cuerda",
+  "desc": "«Es solo una mentirita». Esa vocecita empieza delgada como una telaraña y termina gruesa como una cuerda. Avraham enseña cómo cortarla desde el primer día.",
+  "seg": 60,
+  "serie": "relatos-avraham",
+  "otras": [],
+  "parasha": 51,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham",
+   "benny"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "B-AtExlw9SM",
+  "titulo": "El Arquero y el Techo Fuerte",
+  "desc": "Un arquero lanza flecha tras flecha contra un techo muy fuerte, hasta quedarse sin ninguna. ¿Y el techo? Moshé usa esta historia para tranquilizar a un pueblo asustado.",
+  "seg": 81,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 51,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "-pTIAA1UqLM",
+  "titulo": "La Gran Reunión",
+  "desc": "Cada siete años el rey leía la Torá delante de todo el pueblo, y hasta los bebés tenían que ir. ¿Para qué, si todavía no entienden? Los Sabios tienen la respuesta.",
+  "seg": 80,
+  "serie": "relatos-avraham",
+  "otras": [
+   "sucot"
+  ],
+  "parasha": 52,
+  "fiesta": "sucot",
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "QJEG0Ji8QeU",
+  "titulo": "Las Doce Piedras Gigantes",
+  "desc": "¿Dónde escribirías un mensaje para que lo lea todo el planeta? Antes de entrar a la Tierra de Israel, el pueblo levantó doce piedras gigantes con la Torá en setenta idiomas.",
+  "seg": 71,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 50,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "bfLjZQ7HScs",
+  "titulo": "El Secreto de las Puertas",
+  "desc": "Dicen que antes las frutas tenían un sabor mil veces más dulce. Unos granjeros, una puerta grande y una puerta trasera explican qué cambió: la alegría de dar.",
+  "seg": 84,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 50,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "mBa6cyrD9Pw",
+  "titulo": "Los Dos Montes",
+  "desc": "Las tribus se reparten entre dos montañas, Guerizim y Eival, y todo Israel responde a una sola voz. Así se hace una promesa que incluye a cada uno.",
+  "seg": 72,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 50,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "IlyGp-cZCjA",
+  "titulo": "El Ciego y la Antorcha",
+  "desc": "Rabí Iosé se cruza de noche con un hombre ciego que lleva una antorcha encendida. ¿Para qué quiere luz? Su respuesta enseña cuánto nos necesitamos.",
+  "seg": 65,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 50,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "G1zNMcc9jAA",
+  "titulo": "El Misterio del Hilo Rojo",
+  "desc": "Un granjero cuida su campo durante meses y, cuando sale la primera fruta, le ata un hilo rojo en lugar de comérsela. Así empieza la fiesta de los bikurim.",
+  "seg": 61,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 50,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "8rAPAkIKRHE",
+  "titulo": "Bereshit",
+  "desc": "El principio de todo: seis días de creación, el primer Shabat y la historia de Adam y Javá.",
+  "seg": 574,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 1,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "yosef",
+   "keter"
+  ],
+  "vistas": 358,
+  "fecha": "2021-10-03",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "bUu2W_fGqo8",
+  "titulo": "Bereshit con el Doc",
+  "desc": "El Doc repasa la primera parashá de la Torá: cómo Hashem creó el mundo en seis días y descansó en el séptimo.",
+  "seg": 359,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 1,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 161,
+  "fecha": "2021-10-17",
+  "proximo": false
+ },
+ {
+  "id": "sMd0opDs2Ss",
+  "titulo": "Nóaj",
+  "desc": "Nóaj construye un arca enorme, sube con su familia y con los animales, y espera a que pasen las aguas. Al final, un arcoíris en señal de paz.",
+  "seg": 769,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 2,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "yosef",
+   "keter"
+  ],
+  "vistas": 244,
+  "fecha": "2021-10-25",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "6YoVDp5Jeqs",
+  "titulo": "Nóaj con el Doc",
+  "desc": "¿De qué trata la parashá Nóaj? El Doc la resume: el arca, el diluvio y la promesa del arcoíris.",
+  "seg": 417,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 2,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 117,
+  "fecha": "2021-11-02",
+  "proximo": false
+ },
+ {
+  "id": "ve0VT8f00fY",
+  "titulo": "Lej Lejá",
+  "desc": "Avraham deja su casa y se pone en camino hacia una tierra que todavía no conoce, solo porque Hashem se lo pidió.",
+  "seg": 797,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 3,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "yosef",
+   "keter",
+   "aharon"
+  ],
+  "vistas": 244,
+  "fecha": "2022-02-14",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "--Z6J-rIgrk",
+  "titulo": "Vaierá",
+  "desc": "Hace muchísimo calor y Avraham espera invitados en la puerta de su tienda. Llegan tres, que en realidad son ángeles y traen una gran noticia.",
+  "seg": 425,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 4,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "yosef",
+   "keter"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false
+ },
+ {
+  "id": "zkBk1z0u5-Q",
+  "titulo": "Jaié Sará",
+  "desc": "Eliezer viaja a buscar esposa para Itzjak. Junto a un pozo conoce a Rivká, que le da agua a él y también a todos sus camellos.",
+  "seg": 359,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 5,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "aharon",
+   "avraham"
+  ],
+  "vistas": 230,
+  "fecha": "2023-11-10",
+  "proximo": false
+ },
+ {
+  "id": "5GJFMWdIGbo",
+  "titulo": "Toldot",
+  "desc": "Yaakov y Esav son mellizos y no se parecen en nada. Un guiso de lentejas, una bendición y una familia que tiene que aprender a entenderse.",
+  "seg": 323,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 6,
+  "fiesta": null,
+  "corto": false,
+  "orden": 6,
+  "quien": [
+   "aharon",
+   "ezra"
+  ],
+  "vistas": 272,
+  "fecha": "2023-11-18",
+  "proximo": false
+ },
+ {
+  "id": "biWskHeVKpU",
+  "titulo": "Vaietzé",
+  "desc": "El Doc y el Poli siguen a Yaakov en su viaje a Jarán: el sueño de la escalera, el encuentro con Rajel y los engaños de Labán.",
+  "seg": 434,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 7,
+  "fiesta": null,
+  "corto": false,
+  "orden": 7,
+  "quien": [
+   "avraham",
+   "ezra"
+  ],
+  "vistas": 170,
+  "fecha": "2023-11-25",
+  "proximo": false
+ },
+ {
+  "id": "GOfB9q9vb_8",
+  "titulo": "Vaishlaj",
+  "desc": "Yaakov vuelve a casa y tiene que encontrarse con su hermano Esav. Antes de ese abrazo hay miedo, regalos y una lucha que dura toda la noche.",
+  "seg": 326,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 8,
+  "fiesta": null,
+  "corto": false,
+  "orden": 8,
+  "quien": [
+   "avraham",
+   "yosef"
+  ],
+  "vistas": 232,
+  "fecha": "2023-12-02",
+  "proximo": false
+ },
+ {
+  "id": "LeF_n_OXbNo",
+  "titulo": "Vaieshev",
+  "desc": "Yosef recibe una túnica de colores y cuenta sus sueños. Los celos de sus hermanos lo llevan muy lejos de casa, hasta Egipto.",
+  "seg": 288,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 9,
+  "fiesta": null,
+  "corto": false,
+  "orden": 9,
+  "quien": [
+   "avraham",
+   "yosef",
+   "aharon"
+  ],
+  "vistas": 178,
+  "fecha": "2023-12-09",
+  "proximo": false
+ },
+ {
+  "id": "C3NQV3plamY",
+  "titulo": "Miketz",
+  "desc": "Keter y el Doc cuentan cómo Yosef pasa de la cárcel al palacio. Sus hermanos llegan a comprar comida, y una copa aparece en la bolsa de Biniamín.",
+  "seg": 360,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 10,
+  "fiesta": null,
+  "corto": false,
+  "orden": 10,
+  "quien": [
+   "avraham",
+   "keter"
+  ],
+  "vistas": 155,
+  "fecha": "2023-12-21",
+  "proximo": false
+ },
+ {
+  "id": "VfLg8ivtdFU",
+  "titulo": "Vaigash",
+  "desc": "Yehudá da un paso al frente por su hermano menor y Yosef ya no puede callar más: «¡Yo soy Yosef!». Ezra y Keter cuentan el reencuentro.",
+  "seg": 238,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 11,
+  "fiesta": null,
+  "corto": false,
+  "orden": 11,
+  "quien": [
+   "keter",
+   "ezra"
+  ],
+  "vistas": 161,
+  "fecha": "2023-12-22",
+  "proximo": false
+ },
+ {
+  "id": "WsR2TAyVZoY",
+  "titulo": "Vaiejí",
+  "desc": "El final del libro de Bereshit. Yaakov bendice a sus nietos Efraín y Menashé, y después a cada uno de sus hijos.",
+  "seg": 302,
+  "serie": "bereshit",
+  "otras": [],
+  "parasha": 12,
+  "fiesta": null,
+  "corto": false,
+  "orden": 12,
+  "quien": [
+   "ezra",
+   "aharon"
+  ],
+  "vistas": 186,
+  "fecha": "2023-12-29",
+  "proximo": false
+ },
+ {
+  "id": "wWVrrqyVRls",
+  "titulo": "Shemot",
+  "desc": "Un bebé en una canasta sobre el Nilo y una zarza que arde sin quemarse. El Chef y el Doc cuentan cómo empieza la historia de Moshé.",
+  "seg": 512,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 13,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "aharon",
+   "avraham"
+  ],
+  "vistas": 405,
+  "fecha": "2024-01-06",
+  "proximo": false
+ },
+ {
+  "id": "r7fX55dNlqc",
+  "titulo": "Vaerá",
+  "desc": "«¡Deja ir a mi pueblo!». El Faraón dice que no, y llegan las primeras siete plagas, de la sangre en el río al granizo con fuego.",
+  "seg": 516,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 14,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "ezra",
+   "avraham"
+  ],
+  "vistas": 221,
+  "fecha": "2024-02-03",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "FAgIYC7KhpU",
+  "titulo": "Bo",
+  "desc": "Las últimas plagas, el primer Pésaj y una noche en la que nadie duerme: el pueblo de Israel sale de Egipto.",
+  "seg": 758,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 15,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham",
+   "ezra",
+   "yosef",
+   "keter",
+   "benny"
+  ],
+  "vistas": 236,
+  "fecha": "2024-02-18",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "AwKQLzKyW5s",
+  "titulo": "Beshalaj",
+  "desc": "El mar por delante y el ejército del Faraón por detrás. Las aguas se abren, el pueblo cruza en seco y del otro lado empieza a cantar.",
+  "seg": 687,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 16,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "ezra",
+   "aharon",
+   "benny"
+  ],
+  "vistas": 230,
+  "fecha": "2024-03-29",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "sHnaggaoroY",
+  "titulo": "Itró",
+  "desc": "Itró le da a Moshé un consejo muy útil. Después, truenos, relámpagos y el sonido del shofar: en el Monte Sinaí se entrega la Torá.",
+  "seg": 683,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 17,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "ezra",
+   "avraham",
+   "benny",
+   "yosef"
+  ],
+  "vistas": 261,
+  "fecha": "2024-04-03",
+  "proximo": false
+ },
+ {
+  "id": "8UBu-rCS5sA",
+  "titulo": "Mishpatim",
+  "desc": "¿Cómo se trata a quien trabaja contigo? ¿Y a quien está solo? Las leyes de Mishpatim enseñan a ser justos y buenos en las cosas de todos los días.",
+  "seg": 518,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 18,
+  "fiesta": null,
+  "corto": false,
+  "orden": 6,
+  "quien": [
+   "yosef",
+   "benny"
+  ],
+  "vistas": 205,
+  "fecha": "2024-04-03",
+  "proximo": false
+ },
+ {
+  "id": "VdY9Giv2laY",
+  "titulo": "Terumá",
+  "desc": "Oro, plata, telas de colores y madera de acacia: cada uno trae lo que le nace del corazón para construir el Mishkán.",
+  "seg": 358,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 19,
+  "fiesta": null,
+  "corto": false,
+  "orden": 7,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 138,
+  "fecha": "2024-04-03",
+  "proximo": false
+ },
+ {
+  "id": "g2akTy5BB0Q",
+  "titulo": "Tetzavé",
+  "desc": "El aceite puro de la Menorá y las ropas de los kohanim, con su pectoral de doce piedras, una por cada tribu.",
+  "seg": 381,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 20,
+  "fiesta": null,
+  "corto": false,
+  "orden": 8,
+  "quien": [
+   "benny",
+   "avraham"
+  ],
+  "vistas": 209,
+  "fecha": "2024-04-03",
+  "proximo": false
+ },
+ {
+  "id": "Bd4lU_MYILU",
+  "titulo": "Ki Tisá",
+  "desc": "Moshé tarda en bajar de la montaña y el pueblo construye un becerro de oro. Una historia sobre equivocarse, pedir perdón y volver a empezar.",
+  "seg": 439,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 21,
+  "fiesta": null,
+  "corto": false,
+  "orden": 9,
+  "quien": [
+   "benny",
+   "ezra"
+  ],
+  "vistas": 130,
+  "fecha": "2024-04-03",
+  "proximo": false
+ },
+ {
+  "id": "DfeuzcRBfto",
+  "titulo": "Vayakel",
+  "desc": "El Doc cuenta cómo todo el pueblo trajo materiales y talento para el Mishkán, y dio tanto que Moshé tuvo que decir «¡basta!».",
+  "seg": 360,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 22,
+  "fiesta": null,
+  "corto": false,
+  "orden": 10,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 231,
+  "fecha": "2024-04-07",
+  "proximo": false
+ },
+ {
+  "id": "yk8hXQzolOM",
+  "titulo": "Pekudéi",
+  "desc": "Con Keter llega el gran día: se hacen las cuentas, se arma el Mishkán pieza por pieza y la Nube de Gloria lo llena.",
+  "seg": 282,
+  "serie": "shemot",
+  "otras": [],
+  "parasha": 23,
+  "fiesta": null,
+  "corto": false,
+  "orden": 11,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 208,
+  "fecha": "2024-04-08",
+  "proximo": false
+ },
+ {
+  "id": "NwwUrSSDRvQ",
+  "titulo": "Vaikrá",
+  "desc": "Empieza el tercer libro de la Torá. Hashem llama a Moshé y le enseña sobre las ofrendas, donde lo que más vale es el corazón de quien las trae.",
+  "seg": 329,
+  "serie": "vaikra",
+  "otras": [],
+  "parasha": 24,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "yosef",
+   "avraham"
+  ],
+  "vistas": 216,
+  "fecha": "2024-04-14",
+  "proximo": false
+ },
+ {
+  "id": "1mDsNbou-Eg",
+  "titulo": "Tzav",
+  "desc": "Un fuego que no debe apagarse nunca, ni de día ni de noche. El trabajo de Aharón y sus hijos en el Santuario.",
+  "seg": 366,
+  "serie": "vaikra",
+  "otras": [],
+  "parasha": 25,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "aharon",
+   "ezra",
+   "keter"
+  ],
+  "vistas": 247,
+  "fecha": "2024-04-18",
+  "proximo": false
+ },
+ {
+  "id": "9Nhcw27C7fU",
+  "titulo": "Sheminí",
+  "desc": "El Doc y el Poli llegan al octavo día de la inauguración: lo que ocurrió con Nadav y Avihú, y qué animales son kasher.",
+  "seg": 412,
+  "serie": "vaikra",
+  "otras": [],
+  "parasha": 26,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "ezra",
+   "avraham",
+   "yosef"
+  ],
+  "vistas": 881,
+  "fecha": "2024-05-25",
+  "proximo": false
+ },
+ {
+  "id": "cUGfwEKJB_w",
+  "titulo": "Tazría-Metzorá",
+  "desc": "Benny y sus amigos descubren cuánto pesan las palabras: qué era la tzaráat, por qué había que salir del campamento y qué tiene que ver con hablar mal de otros.",
+  "seg": 615,
+  "serie": "vaikra",
+  "otras": [],
+  "parasha": 27,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "keter",
+   "benny",
+   "avraham",
+   "aharon"
+  ],
+  "vistas": 331,
+  "fecha": "2024-08-21",
+  "proximo": false
+ },
+ {
+  "id": "-ORflM1R4H4",
+  "titulo": "Tazría",
+  "desc": "Benny cuenta qué pasa cuando nace un bebé y cómo el Cohén revisaba la tzaráat.",
+  "seg": 292,
+  "serie": "vaikra",
+  "otras": [],
+  "parasha": 27,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "keter",
+   "benny"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "7LN0uQYABmU",
+  "titulo": "Metzorá",
+  "desc": "Aharón y el Doc explican cómo se purificaba quien había tenido tzaráat, y qué se hacía cuando la mancha aparecía en una casa.",
+  "seg": 456,
+  "serie": "vaikra",
+  "otras": [],
+  "parasha": 28,
+  "fiesta": null,
+  "corto": false,
+  "orden": 6,
+  "quien": [
+   "avraham",
+   "aharon"
+  ],
+  "vistas": 131,
+  "fecha": "2024-08-19",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "1XCQgq6Eouo",
+  "titulo": "Shabat HaJódesh",
+  "desc": "¿Por qué Nisán es el primer mes? El Shabat que anuncia que Pésaj está por llegar.",
+  "seg": 79,
+  "serie": "especiales",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": true,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 193,
+  "fecha": "2025-04-03",
+  "proximo": false
+ },
+ {
+  "id": "ZwxOaHvYZ1Y",
+  "titulo": "Shabat Pará",
+  "desc": "Qué significa Shabat Pará, uno de los Shabatot especiales antes de Pésaj.",
+  "seg": 88,
+  "serie": "especiales",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": true,
+  "orden": 3,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 143,
+  "fecha": "2025-03-21",
+  "proximo": false
+ },
+ {
+  "id": "hccDm7RF-Ls",
+  "titulo": "Shabat Shekalim",
+  "desc": "Qué es Shabat Shekalim y por qué tiene una lectura especial.",
+  "seg": 130,
+  "serie": "especiales",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": true,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 95,
+  "fecha": "2025-03-01",
+  "proximo": false
+ },
+ {
+  "id": "Yja7jteJ3d4",
+  "titulo": "Shabat Zajor",
+  "desc": "El Shabat de recordar, y lo que tiene que ver con Purim.",
+  "seg": 70,
+  "serie": "especiales",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": true,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 85,
+  "fecha": "2025-03-07",
+  "proximo": false
+ },
+ {
+  "id": "5wE1ZTeTOIU",
+  "titulo": "¡La Chispa de Janucá!",
+  "desc": "Keter, Avraham, Yosef, Ezra y Aharón celebran Janucá juntos: encienden la janukiá, comparten sufganiot y cuentan la historia de la fiesta.",
+  "seg": 670,
+  "serie": "januca",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "januca",
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham",
+   "keter",
+   "yosef",
+   "aharon",
+   "ezra"
+  ],
+  "vistas": 571,
+  "fecha": "2023-12-08",
+  "proximo": false
+ },
+ {
+  "id": "vS3C7F1Okm4",
+  "titulo": "Benny Has a Little Dreidel",
+  "desc": "Benny canta y hace girar su dreidel. Una canción de Janucá en inglés para toda la familia.",
+  "seg": 125,
+  "serie": "januca",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "januca",
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "benny",
+   "keter",
+   "yosef",
+   "avraham",
+   "aharon",
+   "ezra"
+  ],
+  "vistas": 200,
+  "fecha": "2025-01-01",
+  "proximo": false
+ },
+ {
+  "id": "rP9CG-5NV1o",
+  "titulo": "El Milagroso Aceite de Janucá",
+  "desc": "La historia del aceite de Janucá, el milagro que recordamos al encender la janukiá.",
+  "seg": 77,
+  "serie": "januca",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "januca",
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham",
+   "keter",
+   "yosef",
+   "aharon",
+   "ezra"
+  ],
+  "vistas": 4,
+  "fecha": "2025-12-15",
+  "proximo": false
+ },
+ {
+  "id": "Defyt5gOBQo",
+  "titulo": "Hagadá, Puppets y Matzá",
+  "desc": "¿Por qué esta noche es diferente? Yosef y sus amigos viajan de Egipto a la libertad en un especial de Pésaj con canciones, preguntas y mucha matzá.",
+  "seg": 1234,
+  "serie": "pesaj",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "yosef",
+   "keter",
+   "benny",
+   "avraham",
+   "aharon",
+   "ezra"
+  ],
+  "vistas": 3051,
+  "fecha": "2025-04-12",
+  "proximo": false
+ },
+ {
+  "id": "NeQJdLIVj0A",
+  "titulo": "¿Qué es la matzá?",
+  "desc": "Un pan sin leudar, hecho con prisa la mañana de la salida de Egipto. Qué es la matzá y por qué la comemos en Pésaj.",
+  "seg": 375,
+  "serie": "pesaj",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 326,
+  "fecha": "2021-04-03",
+  "proximo": false
+ },
+ {
+  "id": "ndf9CmDBHWY",
+  "titulo": "Yosef y el Shabat",
+  "desc": "En Shabat no se trabaja, así que Yosef se apura para tener todo listo a tiempo.",
+  "seg": 369,
+  "serie": "shabat",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "shabat",
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 378,
+  "fecha": "2021-08-27",
+  "proximo": false
+ },
+ {
+  "id": "uQdfLlJ98IQ",
+  "titulo": "Tesoros de Pureza",
+  "desc": "Una reina pierde sus joyas en una ciudad lejana. Rabí Shmuel bar Susrati las encuentra. ¿Las devolverá a tiempo?",
+  "seg": 185,
+  "serie": "cuentos-tradicion",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 615,
+  "fecha": "2023-11-20",
+  "proximo": false
+ },
+ {
+  "id": "pIgwPuIPzPQ",
+  "titulo": "David, el Buen Pastor",
+  "desc": "Antes de ser rey, David cuidaba ovejas, tanto a las grandes como a las pequeñas. Por eso fue elegido para guiar al pueblo de Israel.",
+  "seg": 235,
+  "serie": "cuentos-tradicion",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "aharon"
+  ],
+  "vistas": 297,
+  "fecha": "2023-11-01",
+  "proximo": false
+ },
+ {
+  "id": "ntU9gSXIU9w",
+  "titulo": "Todo es para bien",
+  "desc": "A Rabí Akiva todo parece salirle mal. Después descubre por qué él siempre decía que todo es para bien.",
+  "seg": 280,
+  "serie": "cuentos-tradicion",
+  "otras": [],
+  "parasha": null,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 244,
+  "fecha": "2023-12-18",
+  "proximo": false
+ },
+ {
+  "id": "nvzRK0GQZgk",
+  "titulo": "Un viaje a París",
+  "desc": "El Rebe Maharash deja su ciudad y viaja a un hotel de lujo en París. Nadie entiende por qué, hasta que se sabe a quién fue a buscar.",
+  "seg": 307,
+  "serie": "cuentos-perasha",
+  "otras": [],
+  "parasha": 13,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 973,
+  "fecha": "2026-01-09",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "h10wQ1V3yt0",
+  "titulo": "Pies congelados",
+  "desc": "Un soldado pasa una noche helada, y de ella sale una lección sobre el fuego que cada uno lleva dentro. Lo narra Keter.",
+  "seg": 346,
+  "serie": "cuentos-perasha",
+  "otras": [],
+  "parasha": 29,
+  "fiesta": null,
+  "corto": false,
+  "orden": 6,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 913,
+  "fecha": "2026-01-01",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "NLB8leKLO4k",
+  "titulo": "La mitzvá del caballo",
+  "desc": "Un hombre ahorra todo el año para comprar el etrog más hermoso. En el camino encuentra a alguien que llora junto a su caballo, y tiene que elegir.",
+  "seg": 346,
+  "serie": "cuentos-perasha",
+  "otras": [],
+  "parasha": 12,
+  "fiesta": null,
+  "corto": false,
+  "orden": 12,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 840,
+  "fecha": "2026-01-02",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "MIhXjY5Fo7c",
+  "titulo": "Calor para todos",
+  "desc": "Cuando hace frío puedes ponerte un abrigo o encender una fogata. Con esa enseñanza del Kotzker Rebe, Keter mira de otra manera la historia de Nóaj.",
+  "seg": 261,
+  "serie": "cuentos-perasha",
+  "otras": [],
+  "parasha": 2,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 430,
+  "fecha": "2026-01-08",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "cqd6YZU86nM",
+  "titulo": "Estropear las cosas sagradas",
+  "desc": "Rabí Levi Yitzjak de Berditchev va a dirigir el rezo, pero algo lo detiene: una voz que también quiere ser el jazán. Un cuento sobre el orgullo y la intención.",
+  "seg": 367,
+  "serie": "cuentos-perasha",
+  "otras": [],
+  "parasha": 1,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 430,
+  "fecha": "2026-01-08",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "3lTeYVz-rvU",
+  "titulo": "Un experto",
+  "desc": "Un mercader le muestra al Rebe de Lubavitch su diamante más valioso, y la respuesta lo deja sin palabras. Para ver lo mejor de cada persona hay que ser un experto.",
+  "seg": 315,
+  "serie": "cuentos-perasha",
+  "otras": [
+   "vaikra"
+  ],
+  "parasha": 30,
+  "fiesta": null,
+  "corto": false,
+  "orden": 7,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false
+ },
+ {
+  "id": "0Fx9rKWegsc",
+  "titulo": "La batalla más difícil",
+  "desc": "Un ejército vuelve victorioso y un anciano sabio le revela que falta la batalla más difícil. Un cuento de Pésaj sobre la libertad que se gana por dentro.",
+  "seg": 284,
+  "serie": "cuentos-jag",
+  "otras": [
+   "pesaj"
+  ],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 221,
+  "fecha": "2026-04-01",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "aTa3lcWLwQ0",
+  "titulo": "Paréj o Pe-Raj",
+  "desc": "La esclavitud en Egipto no empezó con látigos, sino con monedas de oro y palabras dulces. El comienzo de la historia, con secretos que casi nunca se cuentan.",
+  "seg": 429,
+  "serie": "sipurei-pesaj",
+  "otras": [
+   "pesaj"
+  ],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 218,
+  "fecha": "2026-04-02",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "EuWL4xrCQy0",
+  "titulo": "Coincidencia o Hashgajá",
+  "desc": "La pequeña Miriam le da una lección a su papá. Nace Moshé, la casa se llena de luz y el Nilo guarda una sorpresa para Bityá, la hija del Faraón.",
+  "seg": 325,
+  "serie": "sipurei-pesaj",
+  "otras": [
+   "pesaj"
+  ],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 120,
+  "fecha": "2026-04-03",
+  "proximo": false
+ },
+ {
+  "id": "FnzQmTU-2jU",
+  "titulo": "¿Juego o Augurio?",
+  "desc": "El bebé Moshé juega con la corona del Faraón y los brujos se asustan. Le ponen delante una joya y un carbón encendido. ¿Cuál va a elegir?",
+  "seg": 165,
+  "serie": "sipurei-pesaj",
+  "otras": [
+   "pesaj"
+  ],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 104,
+  "fecha": "2026-04-04",
+  "proximo": false
+ },
+ {
+  "id": "RzqvBDyrt2g",
+  "titulo": "¿Gezerá o Nes?",
+  "desc": "Moshé sale del palacio, defiende a un judío y alguien lo delata. El Faraón ordena su castigo, y entonces ocurre un milagro que lo ayuda a escapar.",
+  "seg": 170,
+  "serie": "sipurei-pesaj",
+  "otras": [
+   "pesaj"
+  ],
+  "parasha": null,
+  "fiesta": "pesaj",
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 71,
+  "fecha": "2026-04-09",
+  "proximo": false,
+  "cc": true
+ },
+ {
+  "id": "XCP6sLsrT6Q",
+  "titulo": "Bereshit en un minuto",
+  "desc": "La creación del mundo, de la primera luz al primer Shabat.",
+  "seg": 59,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 1,
+  "fiesta": null,
+  "corto": true,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 367,
+  "fecha": "2023-07-25",
+  "proximo": false
+ },
+ {
+  "id": "oLAULPrPEj8",
+  "titulo": "Nóaj en un minuto",
+  "desc": "El arca, el diluvio y el arcoíris.",
+  "seg": 59,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 2,
+  "fiesta": null,
+  "corto": true,
+  "orden": 2,
+  "quien": [
+   "aharon"
+  ],
+  "vistas": 553,
+  "fecha": "2023-07-25",
+  "proximo": false
+ },
+ {
+  "id": "hh4ppg7E5yI",
+  "titulo": "Lej Lejá en un minuto",
+  "desc": "Avraham deja su casa y viaja a la tierra que Hashem le mostrará.",
+  "seg": 60,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 3,
+  "fiesta": null,
+  "corto": true,
+  "orden": 3,
+  "quien": [
+   "ezra"
+  ],
+  "vistas": 1003,
+  "fecha": "2023-07-26",
+  "proximo": false
+ },
+ {
+  "id": "oGBrpfV6Wug",
+  "titulo": "Vaierá en un minuto",
+  "desc": "Tres visitantes llegan a la tienda de Avraham con la noticia del nacimiento de Itzjak.",
+  "seg": 60,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 4,
+  "fiesta": null,
+  "corto": true,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 429,
+  "fecha": "2023-07-26",
+  "proximo": false
+ },
+ {
+  "id": "msarrAETqGI",
+  "titulo": "Jaié Sará en un minuto",
+  "desc": "Eliezer busca esposa para Itzjak y encuentra la bondad de Rivká.",
+  "seg": 59,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 5,
+  "fiesta": null,
+  "corto": true,
+  "orden": 5,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 387,
+  "fecha": "2023-07-26",
+  "proximo": false
+ },
+ {
+  "id": "-wxWR4UiXXI",
+  "titulo": "Toldot en un minuto",
+  "desc": "Yaakov y Esav, dos hermanos muy distintos.",
+  "seg": 59,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 6,
+  "fiesta": null,
+  "corto": true,
+  "orden": 6,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": false
+ },
+ {
+  "id": "Olinh9ZgvYk",
+  "titulo": "Vaietzé en un minuto",
+  "desc": "Yaakov sueña con una escalera que llega al cielo.",
+  "seg": 56,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 7,
+  "fiesta": null,
+  "corto": true,
+  "orden": 7,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 478,
+  "fecha": "2023-08-17",
+  "proximo": false
+ },
+ {
+  "id": "pow5BUl1A5M",
+  "titulo": "Vaishlaj en un minuto",
+  "desc": "La lucha con el ángel y el reencuentro de Yaakov con Esav.",
+  "seg": 55,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 8,
+  "fiesta": null,
+  "corto": true,
+  "orden": 8,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 701,
+  "fecha": "2023-08-17",
+  "proximo": false
+ },
+ {
+  "id": "mNPB8ICD0i8",
+  "titulo": "Vaieshev en un minuto",
+  "desc": "La túnica de colores, los sueños de Yosef y el camino a Egipto.",
+  "seg": 60,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 9,
+  "fiesta": null,
+  "corto": true,
+  "orden": 9,
+  "quien": [
+   "aharon"
+  ],
+  "vistas": 273,
+  "fecha": "2023-08-17",
+  "proximo": false
+ },
+ {
+  "id": "upcJnnNbcO8",
+  "titulo": "Miketz en un minuto",
+  "desc": "Yosef explica los sueños del Faraón y sale de la cárcel al palacio.",
+  "seg": 60,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 10,
+  "fiesta": null,
+  "corto": true,
+  "orden": 10,
+  "quien": [
+   "aharon"
+  ],
+  "vistas": 349,
+  "fecha": "2023-08-17",
+  "proximo": false
+ },
+ {
+  "id": "w4GK3pplW_Y",
+  "titulo": "Vaigash en un minuto",
+  "desc": "Yosef les dice a sus hermanos quién es y la familia vuelve a reunirse.",
+  "seg": 57,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 11,
+  "fiesta": null,
+  "corto": true,
+  "orden": 11,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 1480,
+  "fecha": "2023-08-17",
+  "proximo": false
+ },
+ {
+  "id": "p4gsg2bZ3jo",
+  "titulo": "Vaiejí en un minuto",
+  "desc": "Las últimas bendiciones de Yaakov a sus hijos y a sus nietos.",
+  "seg": 60,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 12,
+  "fiesta": null,
+  "corto": true,
+  "orden": 12,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 560,
+  "fecha": "2023-08-17",
+  "proximo": false
+ },
+ {
+  "id": "0ZJUre6RjiY",
+  "titulo": "Shemot en un minuto",
+  "desc": "Moshé en la canasta y la zarza que arde sin quemarse.",
+  "seg": 55,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 13,
+  "fiesta": null,
+  "corto": true,
+  "orden": 13,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 335,
+  "fecha": "2024-01-13",
+  "proximo": false
+ },
+ {
+  "id": "SDqAXlAfFj4",
+  "titulo": "Vaerá en un minuto",
+  "desc": "Las primeras siete plagas de Egipto.",
+  "seg": 60,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 14,
+  "fiesta": null,
+  "corto": true,
+  "orden": 14,
+  "quien": [
+   "arush"
+  ],
+  "vistas": 222,
+  "fecha": "2024-01-13",
+  "proximo": false
+ },
+ {
+  "id": "IFzPSegUYO4",
+  "titulo": "Bo en un minuto",
+  "desc": "Las últimas plagas y la salida de Egipto.",
+  "seg": 44,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 15,
+  "fiesta": null,
+  "corto": true,
+  "orden": 15,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 116,
+  "fecha": "2024-03-11",
+  "proximo": false
+ },
+ {
+  "id": "tWHKCkFBjvE",
+  "titulo": "Beshalaj en un minuto",
+  "desc": "El mar se abre, cae el maná y el pueblo canta.",
+  "seg": 47,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 16,
+  "fiesta": null,
+  "corto": true,
+  "orden": 16,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 86,
+  "fecha": "2024-03-11",
+  "proximo": false
+ },
+ {
+  "id": "1ieTbEKPlRs",
+  "titulo": "Itró en un minuto",
+  "desc": "El consejo de Itró y la entrega de la Torá en el Sinaí.",
+  "seg": 45,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 17,
+  "fiesta": null,
+  "corto": true,
+  "orden": 17,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 73,
+  "fecha": "2024-03-12",
+  "proximo": false
+ },
+ {
+  "id": "SOdBWtfb2hE",
+  "titulo": "Mishpatim en un minuto",
+  "desc": "Leyes para vivir con justicia y bondad.",
+  "seg": 52,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 18,
+  "fiesta": null,
+  "corto": true,
+  "orden": 18,
+  "quien": [
+   "aharon"
+  ],
+  "vistas": 100,
+  "fecha": "2024-03-17",
+  "proximo": false
+ },
+ {
+  "id": "3qsxRzFfggg",
+  "titulo": "Terumá en un minuto",
+  "desc": "Todos traen regalos para construir el Mishkán.",
+  "seg": 48,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 19,
+  "fiesta": null,
+  "corto": true,
+  "orden": 19,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 96,
+  "fecha": "2024-03-17",
+  "proximo": false
+ },
+ {
+  "id": "X6Y4-b4CG4M",
+  "titulo": "Tetzavé en un minuto",
+  "desc": "El aceite de la Menorá y las ropas de los kohanim.",
+  "seg": 48,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 20,
+  "fiesta": null,
+  "corto": true,
+  "orden": 20,
+  "quien": [
+   "benny"
+  ],
+  "vistas": 101,
+  "fecha": "2024-03-17",
+  "proximo": false
+ },
+ {
+  "id": "pNfv65TyKDY",
+  "titulo": "Ki Tisá en un minuto",
+  "desc": "El becerro de oro, el perdón y las segundas tablas.",
+  "seg": 49,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 21,
+  "fiesta": null,
+  "corto": true,
+  "orden": 21,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 148,
+  "fecha": "2024-03-17",
+  "proximo": false
+ },
+ {
+  "id": "hyr1-ef09HM",
+  "titulo": "Vayakel en un minuto",
+  "desc": "El pueblo da tanto para el Mishkán que sobran materiales.",
+  "seg": 43,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 22,
+  "fiesta": null,
+  "corto": true,
+  "orden": 22,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 172,
+  "fecha": "2024-03-17",
+  "proximo": false
+ },
+ {
+  "id": "rqyeTYOTRFM",
+  "titulo": "Pekudéi en un minuto",
+  "desc": "El Mishkán queda armado y la Nube de Gloria lo llena.",
+  "seg": 50,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 23,
+  "fiesta": null,
+  "corto": true,
+  "orden": 23,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 149,
+  "fecha": "2024-03-17",
+  "proximo": false
+ },
+ {
+  "id": "EC-Nnceu_ms",
+  "titulo": "Vayikrá en un minuto",
+  "desc": "Hashem llama a Moshé y le enseña sobre las ofrendas.",
+  "seg": 45,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 24,
+  "fiesta": null,
+  "corto": true,
+  "orden": 24,
+  "quien": [
+   "keter"
+  ],
+  "vistas": 369,
+  "fecha": "2024-03-23",
+  "proximo": false
+ },
+ {
+  "id": "uhGShtqf3l0",
+  "titulo": "Tzav en un minuto",
+  "desc": "El fuego del altar que nunca se apaga.",
+  "seg": 53,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 25,
+  "fiesta": null,
+  "corto": true,
+  "orden": 25,
+  "quien": [
+   "arush"
+  ],
+  "vistas": 128,
+  "fecha": "2024-05-26",
+  "proximo": false
+ },
+ {
+  "id": "MwNi34vieEQ",
+  "titulo": "Sheminí en un minuto",
+  "desc": "El octavo día y los animales que son kasher.",
+  "seg": 52,
+  "serie": "parasha-en-un-minuto",
+  "otras": [],
+  "parasha": 26,
+  "fiesta": null,
+  "corto": true,
+  "orden": 27,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 104,
+  "fecha": "2024-06-30",
+  "proximo": false
+ },
+ {
+  "id": "u5Xln4-oUMw",
+  "titulo": "El increíble anuncio a Avraham",
+  "desc": "Los ángeles le anuncian a Avraham que tendrá un hijo.",
+  "seg": 38,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 4,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 120,
+  "fecha": "2024-11-16",
+  "proximo": false
+ },
+ {
+  "id": "7kJmFPyS5xk",
+  "titulo": "Jag Sucot Sameaj",
+  "desc": "Un saludo de Sucot de parte de Torah Kids Puppets.",
+  "seg": 16,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "sucot",
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 290,
+  "fecha": "2022-10-09",
+  "proximo": false
+ },
+ {
+  "id": "jmtF9wiiqso",
+  "titulo": "Sucot: chistosadas",
+  "desc": "Sucot también es para reír: un momento de humor para la fiesta.",
+  "seg": 26,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": null,
+  "fiesta": "sucot",
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 146,
+  "fecha": "2021-09-27",
+  "proximo": false
+ },
+ {
+  "id": "IlGe5gPb-ss",
+  "titulo": "La promesa de Hashem a Avraham",
+  "desc": "La promesa que Avraham recibió de Hashem en Lej Lejá.",
+  "seg": 21,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 3,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 95,
+  "fecha": "2024-11-10",
+  "proximo": false
+ },
+ {
+  "id": "YHOHnafmPOg",
+  "titulo": "La prueba de fe: Akedat Itzjak",
+  "desc": "Akedat Itzjak: la prueba de fe más grande de Avraham.",
+  "seg": 80,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 4,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 82,
+  "fecha": "2024-11-18",
+  "proximo": false
+ },
+ {
+  "id": "2tNGQiZqfdQ",
+  "titulo": "La sorprendente historia de Nóaj",
+  "desc": "La historia de Nóaj, contada en medio minuto.",
+  "seg": 29,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 2,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 76,
+  "fecha": "2024-11-03",
+  "proximo": false
+ },
+ {
+  "id": "BXHfjgtmiic",
+  "titulo": "El pacto entre las partes",
+  "desc": "El pacto entre Hashem y Avraham, en la parashá Lej Lejá.",
+  "seg": 34,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 3,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "yosef"
+  ],
+  "vistas": 64,
+  "fecha": "2024-11-10",
+  "proximo": false
+ },
+ {
+  "id": "s4k_OBr2-aY",
+  "titulo": "La travesía de Eliezer",
+  "desc": "Avraham y Aharón cuentan lo que enseñó Sará y la luz que trajo Rivká a una nueva generación.",
+  "seg": 89,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 5,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "aharon",
+   "avraham"
+  ],
+  "vistas": 123,
+  "fecha": "2024-11-18",
+  "proximo": false
+ },
+ {
+  "id": "EmSOWR29G9w",
+  "titulo": "La historia de Avraham",
+  "desc": "Quién fue Avraham, en menos de medio minuto.",
+  "seg": 22,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 3,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "aharon",
+   "avraham"
+  ],
+  "vistas": 147,
+  "fecha": "2024-11-18",
+  "proximo": false
+ },
+ {
+  "id": "JgeYD242mdA",
+  "titulo": "La triste historia de Sará en Jevrón",
+  "desc": "La despedida de Sará en Jevrón, al comienzo de la parashá Jaié Sará.",
+  "seg": 28,
+  "serie": "cortos",
+  "otras": [],
+  "parasha": 5,
+  "fiesta": null,
+  "corto": true,
+  "orden": null,
+  "quien": [
+   "aharon",
+   "avraham"
+  ],
+  "vistas": 133,
+  "fecha": "2024-11-18",
+  "proximo": false
+ },
+ {
+  "id": "relatos-nitzavim-3",
+  "titulo": "El Agujero en el Cielo",
+  "desc": "La plegaria del rey Menashé y la fuerza de la teshuvá.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 51,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-nitzavim-5",
+  "titulo": "El Pescador y la Red",
+  "desc": "La Torá es para todos, sea cual sea su trabajo.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 51,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-vaielej-3",
+  "titulo": "El Gran Maestro se vuelve Alumno",
+  "desc": "La humildad de Moshé ante su alumno Iehoshua.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 52,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-vaielej-5",
+  "titulo": "Moshé y el Mar de Fieltro",
+  "desc": "Moshé aprende a aceptar el ciclo de la vida.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 52,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-haazinu-1",
+  "titulo": "El Ascenso al Monte Nevó",
+  "desc": "Moshé mira a lo lejos la Tierra Prometida.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 53,
+  "fiesta": null,
+  "corto": false,
+  "orden": 1,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-haazinu-2",
+  "titulo": "El Beso Divino",
+  "desc": "La despedida serena de los justos.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 53,
+  "fiesta": null,
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-haazinu-3",
+  "titulo": "La Parábola del Banquete",
+  "desc": "Cómo hablar con Hashem cuando algo nos frustra.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 53,
+  "fiesta": null,
+  "corto": false,
+  "orden": 3,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-haazinu-4",
+  "titulo": "El Gran Error",
+  "desc": "Las aguas de Merivá y por qué las reglas son para todos.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 53,
+  "fiesta": null,
+  "corto": false,
+  "orden": 4,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-haazinu-5",
+  "titulo": "La Visión de los Dos Mundos",
+  "desc": "Moshé se despide con una bendición y sin rencores.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "devarim"
+  ],
+  "parasha": 53,
+  "fiesta": null,
+  "corto": false,
+  "orden": 5,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ },
+ {
+  "id": "relatos-yom-kipur-completo",
+  "titulo": "Especial Yom Kipur",
+  "desc": "Seis historias de Yom Kipur en un solo video, de los Ángeles de Fieltro a la Neilá.",
+  "seg": 0,
+  "serie": "relatos-avraham",
+  "otras": [
+   "yom-kipur"
+  ],
+  "parasha": null,
+  "fiesta": "yom-kipur",
+  "corto": false,
+  "orden": 2,
+  "quien": [
+   "avraham"
+  ],
+  "vistas": 0,
+  "fecha": null,
+  "proximo": true
+ }
+]

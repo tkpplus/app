@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrera del Dreidel</title>
+    <style>
+      @font-face { font-family: Outfit; src: url(/fuentes/outfit.woff2) format('woff2'); font-weight: 100 900; }
+      .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+      html, body {
+        width: 100%; height: 100%; overflow: hidden;
+        background: linear-gradient(rgba(9,13,26,.62), rgba(9,13,26,.9)), url(/media/arte/juego-dreidel-g.webp) center / cover #090d1a;
+        color: #ffffff;
+        font-family: "Outfit", system-ui, -apple-system, sans-serif;
+        display: flex; flex-direction: column;
+      }
+      canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+      .hud {
+        position: fixed; top: 14px; left: 16px; right: 16px;
+        display: flex; justify-content: space-between; align-items: center;
+        pointer-events: none; z-index: 10;
+      }
+      .hud-group { display: flex; gap: 18px; align-items: center; font-variant-numeric: tabular-nums; }
+      .stat {
+        background: rgba(10, 14, 28, 0.72);
+        border: 1px solid rgba(245, 196, 99, 0.28);
+        padding: 8px 14px; border-radius: 10px;
+        font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+        backdrop-filter: blur(8px);
+      }
+      .stat span { color: #F5C463; margin-left: 6px; }
+      .overlay {
+        position: fixed; inset: 0; z-index: 20;
+        background: rgba(7, 10, 22, 0.84);
+        backdrop-filter: blur(10px);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 24px; gap: 16px;
+      }
+      .overlay.hidden { display: none; }
+      h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
+      h1 em { font-style: normal; color: #F5C463; }
+      p { max-width: 440px; color: rgba(255,255,255,0.78); font-size: 15px; line-height: 1.5; }
+      .btn {
+        margin-top: 8px; padding: 14px 36px; border-radius: 12px; border: 0;
+        background: #F5C463; color: #0A0A0A; font-weight: 800; font-size: 16px;
+        cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+        box-shadow: 0 12px 30px rgba(245, 196, 99, 0.35);
+      }
+      .btn:hover { background: #ffd47a; transform: translateY(-2px); }
+      .btn:active { transform: translateY(0); }
+      .controls-hint { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="hud">
+      <div class="hud-group">
+        <div class="stat">Puntos <span id="score">0</span></div>
+        <div class="stat">Récord <span id="best">0</span></div>
+      </div>
+      <div class="hud-group">
+        <div class="stat">Velas <span id="lives">3</span></div>
+      </div>
+    </div>
+
+    <div id="menuOverlay" class="overlay">
+      <h1>Carrera del <em>Dreidel</em></h1>
+      <p>Mueve el dreidel dorado para atrapar monedas de Janucá y chispas de luz. Evita los bloques de hielo para mantener tus 3 velas encendidas.</p>
+      <button id="startBtn" class="btn">Jugar ahora</button>
+      <div class="controls-hint">Flechas / A-D o arrastra con el mouse o dedo</div>
+    </div>
+
+    <div id="gameOverOverlay" class="overlay hidden">
+      <h1>¡Gran <em>Partida</em>!</h1>
+      <p id="finalSummary">Atrapaste monedas doradas para la Janukiá.</p>
+      <button id="restartBtn" class="btn">Jugar de nuevo</button>
+    </div>
+
+    <canvas id="game"></canvas>
+
+    <script>
+      const canvas = document.getElementById('game');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('score');
+      const bestEl = document.getElementById('best');
+      const livesEl = document.getElementById('lives');
+      const menuOverlay = document.getElementById('menuOverlay');
+      const gameOverOverlay = document.getElementById('gameOverOverlay');
+      const finalSummary = document.getElementById('finalSummary');
+
+      let W = 0, H = 0;
+      let state = 'MENU';
+      let score = 0;
+      let best = Number(localStorage.getItem('tkp_dreidel_best') || 0);
+      let lives = 3;
+      let speed = 3.6;
+      let spinAngle = 0;
+      let spawnTimer = 0;
+      let stars = [];
+      let items = [];
+      let particles = [];
+      let keys = { left: false, right: false };
+      let pointerX = null;
+
+      bestEl.textContent = best;
+
+      const player = { x: 0, y: 0, r: 26, vx: 0 };
+
+      let audioCtx = null;
+      function playTone(freq, dur, type = 'sine', gain = 0.08) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          g.gain.setValueAtTime(gain, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        player.y = H - 90;
+        if (player.x === 0) player.x = W / 2;
+        player.x = Math.max(40, Math.min(W - 40, player.x));
+        stars = Array.from({ length: 55 }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.8 + 0.6,
+          s: Math.random() * 0.7 + 0.3
+        }));
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function startGame() {
+        score = 0;
+        lives = 3;
+        speed = 3.8;
+        items = [];
+        particles = [];
+        player.x = W / 2;
+        scoreEl.textContent = '0';
+        livesEl.textContent = '3';
+        menuOverlay.classList.add('hidden');
+        gameOverOverlay.classList.add('hidden');
+        state = 'PLAYING';
+        playTone(523, 0.12, 'triangle', 0.1);
+      }
+
+      document.getElementById('startBtn').addEventListener('click', startGame);
+      document.getElementById('restartBtn').addEventListener('click', startGame);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+        if (e.key === ' ' && state !== 'PLAYING') startGame();
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      });
+
+      canvas.addEventListener('pointerdown', (e) => { pointerX = e.clientX; });
+      canvas.addEventListener('pointermove', (e) => { if (e.buttons > 0 || e.pointerType === 'touch') pointerX = e.clientX; });
+      canvas.addEventListener('pointerup', () => { pointerX = null; });
+
+      function spawnBurst(x, y, color) {
+        for (let i = 0; i < 12; i++) {
+          const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+          const spd = 2 + Math.random() * 4;
+          particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color });
+        }
+      }
+
+      function drawDreidel(x, y, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        const wobble = Math.sin(angle * 2) * 0.08;
+        ctx.rotate(wobble);
+
+        // Soft glow
+        const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, 44);
+        grad.addColorStop(0, 'rgba(245, 196, 99, 0.45)');
+        grad.addColorStop(1, 'rgba(245, 196, 99, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+
+        // Handle
+        ctx.fillStyle = '#E0A83A';
+        ctx.fillRect(-5, -38, 10, 16);
+
+        // Body
+        ctx.fillStyle = '#F5C463';
+        ctx.strokeStyle = '#FFF0C2';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-22, -22, 44, 34, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Tip
+        ctx.beginPath();
+        ctx.moveTo(-20, 12);
+        ctx.lineTo(0, 30);
+        ctx.lineTo(20, 12);
+        ctx.closePath();
+        ctx.fillStyle = '#D99B29';
+        ctx.fill();
+
+        // Spinning Hebrew letter
+        const letters = ['נ', 'ג', 'ה', 'ש'];
+        const letter = letters[Math.floor(Math.abs(angle * 1.4)) % 4];
+        ctx.fillStyle = '#14192E';
+        ctx.font = '800 20px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(letter, 0, -4);
+
+        ctx.restore();
+      }
+
+      let anterior = 0;
+      const PASO = 1000 / 60;
+      function loop(ahora) {
+        requestAnimationFrame(loop);
+        // Tope de 60 pasos/s: en monitores de 120-144 Hz el juego corria al doble de velocidad.
+        if (ahora - anterior < PASO - 1) return;
+        anterior = ahora;
+        ctx.clearRect(0, 0, W, H);
+
+        // Twinkling night sky
+        for (const s of stars) {
+          s.y += s.s * (state === 'PLAYING' ? 1.5 : 0.4);
+          if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
+          ctx.fillStyle = 'rgba(255, 240, 200, 0.45)';
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Cobblestone lane glow
+        const roadW = Math.min(W * 0.88, 740);
+        const roadX = (W - roadW) / 2;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.fillRect(roadX, 0, roadW, H);
+        ctx.strokeStyle = 'rgba(245, 196, 99, 0.16)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(roadX, 0); ctx.lineTo(roadX, H);
+        ctx.moveTo(roadX + roadW, 0); ctx.lineTo(roadX + roadW, H);
+        ctx.stroke();
+
+        if (state === 'PLAYING') {
+          spinAngle += 0.14;
+          speed = Math.min(9.5, 3.8 + score * 0.015);
+
+          if (keys.left) player.x -= 8.5;
+          if (keys.right) player.x += 8.5;
+          if (pointerX !== null) {
+            player.x += (pointerX - player.x) * 0.22;
+          }
+          player.x = Math.max(roadX + 32, Math.min(roadX + roadW - 32, player.x));
+
+          spawnTimer++;
+          const spawnInterval = Math.max(20, 46 - Math.floor(score / 15));
+          if (spawnTimer >= spawnInterval) {
+            spawnTimer = 0;
+            const isObstacle = Math.random() < 0.30;
+            items.push({
+              x: roadX + 38 + Math.random() * (roadW - 76),
+              y: -30,
+              r: isObstacle ? 22 : 17,
+              type: isObstacle ? 'ice' : (Math.random() < 0.18 ? 'spark' : 'coin'),
+              vy: speed + Math.random() * 1.4
+            });
+          }
+
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            it.y += it.vy;
+
+            // Draw item
+            ctx.save();
+            ctx.translate(it.x, it.y);
+            if (it.type === 'coin') {
+              ctx.fillStyle = '#F5C463';
+              ctx.beginPath(); ctx.arc(0, 0, it.r, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = '#FFF4D2'; ctx.lineWidth = 2; ctx.stroke();
+              ctx.fillStyle = '#8C5E08'; ctx.font = 'bold 14px sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', 0, 1);
+            } else if (it.type === 'spark') {
+              ctx.fillStyle = '#38BDF8';
+              ctx.beginPath(); ctx.arc(0, 0, it.r, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 14px sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✦', 0, 1);
+            } else {
+              ctx.fillStyle = '#334155';
+              ctx.strokeStyle = '#94A3B8';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.roundRect(-20, -20, 40, 40, 8);
+              ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 16px sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('❄', 0, 1);
+            }
+            ctx.restore();
+
+            // Collision
+            const dist = Math.hypot(it.x - player.x, it.y - player.y);
+            if (dist < it.r + player.r - 4) {
+              if (it.type === 'ice') {
+                lives--;
+                livesEl.textContent = lives;
+                spawnBurst(it.x, it.y, '#94A3B8');
+                playTone(180, 0.2, 'sawtooth', 0.08);
+                if (lives <= 0) {
+                  state = 'GAME_OVER';
+                  if (score > best) {
+                    best = score;
+                    localStorage.setItem('tkp_dreidel_best', String(best));
+                    bestEl.textContent = best;
+                  }
+                  finalSummary.textContent = `Conseguiste ${score} puntos iluminando la aldea de Janucá. ¡Récord actual: ${best} puntos!`;
+                  gameOverOverlay.classList.remove('hidden');
+                }
+              } else {
+                const pts = it.type === 'spark' ? 25 : 10;
+                score += pts;
+                scoreEl.textContent = score;
+                spawnBurst(it.x, it.y, it.type === 'spark' ? '#38BDF8' : '#F5C463');
+                playTone(it.type === 'spark' ? 784 : 620, 0.1, 'triangle', 0.08);
+              }
+              items.splice(i, 1);
+              continue;
+            }
+
+            if (it.y > H + 40) items.splice(i, 1);
+          }
+        }
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.life -= 0.04;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        drawDreidel(player.x, player.y, spinAngle);
+      }
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

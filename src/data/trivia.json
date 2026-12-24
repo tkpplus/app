@@ -1,0 +1,692 @@
+[
+ {
+  "tema": "Parashá Semanal",
+  "preguntas": [
+   {
+    "p": "¿Cuántos libros tiene la Torá (Jumash)?",
+    "o": [
+     "10",
+     "3",
+     "5",
+     "1"
+    ],
+    "r": 2,
+    "e": "Son 5 libros sagrados: Bereshit, Shemot, Vayikrá, Bamidbar y Devarim."
+   },
+   {
+    "p": "¿En cuántas partes (Aliyot) se divide la lectura de la Torá en Shabat?",
+    "o": [
+     "3 partes",
+     "7 partes",
+     "5 partes",
+     "10 partes"
+    ],
+    "r": 1,
+    "e": "En Shabat por la mañana llamamos a 7 personas para subir a la Torá."
+   },
+   {
+    "p": "¿Qué usamos para seguir la lectura y no tocar el pergamino?",
+    "o": [
+     "Un lápiz",
+     "El dedo",
+     "Un Yad (Puntero)",
+     "Una regla"
+    ],
+    "r": 2,
+    "e": "Usamos un 'Yad' (que significa mano) de plata o madera para respetar las letras sagradas."
+   },
+   {
+    "p": "¿Cómo se llama la fiesta donde terminamos y volvemos a empezar la Torá?",
+    "o": [
+     "Pésaj",
+     "Jánuca",
+     "Simjat Torá",
+     "Purim"
+    ],
+    "r": 2,
+    "e": "¡Simjat Torá! Bailamos con los rollos porque estamos felices de completarla."
+   },
+   {
+    "p": "¿Cuál es el primer libro de la Torá?",
+    "o": [
+     "Shemot",
+     "Bereshit",
+     "Vayikrá",
+     "Devarim"
+    ],
+    "r": 1,
+    "e": "Bereshit es el comienzo, donde leemos sobre la Creación del mundo."
+   },
+   {
+    "p": "¿En qué idioma está escrita la Torá?",
+    "o": [
+     "Español",
+     "Inglés",
+     "Lashón Hakodesh (Hebreo)",
+     "Francés"
+    ],
+    "r": 2,
+    "e": "Está escrita en Hebreo Sagrado, el idioma con el que Hashem creó el mundo."
+   },
+   {
+    "p": "¿Qué decimos todos juntos al terminar un libro de la Torá?",
+    "o": [
+     "¡Abracadabra!",
+     "¡Jazak, Jazak, V'nitchazek!",
+     "¡Shalom!",
+     "¡Gracias!"
+    ],
+    "r": 1,
+    "e": "Decimos '¡Sé fuerte, sé fuerte y nos fortaleceremos!' para seguir estudiando con ganas."
+   },
+   {
+    "p": "¿Quién recibió la Torá en el Monte Sinaí?",
+    "o": [
+     "Avraham",
+     "Moshé",
+     "David",
+     "Noaj"
+    ],
+    "r": 1,
+    "e": "Moshé subió al Monte Sinaí y permaneció allí 40 días y 40 noches."
+   },
+   {
+    "p": "¿Qué es una Parashá?",
+    "o": [
+     "Una canción",
+     "Una porción semanal de la Torá",
+     "Un tipo de comida",
+     "Un sombrero"
+    ],
+    "r": 1,
+    "e": "Leemos una porción (Parashá) cada semana para completar la Torá en un año."
+   },
+   {
+    "p": "¿Qué libro cuenta la salida de Egipto?",
+    "o": [
+     "Bereshit",
+     "Vayikrá",
+     "Shemot",
+     "Bamidbar"
+    ],
+    "r": 2,
+    "e": "Shemot (Éxodo) narra la esclavitud y la libertad del pueblo judío."
+   }
+  ]
+ },
+ {
+  "tema": "Fiestas Judías",
+  "preguntas": [
+   {
+    "p": "¿Qué tocamos en Rosh Hashaná?",
+    "o": [
+     "La guitarra",
+     "El Shofar",
+     "La trompeta",
+     "El piano"
+    ],
+    "r": 1,
+    "e": "El sonido del Shofar nos despierta para mejorar nuestras acciones."
+   },
+   {
+    "p": "¿Qué comemos en Pésaj en lugar de pan?",
+    "o": [
+     "Jalá",
+     "Matzá",
+     "Bagels",
+     "Galletas"
+    ],
+    "r": 1,
+    "e": "Comemos Matzá, el pan plano, para recordar que salimos rápido de Egipto."
+   },
+   {
+    "p": "¿Cuántos días dura Janucá?",
+    "o": [
+     "1 día",
+     "8 días",
+     "3 días",
+     "12 días"
+    ],
+    "r": 1,
+    "e": "Celebramos el milagro del aceite que duró 8 días."
+   },
+   {
+    "p": "¿En qué fiesta vivimos en cabañas?",
+    "o": [
+     "Sucot",
+     "Purim",
+     "Shavuot",
+     "Yom Kipur"
+    ],
+    "r": 0,
+    "e": "En Sucot comemos y dormimos en la Sucá bajo las estrellas."
+   },
+   {
+    "p": "¿Quién es la reina valiente de Purim?",
+    "o": [
+     "Sará",
+     "Ester",
+     "Rajel",
+     "Leá"
+    ],
+    "r": 1,
+    "e": "La Reina Ester salvó al pueblo judío del malvado Hamán."
+   },
+   {
+    "p": "¿Qué día ayunamos para pedir perdón?",
+    "o": [
+     "Purim",
+     "Simjat Torá",
+     "Yom Kipur",
+     "Tu Bishvat"
+    ],
+    "r": 2,
+    "e": "Yom Kipur es el Día del Perdón, el día más sagrado del año."
+   },
+   {
+    "p": "¿Qué celebramos en Shavuot?",
+    "o": [
+     "La creación del mundo",
+     "La entrega de la Torá",
+     "Los árboles",
+     "El aceite"
+    ],
+    "r": 1,
+    "e": "En Shavuot recibimos el regalo más grande: La Torá."
+   },
+   {
+    "p": "¿Qué comemos en Rosh Hashaná para un año dulce?",
+    "o": [
+     "Limón con sal",
+     "Manzana con miel",
+     "Pan con ajo",
+     "Aceitunas"
+    ],
+    "r": 1,
+    "e": "La manzana con miel simboliza nuestro deseo de un año dulce y bueno."
+   },
+   {
+    "p": "¿Qué fiesta es el cumpleaños de los árboles?",
+    "o": [
+     "Tu Bishvat",
+     "Lag Baomer",
+     "Pesaj",
+     "Shabat"
+    ],
+    "r": 0,
+    "e": "Tu Bishvat es el Año Nuevo de los Árboles."
+   },
+   {
+    "p": "¿Qué encendemos en Shabat?",
+    "o": [
+     "Una fogata",
+     "Velas de Shabat",
+     "Fuegos artificiales",
+     "Linternas"
+    ],
+    "r": 1,
+    "e": "Encendemos velas (generalmente dos) antes de que entre el Shabat para traer luz y paz."
+   }
+  ]
+ },
+ {
+  "tema": "Personajes Bíblicos",
+  "preguntas": [
+   {
+    "p": "¿Quién construyó el Arca para salvar a los animales?",
+    "o": [
+     "Avraham",
+     "Moshé",
+     "Noaj",
+     "David"
+    ],
+    "r": 2,
+    "e": "Noaj construyó el arca siguiendo las instrucciones de Hashem."
+   },
+   {
+    "p": "¿Quién fue el primer patriarca del pueblo judío?",
+    "o": [
+     "Itzjak",
+     "Avraham",
+     "Yaakov",
+     "Yosef"
+    ],
+    "r": 1,
+    "e": "Avraham Avinu fue el primero en reconocer a un solo Dios."
+   },
+   {
+    "p": "¿Quién tenía una túnica de colores y soñaba sueños?",
+    "o": [
+     "Yehudá",
+     "Biniamín",
+     "Yosef",
+     "Leví"
+    ],
+    "r": 2,
+    "e": "Yosef recibió la túnica de su padre Yaakov y se convirtió en virrey de Egipto."
+   },
+   {
+    "p": "¿Quién sacó al pueblo de Israel de Egipto?",
+    "o": [
+     "Aharón",
+     "Moshé",
+     "Miriam",
+     "Najshón"
+    ],
+    "r": 1,
+    "e": "Moshé fue el líder elegido por Hashem para liberar a los esclavos."
+   },
+   {
+    "p": "¿Quién era el hermano de Moshé y primer Gran Sacerdote?",
+    "o": [
+     "Calev",
+     "Aharón",
+     "Yehoshúa",
+     "Eleazar"
+    ],
+    "r": 1,
+    "e": "Aharón fue el primer Cohen Gadol y amaba la paz."
+   },
+   {
+    "p": "¿Quién luchó contra el gigante Goliat?",
+    "o": [
+     "El Rey Saúl",
+     "El Rey David",
+     "El Rey Salomón",
+     "Sansón"
+    ],
+    "r": 1,
+    "e": "David, siendo joven, venció a Goliat con una honda y fe en Hashem."
+   },
+   {
+    "p": "¿Quién era la esposa de Avraham?",
+    "o": [
+     "Rivká",
+     "Sará",
+     "Rajel",
+     "Leá"
+    ],
+    "r": 1,
+    "e": "Sará Imenu fue la primera matriarca."
+   },
+   {
+    "p": "¿Quién tuvo 12 hijos que formaron las Tribus?",
+    "o": [
+     "Avraham",
+     "Itzjak",
+     "Yaakov",
+     "Esav"
+    ],
+    "r": 2,
+    "e": "Yaakov (Israel) tuvo 12 hijos, las tribus de Israel."
+   },
+   {
+    "p": "¿Quién era el hombre más fuerte de la Biblia?",
+    "o": [
+     "David",
+     "Shimshón (Sansón)",
+     "Goliat",
+     "Yosef"
+    ],
+    "r": 1,
+    "e": "Shimshón tenía una fuerza sobrenatural dada por Hashem."
+   },
+   {
+    "p": "¿Quién fue tragado por un gran pez?",
+    "o": [
+     "Yoná",
+     "Noaj",
+     "Moshé",
+     "Eliyahu"
+    ],
+    "r": 0,
+    "e": "Yoná estuvo en el vientre del pez por 3 días por huir de su misión."
+   }
+  ]
+ },
+ {
+  "tema": "Valores (Middot)",
+  "preguntas": [
+   {
+    "p": "¿Qué es Tzedaká?",
+    "o": [
+     "Jugar fútbol",
+     "Dar caridad/ayuda",
+     "Comer dulces",
+     "Dormir"
+    ],
+    "r": 1,
+    "e": "Tzedaká es justicia: compartir lo que tenemos con quien lo necesita."
+   },
+   {
+    "p": "¿Qué mitzvá aprendemos de la tienda abierta de Avraham?",
+    "o": [
+     "Hachnasat Orjim (Recibir invitados)",
+     "Kibud Av (Respeto a padres)",
+     "Tefilá (Rezo)",
+     "Estudio"
+    ],
+    "r": 0,
+    "e": "Avraham corría a recibir a los invitados con alegría."
+   },
+   {
+    "p": "¿Qué significa 'Kibud Av VaEm'?",
+    "o": [
+     "Comer sano",
+     "Honrar a padre y madre",
+     "Cuidar la naturaleza",
+     "Decir la verdad"
+    ],
+    "r": 1,
+    "e": "Es la mitzvá de respetar y honrar a nuestros papás."
+   },
+   {
+    "p": "¿Qué debemos evitar decir sobre otros?",
+    "o": [
+     "Halagos",
+     "Lashón Hará (Chismes malos)",
+     "Saludos",
+     "Bendiciones"
+    ],
+    "r": 1,
+    "e": "Lashón Hará lastima a las personas; debemos cuidar nuestras palabras."
+   },
+   {
+    "p": "¿Qué hacemos si encontramos algo que alguien perdió?",
+    "o": [
+     "Nos lo quedamos",
+     "Hashavat Avedá (Devolverlo)",
+     "Lo tiramos",
+     "Lo escondemos"
+    ],
+    "r": 1,
+    "e": "Debemos tratar de encontrar al dueño y devolverlo."
+   },
+   {
+    "p": "¿Qué es 'Bikur Jolim'?",
+    "o": [
+     "Visitar a los enfermos",
+     "Ir de vacaciones",
+     "Jugar pelota",
+     "Leer libros"
+    ],
+    "r": 0,
+    "e": "Visitar y animar a los enfermos es una gran mitzvá."
+   },
+   {
+    "p": "¿Cuál es la regla de oro de la Torá?",
+    "o": [
+     "Gana siempre",
+     "Ama a tu prójimo como a ti mismo",
+     "Duerme mucho",
+     "Come rápido"
+    ],
+    "r": 1,
+    "e": "Tratar a los demás como queremos ser tratados."
+   },
+   {
+    "p": "¿Qué significa 'Emet'?",
+    "o": [
+     "Mentira",
+     "Verdad",
+     "Secreto",
+     "Broma"
+    ],
+    "r": 1,
+    "e": "El sello de Hashem es la Verdad (Emet)."
+   },
+   {
+    "p": "¿Qué hacemos si lastimamos a alguien?",
+    "o": [
+     "Nos reímos",
+     "Pedimos perdón (Teshuvá)",
+     "Corremos",
+     "Lo ignoramos"
+    ],
+    "r": 1,
+    "e": "Debemos pedir perdón y tratar de arreglar lo que hicimos."
+   },
+   {
+    "p": "¿Qué es 'Bal Tashjit'?",
+    "o": [
+     "No desperdiciar/destruir",
+     "No cantar",
+     "No correr",
+     "No saltar"
+    ],
+    "r": 0,
+    "e": "Cuidamos el mundo no desperdiciando comida ni destruyendo cosas sin razón."
+   }
+  ]
+ },
+ {
+  "tema": "Israel",
+  "preguntas": [
+   {
+    "p": "¿Cuál es la capital de Israel?",
+    "o": [
+     "Tel Aviv",
+     "Haifa",
+     "Jerusalén",
+     "Eilat"
+    ],
+    "r": 2,
+    "e": "Jerusalén es el corazón y la capital eterna de Israel."
+   },
+   {
+    "p": "¿Qué muro sagrado está en Jerusalén?",
+    "o": [
+     "La Muralla China",
+     "El Kotel (Muro de los Lamentos)",
+     "El Muro de Berlín",
+     "Un muro de ladrillos"
+    ],
+    "r": 1,
+    "e": "El Kotel es lo que queda del muro que rodeaba el Templo Sagrado."
+   },
+   {
+    "p": "¿Qué idioma se habla principalmente en Israel?",
+    "o": [
+     "Español",
+     "Inglés",
+     "Hebreo (Ivrit)",
+     "Francés"
+    ],
+    "r": 2,
+    "e": "El Hebreo es el idioma de la Biblia y del Israel moderno."
+   },
+   {
+    "p": "¿Cuáles son los colores de la bandera de Israel?",
+    "o": [
+     "Rojo y Blanco",
+     "Azul y Blanco",
+     "Verde y Amarillo",
+     "Negro y Naranja"
+    ],
+    "r": 1,
+    "e": "Azul y blanco, como el Talit."
+   },
+   {
+    "p": "¿Qué símbolo hay en el centro de la bandera?",
+    "o": [
+     "Una estrella de cinco puntas",
+     "Un león",
+     "El Maguén David (Estrella de David)",
+     "Una Menorá"
+    ],
+    "r": 2,
+    "e": "El Maguén David es el símbolo judío por excelencia."
+   },
+   {
+    "p": "¿Cómo se llama el himno nacional de Israel?",
+    "o": [
+     "Hava Nagila",
+     "Hatikvah (La Esperanza)",
+     "Shalom Aleijem",
+     "Am Yisrael Jai"
+    ],
+    "r": 1,
+    "e": "Hatikvah significa 'La Esperanza' de ser un pueblo libre en nuestra tierra."
+   },
+   {
+    "p": "¿Cuál es el lugar más bajo de la tierra que está en Israel?",
+    "o": [
+     "El Monte Hermón",
+     "El Mar Muerto (Iam HaMelaj)",
+     "El Río Jordán",
+     "El Kineret"
+    ],
+    "r": 1,
+    "e": "El Mar Muerto es el punto más bajo y su agua es muy salada."
+   },
+   {
+    "p": "¿Cuál es la moneda de Israel?",
+    "o": [
+     "Dólar",
+     "Euro",
+     "Shekel",
+     "Peso"
+    ],
+    "r": 2,
+    "e": "El Nuevo Shekel Israelí (NIS)."
+   },
+   {
+    "p": "¿Hacia qué ciudad rezamos los judíos?",
+    "o": [
+     "Hacia el Este",
+     "Hacia Jerusalén",
+     "Hacia el Norte",
+     "Hacia Roma"
+    ],
+    "r": 1,
+    "e": "Todas las sinagogas apuntan hacia Jerusalén."
+   },
+   {
+    "p": "¿Cuántas especies especiales de frutos tiene Israel?",
+    "o": [
+     "3",
+     "5",
+     "7",
+     "10"
+    ],
+    "r": 2,
+    "e": "Las 7 especies son: Trigo, Cebada, Uva, Higo, Granada, Aceituna y Dátil (miel)."
+   }
+  ]
+ },
+ {
+  "tema": "Shabat",
+  "preguntas": [
+   {
+    "p": "¿Cuándo empieza el Shabat?",
+    "o": [
+     "El sábado por la mañana",
+     "El viernes al atardecer",
+     "El domingo",
+     "El lunes"
+    ],
+    "r": 1,
+    "e": "Shabat comienza cuando se pone el sol el viernes."
+   },
+   {
+    "p": "¿Qué pan especial comemos en Shabat?",
+    "o": [
+     "Bagel",
+     "Matzá",
+     "Jalá",
+     "Pita"
+    ],
+    "r": 2,
+    "e": "Comemos Jalá trenzada, generalmente dos, para recordar la doble porción de maná."
+   },
+   {
+    "p": "¿Qué hacemos con una copa de vino para santificar el día?",
+    "o": [
+     "Havdalá",
+     "Kidush",
+     "Lejaim",
+     "Brindis"
+    ],
+    "r": 1,
+    "e": "Hacemos Kidush para declarar que el día de Shabat es santo."
+   },
+   {
+    "p": "¿Qué ceremonia marca el final de Shabat?",
+    "o": [
+     "Kidush",
+     "Havdalá",
+     "Boda",
+     "Bar Mitzvá"
+    ],
+    "r": 1,
+    "e": "Havdalá separa lo santo (Shabat) de lo cotidiano (la semana)."
+   },
+   {
+    "p": "¿Qué saludo decimos en Shabat?",
+    "o": [
+     "Hola",
+     "Shabat Shalom",
+     "Buenos días",
+     "Mazel Tov"
+    ],
+    "r": 1,
+    "e": "Deseamos 'Shabat Shalom', un sábado de paz."
+   },
+   {
+    "p": "¿Cuántas velas encendemos como mínimo?",
+    "o": [
+     "1",
+     "2",
+     "3",
+     "8"
+    ],
+    "r": 1,
+    "e": "Generalmente encendemos 2 velas: una por 'Zajor' (recuerda) y otra por 'Shamor' (cuida)."
+   },
+   {
+    "p": "¿Qué día creó Hashem el Shabat?",
+    "o": [
+     "El primer día",
+     "El cuarto día",
+     "El séptimo día",
+     "El sexto día"
+    ],
+    "r": 2,
+    "e": "Hashem descansó el séptimo día y lo hizo santo."
+   },
+   {
+    "p": "¿Qué especia solemos oler en Havdalá?",
+    "o": [
+     "Pimienta",
+     "Besamim (Clavo/Especias dulces)",
+     "Sal",
+     "Ajo"
+    ],
+    "r": 1,
+    "e": "Olemos especias dulces para reconfortar el alma al irse el Shabat."
+   },
+   {
+    "p": "¿Qué cantamos para recibir el Shabat?",
+    "o": [
+     "Hatikva",
+     "Lejá Dodí",
+     "Maoz Tzur",
+     "Dayenu"
+    ],
+    "r": 1,
+    "e": "Lejá Dodí da la bienvenida a la 'Novia Shabat'."
+   },
+   {
+    "p": "¿Qué está prohibido hacer en Shabat?",
+    "o": [
+     "Cantar",
+     "Dormir",
+     "Melajá (Trabajos creativos)",
+     "Comer"
+    ],
+    "r": 2,
+    "e": "Nos abstenemos de 39 tipos de trabajos (Melajot) para descansar verdaderamente."
+   }
+  ]
+ }
+]

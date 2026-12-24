@@ -1,0 +1,46 @@
+/* TKP+ · sistema de diseño en tres capas: primitivos → semánticos → componentes */
+@font-face { font-family: 'Outfit'; src: url('/fuentes/outfit.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Registrado para poder animar el cambio de luz entre portadas */
+@property --ambiente { syntax: '<color>'; inherits: true; initial-value: #1e1b23; }
+
+:root {
+  /* Primitivos */
+  --tinta-0: #0b0a0e; --tinta-1: #15131a; --tinta-2: #201d27; --tinta-3: #322e3b; --tinta-4: #4a4555;
+  --hueso-0: #faf6ee; --hueso-1: #c9c3cf; --hueso-2: #a39cab;
+  --oro-0: #f5c463; --oro-1: #ffd98c;
+  --papel-0: #f1e3c4; --papel-1: #e3d0a6; --papel-tinta: #3a2816; --papel-tinta-2: #6a5136;
+  --verde: #8fdca6; --rojo: #ff9d8f;
+
+  /* Pasteles de Aprender: color de la pieza y su tinta */
+  --cielo: #bfe3f7; --cielo-tinta: #12384f; --sol: #ffe08f; --sol-tinta: #4a3204; --menta: #bdebd0; --menta-tinta: #0f4030;
+  --durazno: #ffcdb2; --durazno-tinta: #57260c; --lila: #dccffa; --lila-tinta: #35215f; --rosa: #ffc8d6; --rosa-tinta: #5a1830;
+
+  /* Semánticos */
+  --fondo: var(--tinta-0); --superficie: var(--tinta-1); --superficie-alta: var(--tinta-2); --linea: var(--tinta-3);
+  --texto: var(--hueso-0); --texto-suave: var(--hueso-1); --texto-tenue: var(--hueso-2);
+  --acento: var(--oro-0); --acento-alto: var(--oro-1); --sobre-acento: var(--tinta-0);
+  --foco: var(--hueso-0);
+
+  --letra: 'Outfit', system-ui, sans-serif;
+  --letra-hebrea: 'Frank Ruhl Libre Variable', 'Times New Roman', serif;
+  --letra-juego: 'Fredoka Variable', 'Outfit', system-ui, sans-serif;
+  --letra-cita: 'Fraunces Variable', Georgia, serif;
+  --t-xs: .875rem; --t-s: .9375rem; --t-m: 1.0625rem; --t-l: 1.375rem;
+  --t-xl: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+  --t-2xl: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --t-3xl: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 72px;
+  --orilla: clamp(18px, 4.2vw, 72px);
+  --radio: 10px; --radio-g: 18px;
+  --rapido: 160ms; --medio: 320ms; --salida: cubic-bezier(.2, .8, .2, 1);
+  --z-barra: 40; --z-aviso: 60;
+
+  /* Componentes */
+  --tarjeta-ancho: clamp(208px, 21vw, 340px);
+  --tarjeta-sombra: 0 18px 40px -12px rgb(0 0 0 / .75);
+  --barra-alto: 68px;
+}
+.tv { font-size: 125%; --tarjeta-ancho: 23vw; }
+@media (max-width: 760px) { :root { --barra-alto: 60px; --tarjeta-ancho: 62vw; } }

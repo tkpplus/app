@@ -1,0 +1,41 @@
+{
+  "portada": [
+    { "tipo": "semana" },
+    { "tipo": "serie", "id": "relatos-avraham", "imagen": "video:bfLjZQ7HScs", "texto": "Avraham abre su biblioteca y cuenta una historia corta para cada parashá." },
+    { "tipo": "juego", "id": "laberinto-de-la-luz", "texto": "Junta el guelt, esquiva a los yevanim y enciende las ocho noches." },
+    { "tipo": "serie", "id": "sipurei-pesaj", "imagen": "video:RzqvBDyrt2g", "texto": "La historia de Moshé y la salida de Egipto, en cuatro episodios." },
+    { "tipo": "amigos", "titulo": "Siete amigos, una Torá", "texto": "Conoce a los títeres que cuentan cada historia." }
+  ],
+  "filas": [
+    { "tipo": "continuar", "titulo": "Sigue donde te quedaste" },
+    { "tipo": "semana", "titulo": "La parashá de esta semana" },
+    { "tipo": "parati" },
+    { "tipo": "parashot", "titulo": "Parashot completas" },
+    { "tipo": "series", "titulo": "Series", "ids": ["relatos-avraham", "cuentos-perasha", "bereshit", "shemot", "vaikra", "devarim", "sipurei-pesaj", "januca", "pesaj", "cuentos-tradicion", "parasha-en-un-minuto"] },
+    { "tipo": "top", "titulo": "Lo más visto en el canal" },
+    { "tipo": "amigos", "titulo": "¿Con quién quieres aprender hoy?" },
+    { "tipo": "juegos", "titulo": "Hora de jugar" },
+    { "tipo": "serie", "id": "cuentos-perasha", "titulo": "Cuentos de la Parashá" },
+    { "tipo": "cortos", "titulo": "Cortos" },
+    { "tipo": "serie", "id": "relatos-avraham", "titulo": "Relatos de Avraham" },
+    { "tipo": "serie", "id": "cuentos-tradicion", "titulo": "Cuentos de la Tradición" }
+  ],
+  "peques": {
+    "portada": [
+      { "tipo": "juego", "id": "memoria-de-amigos", "texto": "Los siete amigos se escondieron. ¿Los encuentras?" },
+      { "tipo": "amigos", "titulo": "¡Hola! Somos tus amigos", "texto": "Toca a uno para ver sus videos." },
+      { "tipo": "serie", "id": "cuentos-perasha", "texto": "Cuentos cortos para ver juntos." },
+      { "tipo": "juego", "id": "carrera-del-dreidel", "texto": "Haz girar el dreidel y atrapa las monedas." }
+    ],
+    "filas": [
+      { "tipo": "amigos", "titulo": "¿Con quién quieres estar hoy?" },
+      { "tipo": "continuar", "titulo": "Sigue tu cuento" },
+      { "tipo": "parati" },
+      { "tipo": "juegos", "titulo": "A jugar" },
+      { "tipo": "serie", "id": "cuentos-perasha", "titulo": "Cuentos" },
+      { "tipo": "cortos", "titulo": "Videos cortitos" },
+      { "tipo": "serie", "id": "cuentos-tradicion", "titulo": "Más cuentos" },
+      { "tipo": "semana", "titulo": "La parashá de esta semana" }
+    ]
+  }
+}

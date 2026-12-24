@@ -1,0 +1,100 @@
+[
+ {
+  "id": "relatos-avraham",
+  "titulo": "Relatos de Avraham",
+  "grupo": "cuentos",
+  "desc": "Micro midrashim de cada parashá. Avraham abre su biblioteca y cuenta historias de un minuto: un árbol que camina, un hilo rojo, una antorcha en la noche.",
+  "n": 13
+ },
+ {
+  "id": "bereshit",
+  "titulo": "Bereshit",
+  "grupo": "parashot",
+  "desc": "Del primer día de la creación a la familia de Yaakov en Egipto. Aquí están Nóaj y su arca, los viajes de Avraham y los sueños de Yosef.",
+  "n": 14
+ },
+ {
+  "id": "shemot",
+  "titulo": "Shemot",
+  "grupo": "parashot",
+  "desc": "Moshé en la canasta, las plagas, el mar que se abre y la entrega de la Torá. Después, todo un pueblo construye el Mishkán.",
+  "n": 11
+ },
+ {
+  "id": "vaikra",
+  "titulo": "Vaikrá",
+  "grupo": "parashot",
+  "desc": "El libro que enseña a vivir con santidad: el fuego que no se apaga, lo que es kasher y el cuidado de las palabras.",
+  "n": 7
+ },
+ {
+  "id": "devarim",
+  "titulo": "Devarim",
+  "grupo": "parashot",
+  "desc": "Las últimas parashot de la Torá, cuando Moshé se despide y el pueblo se prepara para entrar a la Tierra de Israel.",
+  "n": 8
+ },
+ {
+  "id": "especiales",
+  "titulo": "Parashot especiales",
+  "grupo": "parashot",
+  "desc": "Shekalim, Zajor, Pará y HaJódesh: los Shabatot con una lectura especial, explicados en un par de minutos.",
+  "n": 4
+ },
+ {
+  "id": "parasha-en-un-minuto",
+  "titulo": "Parashá en un minuto",
+  "grupo": "parashot",
+  "desc": "Toda la parashá en lo que tardas en ponerte los zapatos. Para llegar a la mesa de Shabat con algo que contar.",
+  "n": 26
+ },
+ {
+  "id": "januca",
+  "titulo": "Janucá",
+  "grupo": "fiestas",
+  "desc": "Luces, dreidel y aceite. La historia de Janucá, una canción con Benny y la fiesta con todos los amigos.",
+  "n": 3
+ },
+ {
+  "id": "pesaj",
+  "titulo": "Pésaj",
+  "grupo": "fiestas",
+  "desc": "De Egipto a la libertad: el Séder, la matzá, la infancia de Moshé y cuentos para la noche más distinta del año.",
+  "n": 7
+ },
+ {
+  "id": "sipurei-pesaj",
+  "titulo": "Sipurei Pésaj",
+  "grupo": "fiestas",
+  "desc": "Cuatro episodios con lo que casi nunca se cuenta en la Hagadá, de cómo empezó la esclavitud a la huida de Moshé.",
+  "n": 4
+ },
+ {
+  "id": "cuentos-jag",
+  "titulo": "Cuentos del Jag",
+  "grupo": "fiestas",
+  "desc": "Cuentos para vivir las fiestas, narrados por Keter, con una enseñanza que dura todo el año.",
+  "n": 1
+ },
+ {
+  "id": "shabat",
+  "titulo": "Shabat",
+  "grupo": "fiestas",
+  "desc": "El día más especial de la semana empieza antes de encender las velas. Prepárate con Yosef.",
+  "n": 1
+ },
+ {
+  "id": "cuentos-tradicion",
+  "titulo": "Cuentos de la Tradición",
+  "grupo": "cuentos",
+  "desc": "Rabí Akiva, el rey David y una reina que perdió sus joyas. Historias de los Sabios que se cuentan desde hace siglos.",
+  "n": 3
+ },
+ {
+  "id": "cuentos-perasha",
+  "titulo": "Cuentos de la Parashá",
+  "grupo": "cuentos",
+  "desc": "Keter narra un cuento para cada parashá: un diamante, un etrog, un viaje a París. Historias de rabinos y de gente común, para escuchar en familia.",
+  "n": 6
+ }
+]
