@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --import tsx --test tests/januca.test.ts tests/datos.test.ts tests/parasha.test.ts tests/sugerir.test.ts tests/calendario.test.ts tests/agregar.test.ts tests/casa.test.ts",
+    "test": "node --import tsx --test tests/januca.test.ts tests/datos.test.ts tests/parasha.test.ts tests/sugerir.test.ts tests/calendario.test.ts tests/agregar.test.ts tests/casa.test.ts tests/taller.test.ts",
     "video": "node scripts/agregar-video.mjs"
   },
   "dependencies": {

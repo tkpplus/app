@@ -1,0 +1,87 @@
+/* El taller de TKP+: imprimibles, pintar en pantalla, la hoja de Shabat, el álbum, la fiesta que se acerca y la tienda. */
+
+/* Papel que se asoma: una hoja para colorear, siempre blanca */
+.hojita { height: auto; border-radius: 6px; background: #fff; box-shadow: 0 12px 28px -10px rgb(0 0 0 / .55); rotate: 4deg; }
+.progreso { height: 12px; border-radius: 99px; background: rgb(255 255 255 / .14); overflow: hidden; } .progreso i { display: block; height: 100%; border-radius: inherit; background: var(--acento); transform-origin: left; transition: transform 600ms var(--salida); }
+[data-falta] > img, img[data-falta] { filter: grayscale(1) brightness(.85); opacity: .5; }
+
+/* Aprender: las dos puertas de papel */
+.aula .de-papel { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-4); }
+.aula .de-papel h2, .aula .de-papel p { max-width: 58%; }
+.puerta > img.hojita { height: auto; width: 132px; right: 34px; bottom: -26px; transform: none; } .puerta > img.pegada { height: auto; width: 178px; right: 24px; bottom: 26px; border-radius: 16px; border: 5px solid #fff; rotate: -5deg; box-shadow: 0 10px 22px -10px rgb(18 56 79 / .6); transform: none; }
+@media (hover: hover) { .puerta:hover > img.hojita { transform: translateY(-12px); } .puerta:hover > img.pegada { transform: scale(1.05); } }
+
+/* En la parashá: su estampa y su dibujo */
+.premio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-4); margin-top: var(--e-6); }
+.premio > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--e-5); align-items: center; padding: 28px; }
+.premio h2 { font-size: 1.625rem; line-height: 1.1; margin-bottom: 6px; } .premio .acciones { margin-top: var(--e-4); gap: 8px; } .premio .boton { padding: 0 16px; }
+.premio img { width: 100%; height: auto; } .premio .estampa { border-radius: 18px; border: 6px solid #fff; box-shadow: 0 10px 24px -12px rgb(15 64 48 / .7); } .premio .hojita { max-width: 190px; justify-self: center; }
+.premio [data-nueva] { animation: pegar 620ms cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes pegar { from { transform: scale(1.5) rotate(-14deg); opacity: 0; } }
+
+/* Para imprimir */
+.mesa-papel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); align-items: center; margin-bottom: var(--e-6); }
+.mesa-papel h1 { font-size: var(--t-2xl); line-height: 1.02; } .mesa-papel p { max-width: 32rem; margin: var(--e-4) 0 var(--e-5); font-size: 1.1875rem; color: var(--texto-suave); }
+.hojas { position: relative; height: clamp(300px, 34vw, 480px); } .hojas img { position: absolute; top: 0; height: 100%; width: auto; border-radius: 8px; background: #fff; box-shadow: 0 24px 50px -18px rgb(0 0 0 / .7); } .hojas img:first-child { right: 4%; rotate: 7deg; top: 5%; height: 92%; } .hojas img:last-child { right: 34%; rotate: -4deg; }
+.aviso-shabat { display: flex; align-items: center; gap: var(--e-4); padding: 14px 24px 14px 14px; margin-bottom: var(--e-6); transition: transform var(--medio) var(--salida); } .aviso-shabat img { width: 68px; height: 68px; object-fit: contain; flex: none; } .aviso-shabat span { flex: 1; } .aviso-shabat strong { display: block; font-size: 1.25rem; } .aviso-shabat svg { flex: none; }
+@media (hover: hover) { .aviso-shabat:hover { transform: translateY(-3px); } }
+.de-grupo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); margin: var(--e-6) 0 var(--e-4); } .de-grupo h2 { font-size: var(--t-xl); }
+.papeles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--e-6) var(--e-4); }
+.papel-dibujo { position: relative; min-width: 0; } .papel-dibujo > a:first-child { display: block; } .papel-dibujo a > img { width: 100%; height: auto; border-radius: 8px; background: #fff; margin-bottom: 12px; transition: transform var(--medio) var(--salida); }
+.papel-dibujo strong { display: block; font: 600 1.25rem/1.15 var(--letra-juego); } .papel-dibujo a > span { display: block; color: var(--texto-suave); }
+.papel-dibujo .icono { position: absolute; right: 8px; top: 8px; width: 46px; height: 46px; background: var(--tinta-0); color: var(--texto); border-radius: 99px; display: grid; place-items: center; } .papel-dibujo .icono:hover { background: var(--tinta-3); }
+@media (hover: hover) { .papel-dibujo > a:first-child:hover > img { transform: translateY(-5px) rotate(-1deg); } }
+
+/* Pintar */
+.pintar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); grid-template-rows: auto 1fr; gap: var(--e-4) var(--e-6); align-items: start; }
+.pintar > header { grid-column: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--e-3); } .pintar h1 { font-size: var(--t-xl); line-height: 1.1; } .pintar > header .fichas { grid-column: 1/-1; }
+.atril { grid-column: 1; grid-row: 1/3; display: grid; justify-items: center; } .atril canvas { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - var(--barra-alto) - 64px); border-radius: 10px; background: #fff; cursor: crosshair; touch-action: manipulation; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .8); }
+.crayones { grid-column: 2; display: grid; gap: var(--e-5); } .crayones > div:first-child { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.crayones [aria-pressed] { aspect-ratio: 1; min-height: 44px; border-radius: 50%; border: 0; box-shadow: inset 0 -5px 0 rgb(0 0 0 / .16), inset 0 0 0 1px rgb(255 255 255 / .2); transition: transform var(--rapido) var(--salida); } .crayones [aria-pressed=true] { transform: scale(.84); outline: 4px solid var(--hueso-0); outline-offset: 4px; }
+.crayones [aria-pressed]:focus-visible { outline: 4px solid var(--acento); outline-offset: 4px; }
+
+/* La hoja de Shabat: en pantalla se ve como el papel que sale de la impresora */
+.impresa { display: block; width: min(100%, 820px); background: #fff; color: #1d1a22; border-radius: 6px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .8); margin: 0 auto var(--e-6); } article.impresa { padding: clamp(22px, 5vw, 56px); display: grid; gap: var(--e-5); line-height: 1.5; } .impresa.dibujo { height: auto; }
+.impresa > header { display: flex; align-items: center; gap: var(--e-4); padding-bottom: var(--e-4); border-bottom: 3px solid #1d1a22; } .impresa > header img { width: 92px; height: auto; } .impresa > header div { flex: 1; min-width: 0; } .impresa h2 { font-size: 2.125rem; line-height: 1.05; } .impresa > header .he { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+.impresa h3 { font-size: 1.25rem; margin-bottom: 6px; } .impresa section p + p { margin-top: .6em; } .impresa .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); } .impresa .dos > div { display: grid; gap: var(--e-5); align-content: start; }
+.impresa ol { list-style: decimal; margin: 0; padding-left: 1.3em; display: grid; gap: 10px; } .impresa .gran .he { display: block; text-align: left; font-size: 2.5rem; font-weight: 700; line-height: 1.2; } .impresa mark { background: #fbe9b8; color: inherit; padding: 14px 18px; border-radius: 10px; font-size: 1.1875rem; font-weight: 600; } .impresa footer { font-size: .875rem; color: #55505e; }
+@media (max-width: 640px) { .impresa .dos { grid-template-columns: minmax(0, 1fr); } .impresa > header { flex-wrap: wrap; } .impresa > header img { width: 64px; } .impresa h2 { font-size: 1.625rem; } .impresa > header .he { width: 100%; text-align: right; } }
+@media print {
+  @page { size: auto; margin: 12mm; }
+  html, body { background: #fff !important; } body:has(.hoja-shabat) :is(.saltar, .barra, .pie, .pestanas, .hoja-shabat > .cabeza) { display: none !important; }
+  .hoja-shabat { padding: 0 !important; } .impresa { width: 100%; box-shadow: none; border-radius: 0; margin: 0; } article.impresa { padding: 0; font-size: 14pt; line-height: 1.45; gap: 20px; break-after: page; } .impresa .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .impresa.dibujo { width: auto; max-width: 100%; max-height: 250mm; margin: 0 auto; break-inside: avoid; } .impresa mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Álbum */
+.album .cabeza { max-width: 40rem; } .album section + section { margin-top: var(--e-7); } .album section > h2 { font-size: var(--t-xl); margin-bottom: var(--e-4); }
+.estampas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--e-5) var(--e-4); } .estampas a { display: block; } .estampas img { width: 100%; height: auto; border-radius: 16px; border: 5px solid var(--hueso-0); transition: transform var(--medio) var(--salida); } .estampas strong { display: block; margin-top: 8px; font-weight: 600; }
+.estampas [data-falta] > img { border-color: transparent; } .estampas [data-falta] strong, .caras [data-falta] strong { color: var(--texto-suave); font-weight: 500; }
+.caras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--e-4); } .caras a { display: grid; justify-items: center; gap: 8px; text-align: center; } .caras img { width: 100%; max-width: 140px; aspect-ratio: 1; object-fit: contain; object-position: bottom; border-radius: 50%; background: var(--tono); transition: transform var(--medio) var(--salida); }
+@media (hover: hover) { .estampas a:hover img, .caras a:hover img { transform: translateY(-4px) rotate(-1.5deg); } }
+
+/* La fiesta que se acerca */
+.festejo { position: relative; margin: 0 var(--orilla) var(--e-7); padding: 68px clamp(20px, 4vw, 56px) clamp(24px, 3.4vw, 44px); border-radius: 28px; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 56px); align-items: center; background: color-mix(in srgb, var(--c1) 20%, var(--tinta-1)); }
+.festejo .cartel { width: clamp(140px, 17vw, 230px); height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radio-g); } .festejo .hojita { width: clamp(110px, 12vw, 168px); }
+.festejo h2 { font: 600 var(--t-2xl)/1 var(--letra-juego); } .festejo .cuando { margin: 10px 0 12px; font-size: 1.1875rem; font-weight: 600; color: color-mix(in srgb, var(--c1) 55%, var(--hueso-0)); } .festejo p { max-width: 34rem; } .festejo .acciones { margin-top: var(--e-5); } .festejo .boton { white-space: normal; text-align: left; }
+.banderines { position: absolute; inset: 0 0 auto; height: 46px; background: conic-gradient(from -28deg at 50% 100%, var(--c1) 56deg, transparent 0) 0 0/138px 40px, conic-gradient(from -28deg at 50% 100%, var(--c2) 56deg, transparent 0) 46px 0/138px 40px, conic-gradient(from -28deg at 50% 100%, var(--c3) 56deg, transparent 0) 92px 0/138px 40px; background-repeat: repeat-x; }
+.semana .para-casa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-4); margin-top: var(--e-4); } .para-casa a { display: flex; align-items: center; gap: var(--e-4); padding: 16px 22px; border-radius: var(--radio-g); background: rgb(255 255 255 / .08); transition: background-color var(--rapido); } .para-casa a:hover { background: rgb(255 255 255 / .16); } .para-casa svg { color: var(--acento); flex: none; } .para-casa span { color: var(--texto-suave); } .para-casa strong { display: block; color: var(--texto); font-size: 1.125rem; }
+
+/* Tienda e invitación al canal */
+.tienda-pronto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e-7); align-items: center; min-height: 60dvh; } .tienda-pronto h1 { font-size: var(--t-2xl); line-height: 1.02; } .tienda-pronto p { max-width: 32rem; margin: var(--e-4) 0 var(--e-5); font-size: 1.1875rem; color: var(--texto-suave); }
+.libros { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--e-6) var(--e-5); } .libros li { display: grid; gap: 10px; align-content: start; justify-items: start; } .libros img { width: 100%; height: auto; border-radius: 8px; } .libros h2 { font-size: var(--t-l); } .libros p { color: var(--texto-suave); }
+.final .invita { min-height: 44px; display: inline-flex; align-items: center; color: var(--texto-suave); text-decoration: underline; text-underline-offset: 4px; } .final .invita:hover { color: var(--texto); }
+
+@media (max-width: 1000px) { .premio { grid-template-columns: minmax(0, 1fr); } .festejo { grid-template-columns: auto minmax(0, 1fr); } .festejo .hojita { display: none; } }
+@media (max-width: 900px) {
+  .mesa-papel, .tienda-pronto, .aula .de-papel, .semana .para-casa { grid-template-columns: minmax(0, 1fr); } .hojas { height: 300px; } .hojas img:last-child { right: auto; left: 2%; }
+  /* Los colores se quedan a la mano, justo arriba de las pestañas, mientras se recorre el dibujo. */
+  .pintar { display: flex; flex-direction: column; align-items: stretch; } .atril canvas { max-height: none; width: 100%; } .crayones { display: contents; }
+  .crayones > div:first-child { position: sticky; z-index: 2; bottom: calc(66px + env(safe-area-inset-bottom)); display: flex; gap: 12px; margin: 0 calc(-1 * var(--orilla)); padding: 12px var(--orilla); overflow-x: auto; scrollbar-width: none; background: var(--tinta-1); }
+  .crayones [aria-pressed] { flex: none; width: 48px; } .caras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .papeles, .estampas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .premio > div { padding: 20px; gap: var(--e-4); } .premio h2 { font-size: 1.375rem; } .premio .boton { flex: 1 1 auto; }
+  .festejo { grid-template-columns: minmax(0, 1fr); padding-top: 60px; } .festejo .cartel { width: 100%; aspect-ratio: 16/10; object-position: 50% 25%; } .festejo .boton { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .premio [data-nueva] { animation: none; } .progreso i { transition: none; } }

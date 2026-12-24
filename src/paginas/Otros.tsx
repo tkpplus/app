@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Pencil, Plus, Search } from 'lucide-react';
+import { ArrowLeft, Pencil, Plus, Search, Sticker } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { amigo, amigos, ayudantes, buscar, juego, publicados, retrato, serie, video, videos } from '../lib/datos';
 import { type Perfil, borrarPerfil, crearPerfil, editarPerfil, elegirPerfil, useEstado, usePerfil, esPeques } from '../lib/perfil';
@@ -87,7 +87,7 @@ export function MiLista() {
   const vistos = Object.entries(p.avance).sort((a, b) => b[1].cuando - a[1].cuando).map(([id]) => video(id)).filter((x) => !!x).slice(0, 12);
   return (
     <div className="pagina">
-      <div className="cabeza"><h1>La lista de {p.nombre}</h1></div>
+      <div className="cabeza"><h1>La lista de {p.nombre}</h1><div className="acciones"><Link className="boton" to="/mi-album" viewTransition><Sticker size={20} />Abrir mi álbum de estampas</Link></div></div>
       {!vs.length && !ss.length && !js.length && <div className="vacio"><h2>Todavía no guardas nada</h2><p>Toca el signo de más en cualquier video, serie o juego y te espera aquí.</p><Link className="boton oro" to="/ver">Buscar qué ver</Link></div>}
       <div className="cuerpo" style={{ padding: 0 }}>
         {ss.length > 0 && <section><h2>Series</h2><div className="malla posters">{ss.map((s) => <TarjetaSerie key={s.id} s={s} />)}</div></section>}

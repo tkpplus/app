@@ -16,7 +16,7 @@ const MUNDOS = [
 /** El título de la pestaña. Parashot, juegos y videos ponen el suyo. */
 const TITULOS: Record<string, string> = {
   '/ver': 'Ver', '/cortos': 'Cortos', '/amigos': 'Los amigos', '/jugar': 'Jugar', '/aprender': 'Aprender', '/aprender/alef-bet': 'Alef-bet', '/aprender/berajot': 'Berajot',
-  '/aprender/fiestas': 'Fiestas', '/aprender/calendario': 'Calendario', '/aprender/la-tora': '¿Qué es la Torá?', '/mi-lista': 'Mi lista', '/buscar': 'Buscar', '/nosotros': 'Nosotros',
+  '/aprender/fiestas': 'Fiestas', '/aprender/calendario': 'Calendario', '/aprender/la-tora': '¿Qué es la Torá?', '/aprender/imprimibles': 'Para imprimir', '/aprender/shabat': 'La hoja de Shabat', '/mi-album': 'Mi álbum', '/tienda': 'Tienda', '/mi-lista': 'Mi lista', '/buscar': 'Buscar', '/nosotros': 'Nosotros',
   '/contacto': 'Contacto', '/privacidad': 'Privacidad', '/terminos': 'Términos',
 };
 const tituloDe = (ruta: string) => {

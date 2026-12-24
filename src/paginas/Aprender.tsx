@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Play, Square, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Paintbrush, Play, Printer, Square, Volume2 } from 'lucide-react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { fechaHebrea } from '../lib/calendario';
 import { ALEF_BET } from '../data/alefbet';
 import { BERAJOT } from '../data/berajot';
 import { type Parasha, LIBROS, color, fechaLarga, parashot, proximasFiestas, publicados, retrato, semana, videos, videosDeParasha, arte, poster, EN_HEBREO } from '../lib/datos';
-import { esPeques, usePerfil } from '../lib/perfil';
+import { dibujoDeParasha, estampa, mini } from '../lib/colorear';
+import { estampasDe } from '../lib/estampas';
+import { esPeques, ganarEstampa, usePerfil } from '../lib/perfil';
 import { CineParasha } from '../ui/Parasha';
 import { usarAmbiente } from '../ui/Portada';
 import { Reto } from '../ui/Reto';
@@ -64,6 +66,10 @@ export function Aprender() {
         <Link className="puerta pastel rosa" to="/aprender/fiestas" viewTransition><img src={retrato('keter')} alt="" /><h2>Fiestas</h2><p>{prox ? `Sigue ${prox.nombre}, ${prox.dias === 0 ? 'empieza hoy' : `faltan ${prox.dias} días`}` : 'Todo el año judío'}</p></Link>
         <Link className="puerta pastel lila" to="/aprender/la-tora" viewTransition><img src={retrato('yosef')} alt="" /><h2>¿Qué es la Torá?</h2><p>Sus cinco libros y las mitzvot</p></Link>
         </div>
+        <div className="de-papel">
+          <Link className="puerta pastel durazno" to="/aprender/imprimibles" viewTransition><img className="hojita" src={mini(dibujoDeParasha(p.n).id)} alt="" /><h2>Para imprimir y colorear</h2><p>Un dibujo por cada parashá y cada fiesta</p></Link>
+          <Link className="puerta pastel cielo" to="/mi-album" viewTransition><img className="pegada" src={estampa(dibujoDeParasha(p.n).id)} alt="" /><h2>Mi álbum</h2><p>Gana una estampa por cada parashá</p></Link>
+        </div>
       </div>
       <h2 style={{ fontSize: 'var(--t-xl)', marginBottom: 20 }}>Las 54 parashot</h2>
       {LIBROS.map((l) => (
@@ -85,7 +91,11 @@ function Hoja({ p }: { p: Parasha }) {
   const reto = useRef<HTMLElement>(null);
   const hay = videosDeParasha(p.n);
   usarAmbiente(color(hay[0]?.id ?? 'estudio'));
-  const peques = esPeques(usePerfil());
+  const perfil = usePerfil();
+  const peques = esPeques(perfil);
+  const d = dibujoDeParasha(p.n);
+  const ganada = estampasDe(perfil).parashot.has(p.n);
+  const antes = useRef(ganada);
   const [nivel, setNivel] = useState(peques ? 0 : 1);
   const texto = [[p.resumen], p.texto, p.completo][nivel];
   const ant = parashot[p.n - 2]; const sig = parashot[p.n];
@@ -113,7 +123,14 @@ function Hoja({ p }: { p: Parasha }) {
         {p.dato && <div className="pastel sol sabias"><h2>¿Sabías que…?</h2><p>{p.dato}</p><img src={retrato('benny')} alt="" loading="lazy" /></div>}
         {p.actividad && <div className="pastel menta"><h2>Para hacer en familia</h2><p>{p.actividad}</p><img src={retrato('keter')} alt="" loading="lazy" /></div>}
       </div>
-      {p.preguntas.length > 0 && <section id="reto" ref={reto} className="pastel lila reto-parasha" aria-label={`Reto de ${p.nombre}`}><Reto preguntas={p.preguntas} /><img src={retrato('avraham')} alt="" loading="lazy" /></section>}
+      {p.preguntas.length > 0 && <section id="reto" ref={reto} className="pastel lila reto-parasha" aria-label={`Reto de ${p.nombre}`}><Reto preguntas={p.preguntas} alTerminar={() => ganarEstampa(p.n)} /><img src={retrato('avraham')} alt="" loading="lazy" /></section>}
+      <section className="premio" aria-label={`Estampa y dibujo de ${p.nombre}`}>
+        <div className="pastel menta"><img className="estampa" data-falta={!ganada || undefined} data-nueva={(ganada && !antes.current) || undefined} src={estampa(d.id)} alt="" loading="lazy" width="440" height="378" />
+          <div aria-live="polite"><h2>{ganada ? '¡Esta estampa es tuya!' : 'Gana esta estampa'}</h2><p>{ganada ? 'Ya está pegada en tu álbum.' : 'Lee la historia, contesta el reto o mira un video hasta el final.'}</p>
+            <div className="acciones">{!ganada && <button className="boton" onClick={() => ganarEstampa(p.n)}><Check size={20} />Ya la leí</button>}<Link className="boton" to="/mi-album" viewTransition>Ver mi álbum</Link></div></div></div>
+        <div className="pastel durazno"><img className="hojita" src={mini(d.id)} alt="" loading="lazy" width="420" height="544" />
+          <div><h2>Colorea {p.nombre}</h2><p>{d.escena}</p><div className="acciones"><Link className="boton" to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><a className="boton" href={d.pdf} target="_blank" rel="noreferrer" aria-label={`Imprimir el dibujo de ${p.nombre}`}><Printer size={20} />Imprimir</a></div></div></div>
+      </section>
       <nav className="vecinas" aria-label="Otras parashot">
         {ant ? <Link className="boton" to={`/aprender/parasha/${ant.n}`}><ArrowLeft size={20} />{ant.nombre}</Link> : <span />}
         {sig && <Link className="boton" to={`/aprender/parasha/${sig.n}`}>{sig.nombre}<ArrowRight size={20} /></Link>}

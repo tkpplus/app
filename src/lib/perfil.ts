@@ -10,6 +10,8 @@ export interface Perfil {
   records: Record<string, number>;
   /** Videos marcados con «Me gusta», el más reciente primero. Los perfiles de antes no lo tienen. */
   gusta?: string[];
+  /** Parashot leídas o con su reto contestado. Las de los videos vistos salen de `avance`. */
+  estampas?: number[];
 }
 interface Estado { perfiles: Perfil[]; activo: string | null }
 
@@ -65,6 +67,9 @@ export function alternarLista(clave: string) {
 }
 export function alternarGusta(id: string) {
   cambiar((p) => { const g = p.gusta ?? []; return { ...p, gusta: g.includes(id) ? g.filter((x) => x !== id) : [id, ...g] }; });
+}
+export function ganarEstampa(n: number) {
+  if (!actual().estampas?.includes(n)) cambiar((p) => ({ ...p, estampas: [...(p.estampas ?? []), n] }));
 }
 export function anotarAvance(id: string, t: number, d: number) {
   if (!d || t < 3) return;

@@ -3,6 +3,9 @@ import { Mail, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { REDES } from '../lib/contacto';
 import { amigo, arte, imagenSerie, retrato } from '../lib/datos';
+import { esPeques, usePerfil } from '../lib/perfil';
+import tienda from '../data/tienda.json';
+import { TrasElCristal } from '../ui/EnProduccion';
 import { usarAmbiente } from '../ui/Portada';
 
 /* ---------- Nosotros ---------- */
@@ -66,6 +69,28 @@ export function Nosotros() {
   );
 }
 
+/* ---------- Tienda ---------- */
+interface Libro { titulo: string; texto: string; imagen: string; enlace: string }
+/** Los libros se agregan en src/data/tienda.json con su enlace a Amazon. Mientras esté vacío, la página avisa que vienen en camino. */
+export function Tienda() {
+  usarAmbiente('#5a3a22');
+  const peques = esPeques(usePerfil());
+  const libros = tienda as Libro[];
+  if (libros.length) return (
+    <div className="pagina"><div className="cabeza"><h1>Tienda</h1><p>Los libros se compran en Amazon, que se encarga del pago y del envío.</p></div>
+      <ul className="libros">{libros.map((l) => <li key={l.enlace}><img src={l.imagen} alt="" loading="lazy" /><h2>{l.titulo}</h2><p>{l.texto}</p>{!peques && <a className="boton oro" href={l.enlace} target="_blank" rel="noreferrer">Ver en Amazon</a>}</li>)}</ul></div>
+  );
+  return (
+    <div className="pagina">
+      <div className="tienda-pronto">
+        <div><h1>Los libros vienen en camino</h1><p>Estamos preparando los primeros libros de Torah Kids Puppets. Se venderán en Amazon y aquí pondremos el enlace.</p>
+          <div className="acciones"><Link className="boton oro" to="/aprender/imprimibles" viewTransition>Imprimir dibujos gratis</Link>{!peques && <a className="boton" href={REDES[1].a} target="_blank" rel="noreferrer">Enterarme en Instagram</a>}</div></div>
+        <TrasElCristal src={arte('patio', true)} />
+      </div>
+    </div>
+  );
+}
+
 /* ---------- Contacto ---------- */
 export function Contacto() {
   usarAmbiente('#1d3140');
@@ -97,7 +122,7 @@ const Redes = () => <Link to="/contacto" viewTransition>nuestras redes</Link>;
 
 export function Privacidad() {
   return <Legal titulo="Privacidad" intro="TKP+ es para niños y sus familias. No pedimos cuenta, correo ni contraseña." l={[
-    ['guarda', 'Qué se guarda', <><p>Los nombres de los perfiles, la lista, lo que te gusta, los récords de los juegos, tus ajustes del reproductor y hasta dónde viste cada video.</p><p>Todo queda en este navegador y no nos llega a nosotros. Se borra al eliminar el perfil o los datos del sitio.</p></>],
+    ['guarda', 'Qué se guarda', <><p>Los nombres de los perfiles, la lista, lo que te gusta, los récords de los juegos, tus ajustes del reproductor y hasta dónde viste cada video. También las estampas que ganas y los dibujos que coloreas.</p><p>Todo queda en este navegador y no nos llega a nosotros. Se borra al eliminar el perfil o los datos del sitio.</p></>],
     ['videos', 'Los videos', <p>Se reproducen con YouTube en su modo de privacidad mejorada. Al abrir un video se cargan el reproductor y algunas imágenes desde los servidores de YouTube, que es de Google y aplica sus propias reglas de privacidad.</p>],
     ['voz', 'La lectura en voz alta', <p>Usa la voz que ofrece tu navegador. Algunas voces se procesan en internet, según el navegador.</p>],
     ['menores', 'Los niños', <p>No pedimos datos personales a los niños. Para el nombre del perfil basta un apodo. Recomendamos que un adulto acompañe la navegación.</p>],

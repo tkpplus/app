@@ -6,6 +6,7 @@ import '@fontsource-variable/fraunces/wght-italic.css';
 import '@fontsource-variable/fredoka/wght.css';
 import './estilos/app.css';
 import './estilos/mundos.css';
+import './estilos/taller.css';
 import { LIBROS, serie } from './lib/datos';
 import { activarFlechas } from './lib/foco';
 import { Entrada } from './ui/Entrada';
@@ -17,6 +18,7 @@ const deVer = () => import('./paginas/Ver');
 const deJugar = () => import('./paginas/Jugar');
 const deAprender = () => import('./paginas/Aprender');
 const deCasa = () => import('./paginas/Casa');
+const deTaller = () => import('./paginas/Taller');
 const deOtros = () => import('./paginas/Otros');
 const perezoso = <M, K extends keyof M>(f: () => Promise<M>, k: K) => {
   const C = lazy(async () => ({ default: (await f())[k] as React.ComponentType }));
@@ -56,6 +58,11 @@ const rutas = createBrowserRouter([{ errorElement: <Tropiezo />, children: [
       { path: '/aprender/fiestas', element: perezoso(deAprender, 'Fiestas') },
       { path: '/aprender/calendario', element: perezoso(() => import('./paginas/Calendario'), 'Calendario') },
       { path: '/aprender/la-tora', element: perezoso(() => import('./paginas/LaTora'), 'LaTora') },
+      { path: '/aprender/imprimibles', element: perezoso(deTaller, 'Imprimibles') },
+      { path: '/aprender/pintar/:id', element: perezoso(deTaller, 'Pintar') },
+      { path: '/aprender/shabat', element: perezoso(deTaller, 'HojaShabat') },
+      { path: '/mi-album', element: perezoso(deTaller, 'Album') },
+      { path: '/tienda', element: perezoso(deCasa, 'Tienda') },
       { path: '/mi-lista', element: perezoso(deOtros, 'MiLista') },
       { path: '/buscar', element: perezoso(deOtros, 'Buscar') },
       { path: '/nosotros', element: perezoso(deCasa, 'Nosotros') },

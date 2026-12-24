@@ -42,10 +42,14 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 | Pie de página | `src/ui/Pie.tsx` |
 | Trivia, berajot y letras | `src/data/trivia.json`, `berajot.ts`, `alefbet.ts` |
 | Amigos, juegos y fiestas | `src/lib/datos.ts` |
+| Imprimibles | PDF en `public/imprimibles`, lista en `src/data/colorear.json`. Todo se rehace con `scripts/colorear.mjs`; los colores de las estampas están en `scripts/estampas.mjs` |
+| Tienda | `src/data/tienda.json`: `titulo`, `texto`, `imagen`, `enlace`. Vacía avisa que los libros vienen en camino |
+| Fiestas que visten el inicio | `TRAJES` en `src/lib/festejo.ts`: días que dura y colores de los banderines |
 | Colores, letra y espacios | `src/estilos/tokens.css` |
 
 ## Lo que conviene saber
 
+- Los PDF de Shabat, Janucá y el cuadernillo de fiestas llevan corregido el orden de dos frases en hebreo de la escena. Si se vuelven a generar desde el material original, hay que corregirlas otra vez.
 - Los videos se reproducen desde YouTube. Un video privado no se puede mostrar.
 - Los perfiles, la lista y el avance se guardan en el navegador de cada aparato. No hay cuentas ni servidor.
 - El calendario de parashot y fiestas (`src/data/calendario.json`) sigue el orden de la diáspora y termina en 2032.

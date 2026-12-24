@@ -1,5 +1,6 @@
 import { type CSSProperties, type PointerEvent, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Captions, CircleHelp, ExternalLink, ListVideo, Maximize, Minimize, Pause, Play, RectangleHorizontal, Repeat, RotateCcw, RotateCw, Settings2, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
+import { SUSCRIBIRSE } from '../lib/contacto';
 import { Link, ScrollRestoration, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { type Video, anterior, duracion, imagenVideo, minutos, parashot, publicados, serie, siguiente, video, videos, videosDe } from '../lib/datos';
 import { VELOCIDADES, cambiarGustos, usarGustos } from '../lib/gustos';
@@ -151,7 +152,7 @@ function Sala({ v, n }: { v: Video; n: number }) {
               <div className="final" role="alert"><h2>No pudimos abrir este video</h2><p>Revisa tu conexión e inténtalo otra vez, o míralo en YouTube.</p>
                 <div className="acciones"><button className="boton oro" onClick={() => location.reload()}><RotateCcw size={20} />Reintentar</button><a className="boton" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer"><ExternalLink size={20} />Abrir en YouTube</a></div></div>
             )}
-            {fase === 'fin' && !repetir && <Final v={v} sig={sig} n={n} ruta={ruta} tope={peques ? 2 : 3} seguir={g.seguir} repetir={otraVez} />}
+            {fase === 'fin' && !repetir && <Final v={v} peques={peques} sig={sig} n={n} ruta={ruta} tope={peques ? 2 : 3} seguir={g.seguir} repetir={otraVez} />}
           </div>
           <div className="consola" ref={consola}>
             <div className="linea"><span>{duracion(t)}</span>
@@ -207,6 +208,7 @@ function Sala({ v, n }: { v: Video; n: number }) {
               {p && p.preguntas.length > 0 && <Link className="boton" to={`/aprender/parasha/${p.n}#reto`} viewTransition><CircleHelp size={20} />Contestar el reto</Link>}
               <Guardar clave={`v:${v.id}`} titulo={v.titulo} texto />
               <MeGusta v={v} texto />
+              {!peques && <a className="boton" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer"><ExternalLink size={20} />Ver en YouTube</a>}
             </div></div>
           <Salen quien={v.quien} />
         </div>
@@ -259,7 +261,7 @@ function Episodios({ v, l, titulo, ruta, n }: { v: Video; l: Video[]; titulo: st
   );
 }
 
-function Final({ v, sig, n, ruta, tope, seguir, repetir }: { v: Video; sig?: Video; n: number; ruta: (x: Video) => string; tope: number; seguir: boolean; repetir: () => void }) {
+function Final({ v, peques, sig, n, ruta, tope, seguir, repetir }: { v: Video; peques: boolean; sig?: Video; n: number; ruta: (x: Video) => string; tope: number; seguir: boolean; repetir: () => void }) {
   const nav = useNavigate();
   const [seg, setSeg] = useState(10);
   const [quieto, setQuieto] = useState(!seguir || solos >= tope);
@@ -286,6 +288,7 @@ function Final({ v, sig, n, ruta, tope, seguir, repetir }: { v: Video; sig?: Vid
         <button className="boton" onClick={repetir}><RotateCcw size={20} />Verlo otra vez</button>
         {sig && !quieto && <button className="boton" onClick={() => setQuieto(true)}>Quedarme aquí</button>}
       </div>
+      {!peques && <a className="invita" href={SUSCRIBIRSE} target="_blank" rel="noreferrer">Suscríbete al canal y entérate de cada estreno</a>}
     </div>
   );
 }

@@ -1,0 +1,175 @@
+import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Download, Eraser, Paintbrush, Printer, Undo2 } from 'lucide-react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { type Dibujo, GRUPOS, dibujo, dibujoDeParasha, dibujos, estampa, hoja, mini, pintarZona } from '../lib/colorear';
+import { EN_HEBREO, LIBROS, amigos, fechaLarga, parashot, retrato, semana } from '../lib/datos';
+import { TOTAL, cuantas, estampasDe } from '../lib/estampas';
+import { usePerfil } from '../lib/perfil';
+import { usarAmbiente } from '../ui/Portada';
+import { tono } from '../ui/Tarjetas';
+import { NoEncontrado } from './NoEncontrado';
+
+/* ---------- Para imprimir ---------- */
+function Papel({ d }: { d: Dibujo }) {
+  return (
+    <li className="papel-dibujo">
+      <Link to={`/aprender/pintar/${d.id}`} viewTransition><img src={mini(d.id)} alt="" loading="lazy" width="420" height="544" /><strong>{d.nombre}</strong><span>{d.escena}</span></Link>
+      <a className="icono" href={d.pdf} target="_blank" rel="noreferrer" aria-label={`Imprimir ${d.nombre} (PDF)`}><Printer size={20} /></a>
+    </li>
+  );
+}
+export function Imprimibles() {
+  usarAmbiente('#2c5a78');
+  const [q, setQ] = useSearchParams();
+  const s = semana();
+  const hoy = dibujoDeParasha(s?.parashot[0].n ?? 1);
+  const g = Number(q.get('de')) || hoy.grupo;
+  const grupo = GRUPOS.find((x) => x.g === g) ?? GRUPOS[0];
+  const l = dibujos.filter((d) => d.grupo === grupo.g);
+  return (
+    <div className="pagina infantil">
+      <div className="mesa-papel">
+        <div>
+          <h1>Para imprimir y colorear</h1>
+          <p>El dibujo de {hoy.nombre} es el de este Shabat. Cada uno trae la escena y una hoja más sencilla con su palabra en hebreo.</p>
+          <div className="acciones"><Link className="boton oro" to={`/aprender/pintar/${hoy.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><a className="boton" href={hoy.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir</a></div>
+        </div>
+        <div className="hojas" aria-hidden><img src={hoja(hoy.id, true)} alt="" width="1224" height="1584" /><img src={hoja(hoy.id)} alt="" width="1224" height="1584" /></div>
+      </div>
+      <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img src={retrato('yosef')} alt="" /><span><strong>La hoja de Shabat</strong>Un resumen de la parashá y preguntas para platicar en la mesa, en papel</span><Printer size={26} /></Link>
+      <div className="fichas" role="group" aria-label="Elegir dibujos">{GRUPOS.map((x) => <button key={x.g} className="ficha" aria-pressed={x.g === grupo.g} onClick={() => setQ({ de: String(x.g) }, { replace: true, preventScrollReset: true })}>{x.nombre}</button>)}</div>
+      <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Los {l.length} dibujos en un PDF</a></div>
+      <ul className="papeles" key={grupo.g}>{l.map((d) => <Papel key={d.id} d={d} />)}</ul>
+    </div>
+  );
+}
+
+/* ---------- Pintar en la pantalla ---------- */
+const COLORES: [string, string][] = [
+  ['Rojo', '#e5484d'], ['Naranja', '#ff9440'], ['Amarillo', '#ffd23f'], ['Verde claro', '#a6d96a'], ['Verde', '#3d9a50'], ['Celeste', '#8fd3f2'], ['Azul', '#3a77c9'], ['Morado', '#8a5cc4'],
+  ['Rosa', '#f79ac0'], ['Durazno', '#f1c6a6'], ['Canela', '#d09a6c'], ['Café', '#7d4f30'], ['Gris', '#a9adb5'], ['Negro', '#33323a'], ['Blanco', '#ffffff'],
+];
+const aNumero = (h: string) => (255 << 24 | parseInt(h.slice(5, 7), 16) << 16 | parseInt(h.slice(3, 5), 16) << 8 | parseInt(h.slice(1, 3), 16)) >>> 0;
+type Toque = [x: number, y: number, color: number];
+const claveDe = (id: string, palabra: boolean) => `tkp.plus.pintura.${id}${palabra ? '-2' : ''}`;
+const guardados = (k: string): Toque[] => { try { const l = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(l) ? l.filter((t) => Array.isArray(t) && t.length === 3 && t.every(Number.isInteger) && COLORES[t[2]]) : []; } catch { return []; } };
+
+export function Pintar() {
+  const d = dibujo(useParams().id);
+  const [palabra, setPalabra] = useState(false);
+  return d ? <Lienzo key={`${d.id}${palabra}`} d={d} palabra={palabra} cambiar={setPalabra} /> : <NoEncontrado que="Ese dibujo" />;
+}
+function Lienzo({ d, palabra, cambiar }: { d: Dibujo; palabra: boolean; cambiar: (p: boolean) => void }) {
+  usarAmbiente('#2c5a78');
+  const nav = useNavigate();
+  const clave = claveDe(d.id, palabra);
+  const lienzo = useRef<HTMLCanvasElement>(null);
+  const papel = useRef<{ raya: Uint8Array; capa: Uint32Array; w: number; h: number } | null>(null);
+  const [toques, setToques] = useState<Toque[]>(() => guardados(clave));
+  const [color, setColor] = useState(5);
+  const [estado, setEstado] = useState<'cargando' | 'listo' | 'error'>('cargando');
+  const [seguro, setSeguro] = useState(false);
+
+  const mostrar = useCallback(() => {
+    const p = papel.current, c = lienzo.current?.getContext('2d'); if (!p || !c) return;
+    const im = c.createImageData(p.w, p.h); const o = im.data; const capa = new Uint8Array(p.capa.buffer);
+    for (let i = 0, j = 0; i < p.raya.length; i++, j += 4) { const r = p.raya[i]; o[j] = capa[j] * r / 255; o[j + 1] = capa[j + 1] * r / 255; o[j + 2] = capa[j + 2] * r / 255; o[j + 3] = 255; }
+    c.putImageData(im, 0, 0);
+  }, []);
+  const repetir = useCallback((l: Toque[]) => { const p = papel.current!; p.capa.fill(0xffffffff); for (const [x, y, k] of l) pintarZona(p.raya, p.capa, p.w, p.h, x, y, aNumero(COLORES[k][1])); mostrar(); }, [mostrar]);
+  useEffect(() => {
+    let vivo = true; const im = new Image();
+    im.onload = () => {
+      if (!vivo || !lienzo.current) return;
+      const c = lienzo.current; c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const x = c.getContext('2d', { willReadFrequently: true })!; x.drawImage(im, 0, 0);
+      const px = x.getImageData(0, 0, c.width, c.height).data; const raya = new Uint8Array(c.width * c.height);
+      for (let i = 0; i < raya.length; i++) raya[i] = px[i * 4];
+      papel.current = { raya, capa: new Uint32Array(raya.length), w: c.width, h: c.height };
+      repetir(guardados(clave)); setEstado('listo');
+    };
+    im.onerror = () => vivo && setEstado('error');
+    im.src = hoja(d.id, palabra);
+    return () => { vivo = false; };
+  }, [clave, d.id, palabra, repetir]);
+  useEffect(() => { document.title = `Colorear ${d.nombre} | TKP+`; return () => { document.title = 'TKP+ | Torah Kids Puppets'; }; }, [d]);
+
+  const guardar = (l: Toque[]) => { setToques(l); setSeguro(false); try { if (l.length) localStorage.setItem(clave, JSON.stringify(l)); else localStorage.removeItem(clave); } catch { /* sin espacio o modo privado: se pinta igual */ } };
+  const tocar = (e: MouseEvent<HTMLCanvasElement>) => {
+    const p = papel.current; if (!p) return;
+    const r = e.currentTarget.getBoundingClientRect(); const cx = Math.round((e.clientX - r.left) / r.width * p.w), cy = Math.round((e.clientY - r.top) / r.height * p.h);
+    // Un dedo cae seguido sobre la línea: se busca el hueco más cercano.
+    for (const [dx, dy] of [[0, 0], [0, -7], [7, 0], [0, 7], [-7, 0], [10, -10], [10, 10], [-10, 10], [-10, -10]]) {
+      const n = pintarZona(p.raya, p.capa, p.w, p.h, cx + dx, cy + dy, aNumero(COLORES[color][1]));
+      if (n > 12) { mostrar(); guardar([...toques, [cx + dx, cy + dy, color]]); return; }
+    }
+  };
+  const bajar = () => lienzo.current?.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${d.id}-tkp.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+  return (
+    <div className="pagina infantil pintar">
+      <header><button className="icono" aria-label="Volver" onClick={() => (history.state?.idx ? nav(-1) : nav('/aprender/imprimibles'))}><ArrowLeft size={24} /></button><h1>{d.nombre}</h1>
+        <div className="fichas" role="group" aria-label="Qué hoja">{['La escena', 'La palabra'].map((t, i) => <button key={t} className="ficha" aria-pressed={palabra === !!i} onClick={() => cambiar(!!i)}>{t}</button>)}</div></header>
+      <div className="atril" aria-busy={estado === 'cargando'}>
+        <canvas ref={lienzo} width="1224" height="1584" role="img" aria-label={`Dibujo de ${d.nombre}: ${d.escena}. Toca una parte para pintarla.`} onClick={tocar} />
+        {estado === 'error' && <div className="vacio" role="alert"><h2>El dibujo no cargó</h2><p>Revisa tu conexión y vuelve a abrirlo.</p><button className="boton oro" onClick={() => location.reload()}>Volver a abrir</button></div>}
+      </div>
+      <div className="crayones">
+        <div role="group" aria-label="Colores">{COLORES.map(([n, c], i) => <button key={c} aria-label={n} aria-pressed={i === color} style={{ background: c }} onClick={() => setColor(i)} />)}</div>
+        <div className="acciones">
+          <button className="boton" disabled={!toques.length} onClick={() => { const l = toques.slice(0, -1); repetir(l); guardar(l); }}><Undo2 size={20} />Deshacer</button>
+          <button className="boton" disabled={!toques.length} onClick={() => { if (!seguro) { setSeguro(true); return; } repetir([]); guardar([]); }}><Eraser size={20} />{seguro ? 'Sí, borrar todo' : 'Borrar todo'}</button>
+          <button className="boton" disabled={estado !== 'listo'} onClick={bajar}><Download size={20} />Guardar imagen</button>
+          <a className="boton" href={d.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir en blanco</a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- La hoja de Shabat ---------- */
+export function HojaShabat() {
+  usarAmbiente('#6d4034');
+  const s = semana();
+  const p = s?.parashot[0] ?? parashot[0];
+  const nombres = (s?.parashot ?? [p]).map((x) => x.nombre).join(' y ');
+  const preguntas = p.preguntas.slice(0, 4);
+  return (
+    <div className="pagina infantil hoja-shabat">
+      <div className="cabeza"><h1>La hoja de Shabat</h1><p>Imprímela el viernes, antes de encender las velas. Son dos páginas: una para la mesa y otra para colorear.</p>
+        <div className="acciones"><button className="boton oro" onClick={() => print()}><Printer size={20} />Imprimir la hoja</button></div></div>
+      <article className="impresa">
+        <header><img src="/media/logo.webp" alt="Torah Kids Puppets" width="640" height="572" /><div><h2>{nombres}</h2>{s && <p>Shabat {fechaLarga(s.fecha)}</p>}</div><span className="he" lang="he" dir="rtl">{(s?.parashot ?? [p]).map((x) => x.hebreo).join(' – ')}</span></header>
+        <section><h3>De qué trata</h3>{p.texto.slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}</section>
+        <div className="dos">
+          {preguntas.length > 0 && <section><h3>Para preguntar en la mesa</h3><ol>{preguntas.map((x) => <li key={x.p}>{x.p}</li>)}</ol></section>}
+          <div>
+            {p.palabra && <section><h3>Palabra de la semana</h3><p className="gran"><span className="he" lang="he" dir="rtl">{EN_HEBREO[p.palabra[0]]}</span><b>{p.palabra[0]}</b>, {p.palabra[1].charAt(0).toLowerCase() + p.palabra[1].slice(1)}</p></section>}
+            {p.actividad && <section><h3>Para hacer en familia</h3><p>{p.actividad}</p></section>}
+          </div>
+        </div>
+        {p.mensaje && <mark>{p.mensaje}</mark>}
+        {preguntas.length > 0 && <footer><b>Respuestas:</b> {preguntas.map((x, i) => `${i + 1}. ${x.o[x.r].replace(/\.$/, '')}`).join('; ')}.</footer>}
+      </article>
+      {(s?.parashot ?? [p]).map((x) => { const d = dibujoDeParasha(x.n); return <img key={x.n} className="impresa dibujo" src={hoja(d.id)} alt={`Dibujo para colorear de ${d.nombre}: ${d.escena}`} width="1224" height="1584" />; })}
+    </div>
+  );
+}
+
+/* ---------- El álbum ---------- */
+export function Album() {
+  usarAmbiente('#4a3a78');
+  const p = usePerfil();
+  const e = useMemo(() => estampasDe(p), [p]);
+  const n = cuantas(e);
+  return (
+    <div className="pagina infantil album">
+      <div className="cabeza"><h1>Mi álbum</h1><p>{n === 0 ? 'Mira un episodio, lee una parashá o contesta su reto, y ganas la primera estampa.' : n === TOTAL ? '¡Lo llenaste! Ya tienes todas las estampas.' : `Ya tienes ${n} de ${TOTAL} estampas. Se ganan viendo episodios, leyendo la parashá o contestando su reto.`}</p>
+        <div className="progreso" role="progressbar" aria-label="Estampas" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={n}><i style={{ transform: `scaleX(${n / TOTAL})` }} /></div></div>
+      <section><h2>Los amigos</h2><ul className="caras">{amigos.map((a) => <li key={a.id}><Link to={`/amigos/${a.id}`} viewTransition data-falta={!e.amigos.has(a.id) || undefined} style={tono(a.tono)} aria-label={`${a.nombre}${e.amigos.has(a.id) ? '' : ', todavía no la tienes'}`}><img src={retrato(a.id)} alt="" loading="lazy" /><strong>{a.nombre}</strong></Link></li>)}</ul></section>
+      {LIBROS.map((l) => (
+        <section key={l.id}><h2>{l.nombre}</h2>
+          <ul className="estampas">{parashot.filter((x) => x.libro === l.id).map((x) => { const d = dibujoDeParasha(x.n), ya = e.parashot.has(x.n); return <li key={x.n}><Link to={`/aprender/parasha/${x.n}`} viewTransition data-falta={!ya || undefined} aria-label={`${x.nombre}${ya ? '' : ', todavía no la tienes'}`}><img src={estampa(d.id)} alt="" loading="lazy" width="440" height="378" /><strong>{x.nombre}</strong></Link></li>; })}</ul></section>
+      ))}
+    </div>
+  );
+}
