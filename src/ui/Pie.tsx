@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CORREO, REDES } from '../lib/contacto';
+import { REDES } from '../lib/contacto';
 import { esPeques, usePerfil } from '../lib/perfil';
 
 const ENLACES = [['/ver', 'Ver'], ['/jugar', 'Jugar'], ['/aprender', 'Aprender'], ['/cortos', 'Cortos'], ['/aprender/calendario', 'Calendario'], ['/amigos', 'Los amigos'], ['/nosotros', 'Nosotros'], ['/contacto', 'Contacto']];
@@ -19,7 +19,6 @@ export function Pie() {
           <p>© {new Date().getFullYear()} Torah Kids Puppets. Todos los derechos reservados.</p>
           <ul>
             {!peques && REDES.map((r) => <li key={r.t}><a href={r.a} target="_blank" rel="noreferrer">{r.t}</a></li>)}
-            {!peques && <li><a href={`mailto:${CORREO}`}>Correo</a></li>}
             <li><Link to="/privacidad" viewTransition>Privacidad</Link></li><li><Link to="/terminos" viewTransition>Términos</Link></li>
           </ul>
         </div>

@@ -1,7 +1,7 @@
 import { type CSSProperties, type ReactNode, useState } from 'react';
 import { Mail, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CORREO, REDES } from '../lib/contacto';
+import { REDES } from '../lib/contacto';
 import { amigo, arte, imagenSerie, retrato } from '../lib/datos';
 import { usarAmbiente } from '../ui/Portada';
 
@@ -72,7 +72,7 @@ export function Contacto() {
   return (
     <div className="pagina">
       <div className="contacto">
-        <div><h1>Contacto</h1><a className="correo" href={`mailto:${CORREO}`}>{CORREO}</a><p>Escríbenos con preguntas, ideas para un episodio, invitaciones a tu escuela o comunidad, o para contarnos qué amigo es el favorito de tu casa.</p></div>
+        <div><h1>Contacto</h1><p>Escríbenos por nuestras redes con preguntas, ideas para un episodio, invitaciones a tu escuela o comunidad, o para contarnos qué amigo es el favorito de tu casa.</p></div>
         <img src={retrato('ezra')} alt="Ezra, el policía, con el pulgar arriba" width="600" height="600" />
       </div>
       <ul className="redes">{REDES.map((r) => <li key={r.t}><a href={r.a} target="_blank" rel="noreferrer"><strong>{r.t}</strong><span>{r.q}</span></a></li>)}</ul>
@@ -93,7 +93,7 @@ function Legal({ titulo, intro, l }: { titulo: string; intro: string; l: Apartad
     </div>
   );
 }
-const Correo = () => <a href={`mailto:${CORREO}`}>{CORREO}</a>;
+const Redes = () => <Link to="/contacto" viewTransition>nuestras redes</Link>;
 
 export function Privacidad() {
   return <Legal titulo="Privacidad" intro="TKP+ es para niños y sus familias. No pedimos cuenta, correo ni contraseña." l={[
@@ -101,7 +101,7 @@ export function Privacidad() {
     ['videos', 'Los videos', <p>Se reproducen con YouTube en su modo de privacidad mejorada. Al abrir un video se cargan el reproductor y algunas imágenes desde los servidores de YouTube, que es de Google y aplica sus propias reglas de privacidad.</p>],
     ['voz', 'La lectura en voz alta', <p>Usa la voz que ofrece tu navegador. Algunas voces se procesan en internet, según el navegador.</p>],
     ['menores', 'Los niños', <p>No pedimos datos personales a los niños. Para el nombre del perfil basta un apodo. Recomendamos que un adulto acompañe la navegación.</p>],
-    ['contacto', 'Si nos escribes', <p>Cuando mandas un correo a <Correo />, usamos tu dirección para responderte.</p>],
+    ['contacto', 'Si nos escribes', <p>Los mensajes llegan por <Redes />. Cada red social aplica sus propias reglas de privacidad, y nosotros usamos tu mensaje solo para responderte.</p>],
   ]} />;
 }
 
@@ -113,6 +113,6 @@ export function Terminos() {
     ['menores', 'Protección de menores', <p>El contenido está hecho para niños, pero recomendamos que madres, padres o tutores acompañen y supervisen el uso. La navegación principal es responsabilidad de ellos.</p>],
     ['responsabilidad', 'Límites de responsabilidad', <p>Los videos se reproducen desde YouTube, así que su disponibilidad depende de ese servicio. No respondemos por fallas técnicas fuera de nuestro control.</p>],
     ['ley', 'Ley y jurisdicción', <p>Cualquier disputa sobre el uso de TKP+ se resolverá conforme a las leyes aplicables a los servicios de contenido digital, ante los tribunales que correspondan a la dirección legal de Torah Kids Puppets.</p>],
-    ['contacto', 'Contacto', <p>Si tienes dudas sobre estos términos, escríbenos a <Correo />.</p>],
+    ['contacto', 'Contacto', <p>Si tienes dudas sobre estos términos, escríbenos por <Redes />.</p>],
   ]} />;
 }
