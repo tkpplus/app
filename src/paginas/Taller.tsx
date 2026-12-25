@@ -1,5 +1,5 @@
 import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Download, Eraser, Paintbrush, Printer, Undo2 } from 'lucide-react';
+import { ArrowLeft, Download, Eraser, Grid3x3, Paintbrush, Printer, Undo2 } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { type Dibujo, GRUPOS, dibujo, dibujoDeParasha, dibujos, estampa, hoja, mini, pdfSemana, pintarZona } from '../lib/colorear';
 import { EN_HEBREO, LIBROS, amigos, fechaLarga, parashot, retrato, semana } from '../lib/datos';
@@ -19,11 +19,14 @@ function Papel({ d }: { d: Dibujo }) {
     </li>
   );
 }
+/** La hoja de la mesa y las cuatro de cada parashá. */
+const POR_PARASHA = 5;
 export function Imprimibles() {
   usarAmbiente('#2c5a78');
   const [q, setQ] = useSearchParams();
   const s = semana();
-  const hoy = dibujoDeParasha(s?.parashot[0].n ?? 1);
+  const ns = s?.parashot.map((p) => p.n) ?? [1];
+  const hoy = dibujoDeParasha(ns[0]);
   const g = Number(q.get('de')) || hoy.grupo;
   const grupo = GRUPOS.find((x) => x.g === g) ?? GRUPOS[0];
   const l = dibujos.filter((d) => d.grupo === grupo.g);
@@ -32,14 +35,14 @@ export function Imprimibles() {
       <div className="mesa-papel">
         <div>
           <h1>Para imprimir y colorear</h1>
-          <p>El dibujo de {hoy.nombre} es el de este Shabat. Cada uno trae cuatro hojas: la escena, el retrato con su palabra, unir y sopas de letras.</p>
-          <div className="acciones"><Link className="boton oro" to={`/aprender/pintar/${hoy.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><a className="boton" href={hoy.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir</a></div>
+          <p>El dibujo de {hoy.nombre} es el de este Shabat. Cada fecha trae cuatro hojas: la escena, un retrato con su palabra en hebreo, un juego de unir y sopas de letras. Las respuestas van al final del PDF de cada grupo.</p>
+          <div className="acciones"><Link className="boton oro" to={`/aprender/pintar/${hoy.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><Link className="boton" to={`/aprender/pintar/${hoy.id}?hoja=letras`} viewTransition><Grid3x3 size={20} />Sopa de letras</Link><a className="boton" href={pdfSemana(ns)} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir las {ns.length * POR_PARASHA} hojas</a></div>
         </div>
         <div className="hojas" aria-hidden><img src={hoja(hoy.id, 2)} alt="" width="1224" height="1584" /><img src={hoja(hoy.id)} alt="" width="1224" height="1584" /></div>
       </div>
-      <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img src={retrato('yosef')} alt="" /><span><strong>La hoja de Shabat</strong>Un resumen de la parashá y preguntas para platicar en la mesa, en papel</span><Printer size={26} /></Link>
+      <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img src={retrato('yosef')} alt="" /><span><strong>La hoja de Shabat</strong>El resumen y las preguntas de {hoy.nombre} para la mesa, con todas sus hojas</span><Printer size={26} /></Link>
       <div className="fichas" role="group" aria-label="Elegir dibujos">{GRUPOS.map((x) => <button key={x.g} className="ficha" aria-pressed={x.g === grupo.g} onClick={() => setQ({ de: String(x.g) }, { replace: true, preventScrollReset: true })}>{x.nombre}</button>)}</div>
-      <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Los {l.length} dibujos en un PDF</a></div>
+      <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Las {l.length * 4} hojas en un PDF</a></div>
       <ul className="papeles" key={grupo.g}>{l.map((d) => <Papel key={d.id} d={d} />)}</ul>
     </div>
   );
