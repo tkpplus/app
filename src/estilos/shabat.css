@@ -1,0 +1,15 @@
+/* De viernes a la salida de Shabat la página se entibia: negros de vino y madera, luz de vela y un mantel blanco. */
+html[data-shabat=vispera], html[data-shabat=shabat] {
+  --tinta-0: #120a09; --tinta-1: #1e1210; --tinta-2: #2b1b17; --tinta-3: #402a23; --tinta-4: #5c4137;
+  --hueso-1: #d9c8bb; --hueso-2: #b8a294; --oro-0: #ffc766; --oro-1: #ffdc9a;
+}
+.velas { display: inline-flex; gap: 2px; pointer-events: none; } .velas svg { width: auto; height: 34px; overflow: visible; }
+.velas .halo { opacity: .4; animation: brillo 2.6s ease-in-out infinite; } .velas .llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama 2.6s ease-in-out infinite; }
+.velas svg + svg * { animation-delay: -1.1s; animation-duration: 3.1s; }
+@keyframes llama { 0%, 100% { transform: rotate(-2deg) scaleY(1); } 30% { transform: rotate(3deg) scaleY(1.08); } 62% { transform: rotate(-3deg) scaleY(.93); } }
+@keyframes brillo { 0%, 100% { opacity: .4; } 45% { opacity: .55; } 70% { opacity: .32; } }
+.barra .marca { display: flex; align-items: center; gap: 10px; }
+.portada .he:has(.velas) { display: flex; align-items: flex-end; gap: 14px; } .portada .he .velas svg { height: 76px; }
+html[data-shabat=vispera] .portada .lienzo::after, html[data-shabat=shabat] .portada .lienzo::after { background: linear-gradient(0deg, var(--fondo) 1%, rgb(18 10 9 / .6) 24%, transparent 50%), radial-gradient(ellipse at 88% 78%, rgb(255 160 60 / .26), transparent 46%); }
+@media (max-width: 760px) { .portada .he .velas svg { height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .velas .halo, .velas .llama { animation: none; } }

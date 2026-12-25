@@ -1,6 +1,6 @@
 import json from '../data/colorear.json';
 
-/** Un dibujo para colorear: dos hojas, la escena y la palabra. `n` es la parashá del 1 al 54; de ahí en adelante son fiestas y fechas. */
+/** Una fecha para imprimir: cuatro hojas (la escena, el retrato con su palabra, unir y la sopa de letras). `n` es la parashá del 1 al 54; de ahí en adelante son fiestas y fechas. */
 export interface Dibujo { id: string; n: number; grupo: number; pdf: string; nombre: string; escena: string; frase: string; palabra: string; amigo: string }
 export const dibujos = json as Dibujo[];
 export const dibujo = (id?: string) => dibujos.find((d) => d.id === id);

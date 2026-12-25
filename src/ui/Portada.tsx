@@ -1,7 +1,8 @@
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { Velas } from './Velas';
 
-export interface Escena { clave: string; imagen: string; color: string; encuadre?: string; hebreo?: string; titulo: string; texto: string; acciones: ReactNode }
+export interface Escena { clave: string; imagen: string; color: string; encuadre?: string; hebreo?: string; titulo: string; texto: string; acciones: ReactNode; velas?: boolean }
 
 export const usarAmbiente = (c: string) => useEffect(() => {
   document.documentElement.style.setProperty('--ambiente', c);
@@ -35,7 +36,7 @@ export function Portada({ escenas }: { escenas: Escena[] }) {
         ))}
       </div>
       <div className="texto" key={e.clave} onMouseEnter={() => setEncima(true)} onMouseLeave={() => setEncima(false)}>
-        {e.hebreo && <span className="he" lang="he">{e.hebreo}</span>}
+        {e.hebreo && <span className="he" lang="he">{e.hebreo}{e.velas && <Velas />}</span>}
         <h1>{e.titulo}</h1>
         <p>{e.texto}</p>
         <div className="acciones">{e.acciones}</div>

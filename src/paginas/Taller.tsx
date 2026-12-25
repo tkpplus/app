@@ -1,10 +1,11 @@
 import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Download, Eraser, Paintbrush, Printer, Undo2 } from 'lucide-react';
+import { ArrowLeft, Download, Eraser, Grid3x3, Paintbrush, Printer, Undo2 } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { type Dibujo, GRUPOS, dibujo, dibujoDeParasha, dibujos, estampa, hoja, mini, pintarZona } from '../lib/colorear';
 import { EN_HEBREO, LIBROS, amigos, fechaLarga, parashot, retrato, semana } from '../lib/datos';
 import { TOTAL, cuantas, estampasDe } from '../lib/estampas';
 import { usePerfil } from '../lib/perfil';
+import { Letras, Unir } from '../ui/Hojas';
 import { usarAmbiente } from '../ui/Portada';
 import { tono } from '../ui/Tarjetas';
 import { NoEncontrado } from './NoEncontrado';
@@ -31,14 +32,14 @@ export function Imprimibles() {
       <div className="mesa-papel">
         <div>
           <h1>Para imprimir y colorear</h1>
-          <p>El dibujo de {hoy.nombre} es el de este Shabat. Cada uno trae la escena y una hoja más sencilla con su palabra en hebreo.</p>
-          <div className="acciones"><Link className="boton oro" to={`/aprender/pintar/${hoy.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><a className="boton" href={hoy.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir</a></div>
+          <p>El dibujo de {hoy.nombre} es el de este Shabat. Cada fecha trae cuatro hojas: la escena, un retrato con su palabra en hebreo, un juego de unir y sopas de letras. Las respuestas van al final del PDF de cada grupo.</p>
+          <div className="acciones"><Link className="boton oro" to={`/aprender/pintar/${hoy.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><Link className="boton" to={`/aprender/pintar/${hoy.id}?hoja=letras`} viewTransition><Grid3x3 size={20} />Sopa de letras</Link><a className="boton" href={hoy.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir</a></div>
         </div>
         <div className="hojas" aria-hidden><img src={hoja(hoy.id, true)} alt="" width="1224" height="1584" /><img src={hoja(hoy.id)} alt="" width="1224" height="1584" /></div>
       </div>
       <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img src={retrato('yosef')} alt="" /><span><strong>La hoja de Shabat</strong>Un resumen de la parashá y preguntas para platicar en la mesa, en papel</span><Printer size={26} /></Link>
       <div className="fichas" role="group" aria-label="Elegir dibujos">{GRUPOS.map((x) => <button key={x.g} className="ficha" aria-pressed={x.g === grupo.g} onClick={() => setQ({ de: String(x.g) }, { replace: true, preventScrollReset: true })}>{x.nombre}</button>)}</div>
-      <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Los {l.length} dibujos en un PDF</a></div>
+      <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Las {l.length * 4} hojas en un PDF</a></div>
       <ul className="papeles" key={grupo.g}>{l.map((d) => <Papel key={d.id} d={d} />)}</ul>
     </div>
   );
@@ -51,17 +52,29 @@ const COLORES: [string, string][] = [
 ];
 const aNumero = (h: string) => (255 << 24 | parseInt(h.slice(5, 7), 16) << 16 | parseInt(h.slice(3, 5), 16) << 8 | parseInt(h.slice(1, 3), 16)) >>> 0;
 type Toque = [x: number, y: number, color: number];
-const claveDe = (id: string, palabra: boolean) => `tkp.plus.pintura.${id}${palabra ? '-2' : ''}`;
+const claveDe = (id: string, palabra: boolean) => `tkp.plus.pintura3.${id}${palabra ? '-2' : ''}`;
 const guardados = (k: string): Toque[] => { try { const l = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(l) ? l.filter((t) => Array.isArray(t) && t.length === 3 && t.every(Number.isInteger) && COLORES[t[2]]) : []; } catch { return []; } };
 
 export function Pintar() {
-  const d = dibujo(useParams().id);
-  const [palabra, setPalabra] = useState(false);
-  return d ? <Lienzo key={`${d.id}${palabra}`} d={d} palabra={palabra} cambiar={setPalabra} /> : <NoEncontrado que="Ese dibujo" />;
-}
-function Lienzo({ d, palabra, cambiar }: { d: Dibujo; palabra: boolean; cambiar: (p: boolean) => void }) {
   usarAmbiente('#2c5a78');
+  const d = dibujo(useParams().id);
   const nav = useNavigate();
+  const [q, setQ] = useSearchParams();
+  const cual = HOJAS.find(([k]) => k === q.get('hoja'))?.[0] ?? 'escena';
+  useEffect(() => { if (d) document.title = `${d.nombre} para colorear y jugar | TKP+`; return () => { document.title = 'TKP+ | Torah Kids Puppets'; }; }, [d]);
+  if (!d) return <NoEncontrado que="Ese dibujo" />;
+  const juego = cual === 'unir' || cual === 'letras';
+  return (
+    <div className={`pagina infantil pintar ${juego ? 'de-juego' : ''}`}>
+      <header><button className="icono" aria-label="Volver" onClick={() => (history.state?.idx ? nav(-1) : nav('/aprender/imprimibles'))}><ArrowLeft size={24} /></button><h1>{d.nombre}</h1>
+        <div className="fichas" role="group" aria-label="Qué hoja">{HOJAS.map(([k, t]) => <button key={k} className="ficha" aria-pressed={k === cual} onClick={() => setQ(k === 'escena' ? {} : { hoja: k }, { replace: true, preventScrollReset: true })}>{t}</button>)}</div>
+        {juego && <a className="boton" href={d.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir las cuatro hojas</a>}</header>
+      {cual === 'unir' ? <Unir key={d.id} d={d} /> : cual === 'letras' ? <Letras key={d.id} d={d} /> : <Lienzo key={`${d.id}${cual}`} d={d} palabra={cual === 'retrato'} />}
+    </div>
+  );
+}
+const HOJAS = [['escena', 'La escena'], ['retrato', 'El retrato'], ['unir', 'Une'], ['letras', 'Sopa de letras']] as const;
+function Lienzo({ d, palabra }: { d: Dibujo; palabra: boolean }) {
   const clave = claveDe(d.id, palabra);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const papel = useRef<{ raya: Uint8Array; capa: Uint32Array; w: number; h: number } | null>(null);
@@ -92,7 +105,6 @@ function Lienzo({ d, palabra, cambiar }: { d: Dibujo; palabra: boolean; cambiar:
     im.src = hoja(d.id, palabra);
     return () => { vivo = false; };
   }, [clave, d.id, palabra, repetir]);
-  useEffect(() => { document.title = `Colorear ${d.nombre} | TKP+`; return () => { document.title = 'TKP+ | Torah Kids Puppets'; }; }, [d]);
 
   const guardar = (l: Toque[]) => { setToques(l); setSeguro(false); try { if (l.length) localStorage.setItem(clave, JSON.stringify(l)); else localStorage.removeItem(clave); } catch { /* sin espacio o modo privado: se pinta igual */ } };
   const tocar = (e: MouseEvent<HTMLCanvasElement>) => {
@@ -106,9 +118,7 @@ function Lienzo({ d, palabra, cambiar }: { d: Dibujo; palabra: boolean; cambiar:
   };
   const bajar = () => lienzo.current?.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${d.id}-tkp.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
   return (
-    <div className="pagina infantil pintar">
-      <header><button className="icono" aria-label="Volver" onClick={() => (history.state?.idx ? nav(-1) : nav('/aprender/imprimibles'))}><ArrowLeft size={24} /></button><h1>{d.nombre}</h1>
-        <div className="fichas" role="group" aria-label="Qué hoja">{['La escena', 'La palabra'].map((t, i) => <button key={t} className="ficha" aria-pressed={palabra === !!i} onClick={() => cambiar(!!i)}>{t}</button>)}</div></header>
+    <>
       <div className="atril" aria-busy={estado === 'cargando'}>
         <canvas ref={lienzo} width="1224" height="1584" role="img" aria-label={`Dibujo de ${d.nombre}: ${d.escena}. Toca una parte para pintarla.`} onClick={tocar} />
         {estado === 'error' && <div className="vacio" role="alert"><h2>El dibujo no cargó</h2><p>Revisa tu conexión y vuelve a abrirlo.</p><button className="boton oro" onClick={() => location.reload()}>Volver a abrir</button></div>}
@@ -122,7 +132,7 @@ function Lienzo({ d, palabra, cambiar }: { d: Dibujo; palabra: boolean; cambiar:
           <a className="boton" href={d.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir en blanco</a>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
