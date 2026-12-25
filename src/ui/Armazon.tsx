@@ -5,8 +5,6 @@ import { amigo, serie } from '../lib/datos';
 import { esPeques, usePerfil } from '../lib/perfil';
 import { MasInfo } from './MasInfo';
 import { Pie } from './Pie';
-import { usarShabat } from '../lib/shabat';
-import { Velas } from './Velas';
 import { VistaPrevia } from './VistaPrevia';
 import { Avatar } from './Tarjetas';
 
@@ -29,7 +27,6 @@ const tituloDe = (ruta: string) => {
 export function Armazon() {
   const { pathname } = useLocation();
   const perfil = usePerfil();
-  const shabat = usarShabat();
   const [solida, setSolida] = useState(false);
   const main = useRef<HTMLElement>(null);
   const anterior = useRef(pathname);
@@ -39,11 +36,6 @@ export function Armazon() {
     f(); window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
-  useEffect(() => {
-    const h = document.documentElement;
-    if (shabat) h.dataset.shabat = shabat; else delete h.dataset.shabat;
-    return () => { delete h.dataset.shabat; };
-  }, [shabat]);
   useEffect(() => {
     const t = tituloDe(pathname);
     if (t || pathname === '/') document.title = t ? `${t} | TKP+` : 'TKP+ | Torah Kids Puppets';
@@ -59,7 +51,7 @@ export function Armazon() {
     <div className={`app ${esPeques(perfil) ? 'peques' : ''}`}>
       <a className="saltar" href="#contenido">Ir al contenido</a>
       <header className={`barra ${solida ? 'solida' : ''}`}>
-        <Link to="/" className="marca" viewTransition aria-label="TKP+, ir al inicio"><img src="/media/tkpplus.svg" width="416" height="135" alt="" />{(shabat === 'vispera' || shabat === 'shabat') && <Velas />}</Link>
+        <Link to="/" className="marca" viewTransition aria-label="TKP+, ir al inicio"><img src="/media/tkpplus.svg" width="416" height="135" alt="" /></Link>
         <nav aria-label="Principal">{MUNDOS.map(({ a, t }) => <NavLink key={a} to={a} end={a === '/'} viewTransition>{t}</NavLink>)}<NavLink to="/nosotros" viewTransition>Nosotros</NavLink></nav>
         <div className="fin">
           <Link to="/buscar" className="icono" aria-label="Buscar" viewTransition><Search size={22} /></Link>

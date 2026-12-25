@@ -7,7 +7,6 @@ import '@fontsource-variable/fredoka/wght.css';
 import './estilos/app.css';
 import './estilos/mundos.css';
 import './estilos/taller.css';
-import './estilos/shabat.css';
 import { LIBROS, serie } from './lib/datos';
 import { activarFlechas } from './lib/foco';
 import { Entrada } from './ui/Entrada';

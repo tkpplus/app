@@ -1,6 +1,6 @@
 import json from '../data/colorear.json';
 
-/** Una fecha para imprimir: cuatro hojas (la escena, el retrato con su palabra, unir y la sopa de letras). `n` es la parashá del 1 al 54; de ahí en adelante son fiestas y fechas. */
+/** Un dibujo para colorear: dos hojas, la escena y la palabra. `n` es la parashá del 1 al 54; de ahí en adelante son fiestas y fechas. */
 export interface Dibujo { id: string; n: number; grupo: number; pdf: string; nombre: string; escena: string; frase: string; palabra: string; amigo: string }
 export const dibujos = json as Dibujo[];
 export const dibujo = (id?: string) => dibujos.find((d) => d.id === id);
@@ -12,10 +12,7 @@ export const GRUPOS = [
   { g: 6, nombre: 'Fiestas', cuaderno: 'cuadernillo-6-festividades' }, { g: 7, nombre: 'Fechas especiales', cuaderno: 'cuadernillo-7-fechas-especiales' },
 ];
 export const mini = (id: string) => `/media/colorear/mini/${id}.webp`;
-/** Las cuatro hojas de cada fecha: 1 la escena, 2 el retrato, 3 unir y 4 las sopas de letras. */
-export const hoja = (id: string, n: 1 | 2 | 3 | 4 = 1) => `/media/colorear/hoja/${id}${n > 1 ? `-${n}` : ''}.png`;
-/** El PDF completo de una parashá, o de dos si se leen juntas: la hoja de la mesa y sus cuatro hojas. Se hacen con scripts/hojas-semana.mjs. */
-export const pdfSemana = (ns: number[]) => `/imprimibles/semana/${ns.map((n) => dibujoDeParasha(n).id).join('-')}.pdf`;
+export const hoja = (id: string, palabra = false) => `/media/colorear/hoja/${id}${palabra ? '-2' : ''}.png`;
 export const estampa = (id: string) => `/media/colorear/estampa/${id}.webp`;
 
 /** Pinta de un color la zona cerrada por líneas donde se tocó. Devuelve cuántos puntos pintó; el margen de la hoja no se pinta. */

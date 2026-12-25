@@ -46,13 +46,11 @@
 .impresa h3 { font-size: 1.25rem; margin-bottom: 6px; } .impresa section p + p { margin-top: .6em; } .impresa .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); } .impresa .dos > div { display: grid; gap: var(--e-5); align-content: start; }
 .impresa ol { list-style: decimal; margin: 0; padding-left: 1.3em; display: grid; gap: 10px; } .impresa .gran .he { display: block; text-align: left; font-size: 2.5rem; font-weight: 700; line-height: 1.2; } .impresa mark { background: #fbe9b8; color: inherit; padding: 14px 18px; border-radius: 10px; font-size: 1.1875rem; font-weight: 600; } .impresa footer { font-size: .875rem; color: #55505e; }
 @media (max-width: 640px) { .impresa .dos { grid-template-columns: minmax(0, 1fr); } .impresa > header { flex-wrap: wrap; } .impresa > header img { width: 64px; } .impresa h2 { font-size: 1.625rem; } .impresa > header .he { width: 100%; text-align: right; } }
-.otra { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; } .otra select { min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--radio); background: var(--hueso-0); color: var(--tinta-0); font: inherit; }
 @media print {
   @page { size: auto; margin: 12mm; }
-  /* La página no se imprime: ni el fondo oscuro, aunque el navegador tenga activados los gráficos de fondo. */
-  html { color-scheme: light; } html, body, #root, .app, .app > main, .hoja-shabat { background: #fff !important; min-height: 0 !important; } body:has(.hoja-shabat) :is(.saltar, .barra, .pie, .pestanas, .hoja-shabat > .cabeza) { display: none !important; }
-  .hoja-shabat { padding: 0 !important; } .impresa { width: 100%; box-shadow: none; border-radius: 0; margin: 0; } article.impresa { padding: 0; font-size: 13pt; line-height: 1.42; gap: 18px; break-after: page; } .impresa .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .impresa.dibujo { width: auto; max-width: 100%; max-height: 245mm; margin: 0 auto; break-inside: avoid; } .impresa.dibujo + .impresa { break-before: page; } .impresa mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body { background: #fff !important; } body:has(.hoja-shabat) :is(.saltar, .barra, .pie, .pestanas, .hoja-shabat > .cabeza) { display: none !important; }
+  .hoja-shabat { padding: 0 !important; } .impresa { width: 100%; box-shadow: none; border-radius: 0; margin: 0; } article.impresa { padding: 0; font-size: 14pt; line-height: 1.45; gap: 20px; break-after: page; } .impresa .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .impresa.dibujo { width: auto; max-width: 100%; max-height: 250mm; margin: 0 auto; break-inside: avoid; } .impresa mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
 /* Álbum */
@@ -87,22 +85,3 @@
   .festejo { grid-template-columns: minmax(0, 1fr); padding-top: 60px; } .festejo .cartel { width: 100%; aspect-ratio: 16/10; object-position: 50% 25%; } .festejo .boton { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .premio [data-nueva] { animation: none; } .progreso i { transition: none; } }
-
-/* Las hojas de juego en la pantalla: unir y sopa de letras, siempre sobre papel */
-.pintar.de-juego { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); } .pintar.de-juego > header > .boton { grid-column: 1/-1; justify-self: start; }
-.hoja-juego { grid-column: 1; grid-row: 1/3; justify-self: center; width: min(100%, 720px); padding: clamp(18px, 3.4vw, 40px); border-radius: 14px; background: #fff; color: #1d1a22; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .8); text-align: center; }
-.hoja-juego h2 { font: 700 clamp(1.625rem, 3.4vw, 2.25rem)/1.05 var(--letra-juego); } .hoja-juego > p { margin-top: 8px; color: #55505e; font-size: 1.0625rem; } .hoja-juego .dicho { min-height: 1.6em; margin-top: 18px; color: #1d1a22; font: 600 1.25rem/1.3 var(--letra-juego); } .hoja-juego > .boton { margin-top: 12px; }
-.hoja-juego :focus-visible { outline: 3px solid #1d1a22; outline-offset: 2px; }
-.parejas { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(56px, 13vw, 132px); margin-top: 24px; } .parejas ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(5, 116px); }
-.parejas li { padding: 6px 0; min-width: 0; } .parejas button { width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: 2px; border-radius: 16px; border: 3px solid #1d1a22; background: #fff; color: #1d1a22; transition: transform var(--rapido) var(--salida), background-color var(--rapido); }
-.parejas button:hover:not(:disabled) { background: #fff4d6; } .parejas button[aria-pressed=true] { background: #ffe08f; transform: scale(1.03); } .parejas button:disabled { opacity: 1; cursor: default; } .parejas [data-falla] { animation: no-es 360ms ease; background: #ffe3de; }
-.parejas img { width: auto; max-width: 100%; height: 88px; object-fit: contain; mix-blend-mode: multiply; } .parejas b { font: 700 1.875rem/1.1 'Fredoka Variable', var(--letra-hebrea); } .parejas span { font-weight: 600; color: #55505e; } .parejas em { font-style: normal; font-size: .9375rem; line-height: 1.2; } .parejas em i { font-style: normal; }
-.parejas svg { position: absolute; top: 0; left: 50%; width: clamp(56px, 13vw, 132px); height: 100%; translate: -50% 0; pointer-events: none; } .parejas line { stroke-width: 5px; stroke-linecap: round; }
-@keyframes no-es { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.idiomas { display: inline-flex; margin-top: 18px; border: 3px solid #1d1a22; border-radius: 99px; overflow: hidden; } .idiomas button { min-height: 44px; padding: 0 clamp(14px, 3vw, 22px); font-weight: 600; color: #1d1a22; } .idiomas button[aria-pressed=true] { background: #1d1a22; color: #fff; }
-.reja { display: grid; margin-top: 18px; border: 3px solid #1d1a22; border-radius: 16px; padding: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; } .reja > [role=row] { display: contents; }
-.reja span { aspect-ratio: 1; display: grid; place-items: center; font: 600 clamp(1rem, 3.6vw, 1.625rem)/1 'Fredoka Variable', var(--letra-hebrea); } .reja span:focus-visible { outline-offset: -3px; } .reja [data-va] { background: #ffe08f !important; color: #1d1a22 !important; }
-.buscadas { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .buscadas li { padding: 6px 14px; border-radius: 99px; background: #f0edf3; font-weight: 600; font-size: 1.0625rem; } .buscadas [data-ya] { color: #fff; text-decoration: line-through; text-decoration-thickness: 2px; }
-@media (max-width: 900px) { .hoja-juego { width: 100%; } }
-@media (max-width: 560px) { .pagina.infantil .hoja-juego { padding: 20px 14px; } .parejas ul { grid-template-rows: repeat(5, 108px); } .parejas b { font-size: 1.5rem; } .parejas img { height: 74px; } }
-@media (prefers-reduced-motion: reduce) { .parejas [data-falla] { animation: none; } }

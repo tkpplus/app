@@ -8,7 +8,6 @@ import { dibujo, dibujoDeParasha, mini } from '../lib/colorear';
 import { cuandoEs, festejo } from '../lib/festejo';
 import { parashotCompletas, piezas, rutaDe } from '../lib/parasha';
 import { paraTi } from '../lib/parati';
-import { type Fase, usarShabat } from '../lib/shabat';
 import { usarInfo } from '../lib/info';
 import { Fila } from '../ui/Fila';
 import { TarjetaParasha } from '../ui/Parasha';
@@ -35,27 +34,6 @@ function usarConfig(): Config {
 function BotonInfo({ id }: { id: string }) {
   const abrir = usarInfo();
   return <button className="boton info" aria-haspopup="dialog" aria-label="Más información" onClick={() => abrir(id)}><Info size={20} /><span>Más información</span></button>;
-}
-
-/** Al salir Shabat ya cuenta la semana que empieza. */
-function semanaDe(f: Fase | null) {
-  const s = semana(); if (f !== 'salida' || !s) return s;
-  const d = new Date(`${s.fecha}T12:00`); d.setDate(d.getDate() + 1); return semana(d);
-}
-/** De viernes a la noche del sábado, el inicio abre con la mesa de Shabat. */
-function escenaShabat(f: Fase): Escena | null {
-  const s = semanaDe(f); if (!s) return null;
-  const nombres = s.parashot.map((x) => x.nombre).join(' y ');
-  const leer = (n: number, t: string, oro = true) => <Link className={`boton ${oro ? 'oro' : ''}`} to={`/aprender/parasha/${n}`} viewTransition><BookOpen size={20} />{t}</Link>;
-  if (f === 'salida') {
-    const p = s.parashot[0];
-    return { clave: 'salida', imagen: arte('elenco-atardecer', true), color: color('elenco-atardecer'), encuadre: '50% 60%', hebreo: 'שבוע טוב', titulo: 'Shavua Tov', texto: `Que tengan una buena semana. La parashá que viene es ${p.nombre}. ${p.resumen}`, acciones: leer(p.n, `Leer ${p.nombre}`) };
-  }
-  // La portada es la de la parashá de la semana, con su episodio; Shabat solo la viste.
-  const v = s.episodio;
-  return { clave: 'shabat', imagen: v ? imagenVideo(v, 'grande') : arte('elenco-plaza', true), color: '#7a3d1c', encuadre: '50% 40%', velas: true, hebreo: 'שבת שלום', titulo: `Shabat ${nombres}`,
-    texto: `${f === 'vispera' ? 'Esta noche empieza Shabat.' : 'Shabat Shalom de parte de los siete amigos.'} ${s.parashot[0].resumen}`,
-    acciones: f === 'shabat' ? leer(s.parashot[0].n, 'Leer la parashá') : <>{v && <Link className="boton oro" to={rutaDe(v.parasha!, v)} viewTransition><Play size={20} fill="currentColor" />Ver episodio</Link>}{leer(s.parashot[0].n, 'Leer la historia', !v)}<Link className="boton" to="/aprender/shabat" viewTransition><Printer size={20} />Imprimir las hojas</Link></> };
 }
 
 function escena(b: Bloque): Escena | null {
@@ -91,8 +69,7 @@ function escena(b: Bloque): Escena | null {
 }
 
 function Semana({ titulo }: { titulo: string }) {
-  const fase = usarShabat(), shabat = fase === 'shabat';
-  const s = semanaDe(fase); if (!s) return null;
+  const s = semana(); if (!s) return null;
   const p = s.parashot[0];
   const v = s.episodio;
   return (
@@ -113,18 +90,16 @@ function Semana({ titulo }: { titulo: string }) {
           ? <Link className="reto" to={`/aprender/parasha/${p.n}#reto`} viewTransition>Contesta {p.preguntas.length} preguntas de {p.nombre}<CircleHelp size={28} /></Link>
           : <Link className="reto" to="/jugar/reto-de-la-tora" viewTransition>Juega el reto de la Torá<Gamepad2 size={28} /></Link>}
       </div>
-      {/* En Shabat no se invita a imprimir ni a colorear. */}
-      {!shabat && <div className="para-casa">
-        <Link to="/aprender/shabat" viewTransition><Printer size={24} /><span><strong>La hoja de Shabat</strong>El resumen, preguntas y todas las hojas de {p.nombre}</span></Link>
+      <div className="para-casa">
+        <Link to="/aprender/shabat" viewTransition><Printer size={24} /><span><strong>La hoja de Shabat</strong>Para leer y platicar en la mesa, en papel</span></Link>
         <Link to={`/aprender/pintar/${dibujoDeParasha(p.n).id}`} viewTransition><Paintbrush size={24} /><span><strong>Colorea {p.nombre}</strong>{dibujoDeParasha(p.n).escena}</span></Link>
-      </div>}
+      </div>
     </section>
   );
 }
 
 /** Desde diez días antes y mientras dura, la fiesta se asoma al inicio con sus banderines, su video, su juego y su dibujo. */
 function Fiesta() {
-  const shabat = usarShabat() === 'shabat';
   const f = festejo(); if (!f) return null;
   const d = dibujo(f.id);
   const vs = publicados(videos).filter((v) => v.fiesta === f.id); const v = vs.find((x) => !x.corto) ?? vs[0];
@@ -133,7 +108,7 @@ function Fiesta() {
       <div className="banderines" aria-hidden />
       <img className="cartel" src={f.id === 'simjat-tora' ? arte('benny-avraham') : poster(f.id)} alt="" width="600" height="800" />
       <div><h2 id="t-festejo">{f.nombre}</h2><p className="cuando">{cuandoEs(f)}</p><p>{f.texto}</p>
-        <div className="acciones">{v && <Link className="boton oro" to={`/reproducir/${v.id}`} viewTransition><Play size={20} fill="currentColor" />Ver {v.titulo}</Link>}{f.juego && <Link className="boton" to={`/jugar/${f.juego}`} viewTransition><Gamepad2 size={20} />Jugar</Link>}{d && !shabat && <Link className={v ? "boton" : "boton oro"} to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear</Link>}</div></div>
+        <div className="acciones">{v && <Link className="boton oro" to={`/reproducir/${v.id}`} viewTransition><Play size={20} fill="currentColor" />Ver {v.titulo}</Link>}{f.juego && <Link className="boton" to={`/jugar/${f.juego}`} viewTransition><Gamepad2 size={20} />Jugar</Link>}{d && <Link className={v ? "boton" : "boton oro"} to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear</Link>}</div></div>
       {d && <img className="hojita" src={mini(d.id)} alt="" width="420" height="544" />}
     </section>
   );
@@ -164,12 +139,11 @@ export function Inicio() {
   const c = usarConfig();
   const { activo } = useEstado();
   const perfil = usePerfil();
-  const f = usarShabat();
   const o = (esPeques(perfil) && c.peques) || c;
   if (!activo) return <Navigate to="/quien" replace />;
   return (
     <>
-      <Portada key={`${perfil.id}${f}`} escenas={[f && escenaShabat(f), ...o.portada.filter((b) => !f || b.tipo !== 'semana').map(escena)].filter((x): x is Escena => !!x)} />
+      <Portada key={perfil.id} escenas={o.portada.map(escena).filter((x): x is Escena => !!x)} />
       <Fiesta />
       {o.filas.map((b, i) => <Bloques key={i} b={b} />)}
     </>
