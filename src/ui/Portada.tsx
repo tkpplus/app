@@ -21,7 +21,7 @@ export function Portada({ escenas }: { escenas: Escena[] }) {
   // La primera imagen carga sola; las demás esperan para no competir con ella.
   useEffect(() => { const t = setTimeout(() => setCargadas(escenas.length), 2200); return () => clearTimeout(t); }, [escenas.length]);
   useEffect(() => {
-    if (pausa || encima) return;
+    if (pausa || encima || escenas.length < 2) return;
     const t = setInterval(() => { if (!document.hidden) setI((x) => (x + 1) % escenas.length); }, SEGUNDOS * 1000);
     return () => clearInterval(t);
   }, [pausa, encima, i, escenas.length]);
@@ -41,10 +41,10 @@ export function Portada({ escenas }: { escenas: Escena[] }) {
         <p>{e.texto}</p>
         <div className="acciones">{e.acciones}</div>
       </div>
-      <div className="mandos">
+      {escenas.length > 1 && <div className="mandos">
         {escenas.map((x, n) => <button key={x.clave} className="punto" aria-label={`Destacado ${n + 1}: ${x.titulo}`} aria-current={n === i} onClick={() => ir(n)} />)}
         <button className="icono" aria-label={pausa ? 'Reanudar el carrusel' : 'Pausar el carrusel'} onClick={() => setPausa(!pausa)}>{pausa ? <Play size={18} /> : <Pause size={18} />}</button>
-      </div>
+      </div>}
     </section>
   );
 }

@@ -41,11 +41,11 @@ function escena(b: Bloque, fase: Fase | null): Escena | null {
   if (b.tipo === 'semana') {
     const s = semana(); if (!s) return null;
     const p = s.parashot[0];
-    const v = s.episodio;
+    const v = s.episodio; const leer = (t: string, oro: boolean) => <Link className={`boton ${oro ? 'oro' : ''}`} to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />{t}</Link>;
     return {
       clave: 'semana', velas: fase === 'vispera' || fase === 'shabat', imagen: v ? imagenVideo(v, 'grande') : arte('elenco-plaza', true), color: v ? color(v.id) : color('elenco-plaza'), encuadre: '50% 40%',
       hebreo: s.parashot.map((x) => x.hebreo).join(' – '), titulo: s.parashot.map((x) => x.nombre).join(' y '), texto: `${fase === 'shabat' ? 'Shabat Shalom' : new Date().getDay() === 5 ? 'Esta noche empieza Shabat' : `La parashá de este Shabat, ${fechaLarga(s.fecha)}`}. ${p.resumen}`,
-      acciones: <>{v && <Link className="boton oro" to={rutaDe(v.parasha!, v)} viewTransition><Play size={20} fill="currentColor" />Ver episodio</Link>}<Link className={`boton ${v ? '' : 'oro'}`} to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />Leer la historia</Link>{new Date().getDay() === 5 ? <Link className="boton" to="/aprender/shabat" viewTransition><Printer size={20} />Hoja de Shabat</Link> : v && <BotonInfo id={v.id} />}</>,
+      acciones: fase === 'shabat' ? leer('Leer la parashá', true) : <>{v && <Link className="boton oro" to={rutaDe(v.parasha!, v)} viewTransition><Play size={20} fill="currentColor" />Ver episodio</Link>}{leer('Leer la historia', !v)}{new Date().getDay() === 5 ? <Link className="boton" to="/aprender/shabat" viewTransition><Printer size={20} />Hoja de Shabat</Link> : v && <BotonInfo id={v.id} />}</>,
     };
   }
   if (b.tipo === 'serie') {
@@ -101,6 +101,7 @@ function Semana({ titulo }: { titulo: string }) {
 
 /** Desde diez días antes y mientras dura, la fiesta se asoma al inicio con sus banderines, su video, su juego y su dibujo. */
 function Fiesta() {
+  const shabat = usarShabat() === 'shabat';
   const f = festejo(); if (!f) return null;
   const d = dibujo(f.id);
   const vs = publicados(videos).filter((v) => v.fiesta === f.id); const v = vs.find((x) => !x.corto) ?? vs[0];
@@ -109,7 +110,7 @@ function Fiesta() {
       <div className="banderines" aria-hidden />
       <img className="cartel" src={f.id === 'simjat-tora' ? arte('benny-avraham') : poster(f.id)} alt="" width="600" height="800" />
       <div><h2 id="t-festejo">{f.nombre}</h2><p className="cuando">{cuandoEs(f)}</p><p>{f.texto}</p>
-        <div className="acciones">{v && <Link className="boton oro" to={`/reproducir/${v.id}`} viewTransition><Play size={20} fill="currentColor" />Ver {v.titulo}</Link>}{f.juego && <Link className="boton" to={`/jugar/${f.juego}`} viewTransition><Gamepad2 size={20} />Jugar</Link>}{d && <Link className={v ? "boton" : "boton oro"} to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear</Link>}</div></div>
+        <div className="acciones">{v && <Link className="boton oro" to={`/reproducir/${v.id}`} viewTransition><Play size={20} fill="currentColor" />Ver {v.titulo}</Link>}{f.juego && <Link className="boton" to={`/jugar/${f.juego}`} viewTransition><Gamepad2 size={20} />Jugar</Link>}{d && !shabat && <Link className={v ? "boton" : "boton oro"} to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear</Link>}</div></div>
       {d && <img className="hojita" src={mini(d.id)} alt="" width="420" height="544" />}
     </section>
   );
@@ -145,7 +146,7 @@ export function Inicio() {
   if (!activo) return <Navigate to="/quien" replace />;
   return (
     <>
-      <Portada key={perfil.id} escenas={o.portada.map((b) => escena(b, fase)).filter((x): x is Escena => !!x)} />
+      <Portada key={`${perfil.id}${fase === 'shabat'}`} escenas={o.portada.filter((b) => fase !== 'shabat' || b.tipo === 'semana').map((b) => escena(b, fase)).filter((x): x is Escena => !!x)} />
       <Fiesta />
       {o.filas.map((b, i) => <Bloques key={i} b={b} />)}
     </>

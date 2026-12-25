@@ -7,3 +7,6 @@
 .portada .he:has(.velas) { display: flex; align-items: flex-end; gap: 14px; }
 @media (max-width: 760px) { .velas svg { height: 60px; } }
 @media (prefers-reduced-motion: reduce) { .velas .halo, .velas .llama { animation: none; } }
+/* Mientras dura Shabat no se ofrece imprimir. */
+html[data-shabat=shabat] :is(a[href$='.pdf'], .para-casa, .aviso-shabat > svg, .pie a[href='/aprender/imprimibles'], .tienda-pronto a[href='/aprender/imprimibles']) { display: none; }
+.descanso { color: var(--oro-1) !important; font-weight: 600; }

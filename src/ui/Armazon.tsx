@@ -5,6 +5,7 @@ import { amigo, serie } from '../lib/datos';
 import { esPeques, usePerfil } from '../lib/perfil';
 import { MasInfo } from './MasInfo';
 import { Pie } from './Pie';
+import { usarShabat } from '../lib/shabat';
 import { VistaPrevia } from './VistaPrevia';
 import { Avatar } from './Tarjetas';
 
@@ -27,6 +28,7 @@ const tituloDe = (ruta: string) => {
 export function Armazon() {
   const { pathname } = useLocation();
   const perfil = usePerfil();
+  const shabat = usarShabat();
   const [solida, setSolida] = useState(false);
   const main = useRef<HTMLElement>(null);
   const anterior = useRef(pathname);
@@ -36,6 +38,10 @@ export function Armazon() {
     f(); window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
+  useEffect(() => {
+    const h = document.documentElement; if (shabat) h.dataset.shabat = shabat; else delete h.dataset.shabat;
+    return () => { delete h.dataset.shabat; };
+  }, [shabat]);
   useEffect(() => {
     const t = tituloDe(pathname);
     if (t || pathname === '/') document.title = t ? `${t} | TKP+` : 'TKP+ | Torah Kids Puppets';

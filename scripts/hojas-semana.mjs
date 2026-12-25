@@ -1,4 +1,4 @@
-/* Hace el PDF completo de cada parashá (la hoja de la mesa y sus cuatro hojas) en public/imprimibles/semana, y también el de las que se leen juntas.
+/* Hace el PDF completo de cada parashá (la hoja de la mesa y todas sus hojas) en public/imprimibles/semana, y también el de las que se leen juntas.
    Uso: node scripts/hojas-semana.mjs [http://localhost:5201]   con el sitio construido y servido (npm run build && npx vite preview --port 5201).
    Hay que volver a correrlo si cambian los textos de una parashá o los PDF. Usa el Chrome o el Edge de la computadora. */
 import fs from 'node:fs/promises';
@@ -34,7 +34,6 @@ let total = 0;
 for (const ns of [...Array.from({ length: 54 }, (_, i) => [i + 1]), ...juntas]) {
   const f = await PDFDocument.create(); f.setTitle(`${ns.map((n) => dibujos[n - 1].nombre).join(' y ')}, hojas para imprimir | Torah Kids Puppets`); f.setLanguage('es');
   for (const n of ns) for (const de of [mesas[n], await fs.readFile(`public${dibujos[n - 1].pdf}`)]) { const o = await PDFDocument.load(de); (await f.copyPages(o, o.getPageIndices())).forEach((x) => f.addPage(x)); }
-  if (f.getPageCount() !== ns.length * 5) throw new Error(`${ns}: ${f.getPageCount()} páginas`);
   const s = await f.save(); total += s.length; await fs.writeFile(`${SALE}/${ns.map((n) => dibujos[n - 1].id).join('-')}.pdf`, s);
 }
 console.log(54 + juntas.length, 'PDF,', Math.round(total / 1048576), 'MB; juntas:', juntas.map((x) => x.join('-')).join(' '));

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import calendario from '../src/data/calendario.json';
-import { GRUPOS, dibujos, hoja, pdfSemana, pintarZona } from '../src/lib/colorear';
+import { GRUPOS, cuantasHojas, dibujos, hoja, hojasDe, pdfSemana, pintarZona } from '../src/lib/colorear';
 import { FIESTAS, amigos, parashot, videos } from '../src/lib/datos';
 import { TOTAL, cuantas, estampasDe } from '../src/lib/estampas';
 import { cuandoEs, festejo } from '../src/lib/festejo';
@@ -17,10 +17,11 @@ test('hay un dibujo por parashá, con sus archivos, en el orden de la Torá', ()
   for (const g of GRUPOS) assert.ok(fs.existsSync(`public/imprimibles/${g.cuaderno}.pdf`), g.cuaderno);
 });
 const LIBRO = [...new Set(parashot.map((p) => p.libro))];
-test('cada Shabat del calendario y cada parashá tienen su PDF completo: cinco hojas por parashá', async () => {
+test('cada Shabat del calendario y cada parashá tienen su PDF completo: la mesa y todas sus hojas', async () => {
   const todas = new Set([...dibujos.slice(0, 54).map((d) => String(d.n)), ...(calendario.semanas as (string | number)[][]).map((s) => s.slice(1).join('-'))]);
-  for (const x of todas) { const ns = x.split('-').map(Number); assert.equal((await PDFDocument.load(fs.readFileSync(`public${pdfSemana(ns)}`))).getPageCount(), ns.length * 5, x); }
-  for (const d of dibujos) for (const n of [1, 2, 3, 4] as const) assert.ok(fs.existsSync(`public${hoja(d.id, n)}`), `${d.id} ${n}`);
+  for (const x of todas) { const ns = x.split('-').map(Number); assert.equal((await PDFDocument.load(fs.readFileSync(`public${pdfSemana(ns)}`))).getPageCount(), cuantasHojas(ns), x); }
+  for (const d of dibujos) assert.equal((await PDFDocument.load(fs.readFileSync(`public${d.pdf}`))).getPageCount(), hojasDe(d.id).length, d.id);
+  for (const d of dibujos) for (const n of hojasDe(d.id)) assert.ok(fs.existsSync(`public${hoja(d.id, n)}`), `${d.id} ${n}`);
 });
 test('pintar llena solo la zona cerrada y nunca el margen', () => {
   // Un cuadro cerrado de 3 × 3 dentro de una hoja de 7 × 7.
