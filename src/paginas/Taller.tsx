@@ -1,4 +1,4 @@
-import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, Eraser, Grid3x3, Paintbrush, Printer, Undo2 } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { type Dibujo, GRUPOS, dibujo, dibujoDeParasha, dibujos, estampa, hoja, mini, pdfSemana, pintarZona } from '../lib/colorear';
@@ -19,8 +19,6 @@ function Papel({ d }: { d: Dibujo }) {
     </li>
   );
 }
-/** La hoja de la mesa y las cuatro de cada parashá. */
-const POR_PARASHA = 5;
 export function Imprimibles() {
   usarAmbiente('#2c5a78');
   const [q, setQ] = useSearchParams();
@@ -140,31 +138,47 @@ function Lienzo({ d, palabra }: { d: Dibujo; palabra: boolean }) {
 }
 
 /* ---------- La hoja de Shabat ---------- */
+const POR_PARASHA = 5;
 export function HojaShabat() {
   usarAmbiente('#6d4034');
+  const [q, setQ] = useSearchParams();
   const s = semana();
-  const p = s?.parashot[0] ?? parashot[0];
-  const nombres = (s?.parashot ?? [p]).map((x) => x.nombre).join(' y ');
-  const preguntas = p.preguntas.slice(0, 4);
+  // ?parasha=12 (o 22-23) abre las hojas de otra semana.
+  const pedidas = (q.get('parasha') ?? '').split('-').map((n) => parashot[Number(n) - 1]).filter(Boolean);
+  const ps = pedidas.length ? pedidas : s?.parashot ?? [parashot[0]];
+  const suya = !pedidas.length || q.get('parasha') === s?.parashot.map((p) => p.n).join('-');
+  const nombres = ps.map((x) => x.nombre).join(' y ');
   return (
     <div className="pagina infantil hoja-shabat">
-      <div className="cabeza"><h1>La hoja de Shabat</h1><p>Imprímela el viernes, antes de encender las velas. Trae esta hoja para la mesa y todas las de {nombres} para colorear y jugar.</p>
-        <div className="acciones"><a className="boton oro" href={pdfSemana((s?.parashot ?? [p]).map((x) => x.n))} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir la hoja</a></div></div>
-      <article className="impresa">
-        <header><img src="/media/logo.webp" alt="Torah Kids Puppets" width="640" height="572" /><div><h2>{nombres}</h2>{s && <p>Shabat {fechaLarga(s.fecha)}</p>}</div><span className="he" lang="he" dir="rtl">{(s?.parashot ?? [p]).map((x) => x.hebreo).join(' – ')}</span></header>
-        <section><h3>De qué trata</h3>{p.texto.slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}</section>
-        <div className="dos">
-          {preguntas.length > 0 && <section><h3>Para preguntar en la mesa</h3><ol>{preguntas.map((x) => <li key={x.p}>{x.p}</li>)}</ol></section>}
-          <div>
-            {p.palabra && <section><h3>Palabra de la semana</h3><p className="gran"><span className="he" lang="he" dir="rtl">{EN_HEBREO[p.palabra[0]]}</span><b>{p.palabra[0]}</b>, {p.palabra[1].charAt(0).toLowerCase() + p.palabra[1].slice(1)}</p></section>}
-            {p.actividad && <section><h3>Para hacer en familia</h3><p>{p.actividad}</p></section>}
-          </div>
-        </div>
-        {p.mensaje && <mark>{p.mensaje}</mark>}
-        {preguntas.length > 0 && <footer><b>Respuestas:</b> {preguntas.map((x, i) => `${i + 1}. ${x.o[x.r].replace(/\.$/, '')}`).join('; ')}.</footer>}
-      </article>
-      {(s?.parashot ?? [p]).map((x) => { const d = dibujoDeParasha(x.n); return <img key={x.n} className="impresa dibujo" src={hoja(d.id)} alt={`Dibujo para colorear de ${d.nombre}: ${d.escena}`} width="1224" height="1584" />; })}
+      <div className="cabeza"><h1>La hoja de Shabat</h1><p>{suya && s ? `Este Shabat, ${fechaLarga(s.fecha)}, leemos ${nombres}.` : `Las hojas de ${nombres}.`} Son {ps.length * POR_PARASHA} hojas: el resumen con preguntas para la mesa, la escena para colorear, el retrato con su palabra, unir y sopas de letras.</p>
+        <div className="acciones"><a className="boton oro" href={pdfSemana(ps.map((p) => p.n))} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir las {ps.length * POR_PARASHA} hojas</a>
+          <label className="otra">Otra parashá<select value={suya ? '' : ps[0].n} onChange={(e) => setQ(e.target.value ? { parasha: e.target.value } : {}, { replace: true, preventScrollReset: true })}><option value="">La de esta semana</option>{parashot.map((p) => <option key={p.n} value={p.n}>{p.nombre}</option>)}</select></label></div></div>
+      {ps.map((p) => { const d = dibujoDeParasha(p.n); return (
+        <Fragment key={p.n}>
+          <Mesa p={p} />
+          <img className="impresa dibujo" src={hoja(d.id)} alt={`Para colorear: ${d.escena}`} width="1224" height="1584" />
+          {([2, 3, 4] as const).map((n) => <img key={n} className="impresa dibujo" src={hoja(d.id, n)} alt={{ 2: `Retrato con la palabra de ${d.nombre}`, 3: 'Une el dibujo con su palabra', 4: 'Sopas de letras en español, inglés y hebreo' }[n]} width="1224" height="1584" />)}
+        </Fragment>); })}
     </div>
+  );
+}
+/** La hoja de la mesa: resumen, preguntas y palabra de la semana. */
+function Mesa({ p }: { p: (typeof parashot)[number] }) {
+  const preguntas = p.preguntas.slice(0, 4);
+  return (
+    <article className="impresa">
+      <header><img src="/media/logo.webp" alt="Torah Kids Puppets" width="640" height="572" /><div><h2>{p.nombre}</h2><p>Para la mesa de Shabat</p></div><span className="he" lang="he" dir="rtl">{p.hebreo}</span></header>
+      <section><h3>De qué trata</h3>{p.texto.slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}</section>
+      <div className="dos">
+        {preguntas.length > 0 && <section><h3>Para preguntar en la mesa</h3><ol>{preguntas.map((x) => <li key={x.p}>{x.p}</li>)}</ol></section>}
+        <div>
+          {p.palabra && <section><h3>Palabra de la semana</h3><p className="gran"><span className="he" lang="he" dir="rtl">{EN_HEBREO[p.palabra[0]]}</span><b>{p.palabra[0]}</b>, {p.palabra[1].charAt(0).toLowerCase() + p.palabra[1].slice(1)}</p></section>}
+          {p.actividad && <section><h3>Para hacer en familia</h3><p>{p.actividad}</p></section>}
+        </div>
+      </div>
+      {p.mensaje && <mark>{p.mensaje}</mark>}
+      {preguntas.length > 0 && <footer><b>Respuestas:</b> {preguntas.map((x, i) => `${i + 1}. ${x.o[x.r].replace(/\.$/, '')}`).join('; ')}.</footer>}
+    </article>
   );
 }
 

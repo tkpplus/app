@@ -46,6 +46,7 @@
 .impresa h3 { font-size: 1.25rem; margin-bottom: 6px; } .impresa section p + p { margin-top: .6em; } .impresa .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e-6); } .impresa .dos > div { display: grid; gap: var(--e-5); align-content: start; }
 .impresa ol { list-style: decimal; margin: 0; padding-left: 1.3em; display: grid; gap: 10px; } .impresa .gran .he { display: block; text-align: left; font-size: 2.5rem; font-weight: 700; line-height: 1.2; } .impresa mark { background: #fbe9b8; color: inherit; padding: 14px 18px; border-radius: 10px; font-size: 1.1875rem; font-weight: 600; } .impresa footer { font-size: .875rem; color: #55505e; }
 @media (max-width: 640px) { .impresa .dos { grid-template-columns: minmax(0, 1fr); } .impresa > header { flex-wrap: wrap; } .impresa > header img { width: 64px; } .impresa h2 { font-size: 1.625rem; } .impresa > header .he { width: 100%; text-align: right; } }
+.otra { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; } .otra select { min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--radio); background: var(--hueso-0); color: var(--tinta-0); font: inherit; }
 @media print {
   @page { size: auto; margin: 12mm; }
   /* La página no se imprime: ni el fondo oscuro, aunque el navegador tenga activados los gráficos de fondo. */
