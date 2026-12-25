@@ -14,7 +14,7 @@ export const GRUPOS = [
 export const mini = (id: string) => `/media/colorear/mini/${id}.webp`;
 /** Las cuatro hojas de cada fecha: 1 la escena, 2 el retrato, 3 unir y 4 las sopas de letras. */
 export const hoja = (id: string, n: 1 | 2 | 3 | 4 = 1) => `/media/colorear/hoja/${id}${n > 1 ? `-${n}` : ''}.png`;
-/** El PDF completo de una parashá, o de dos si se leen juntas: la hoja de la mesa y sus cuatro hojas. Se hicieron con scripts/hojas-semana.mjs, que está en la rama trabajo-2026-12-25. */
+/** El PDF completo de una parashá, o de dos si se leen juntas: la hoja de la mesa y sus cuatro hojas. Se hacen con scripts/hojas-semana.mjs. */
 export const pdfSemana = (ns: number[]) => `/imprimibles/semana/${ns.map((n) => dibujoDeParasha(n).id).join('-')}.pdf`;
 export const estampa = (id: string) => `/media/colorear/estampa/${id}.webp`;
 
