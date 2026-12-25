@@ -1,0 +1,9 @@
+/* De viernes a la salida de Shabat, la portada de la parashá enciende sus velas. */
+.velas { display: inline-flex; gap: 2px; pointer-events: none; } .velas svg { width: auto; height: 76px; overflow: visible; }
+.velas .halo { opacity: .4; animation: brillo 2.6s ease-in-out infinite; } .velas .llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama 2.6s ease-in-out infinite; }
+.velas svg + svg * { animation-delay: -1.1s; animation-duration: 3.1s; }
+@keyframes llama { 0%, 100% { transform: rotate(-2deg) scaleY(1); } 30% { transform: rotate(3deg) scaleY(1.08); } 62% { transform: rotate(-3deg) scaleY(.93); } }
+@keyframes brillo { 0%, 100% { opacity: .4; } 45% { opacity: .55; } 70% { opacity: .32; } }
+.portada .he:has(.velas) { display: flex; align-items: flex-end; gap: 14px; }
+@media (max-width: 760px) { .velas svg { height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .velas .halo, .velas .llama { animation: none; } }

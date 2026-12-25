@@ -8,6 +8,7 @@ import { dibujo, dibujoDeParasha, mini } from '../lib/colorear';
 import { cuandoEs, festejo } from '../lib/festejo';
 import { parashotCompletas, piezas, rutaDe } from '../lib/parasha';
 import { paraTi } from '../lib/parati';
+import { type Fase, usarShabat } from '../lib/shabat';
 import { usarInfo } from '../lib/info';
 import { Fila } from '../ui/Fila';
 import { TarjetaParasha } from '../ui/Parasha';
@@ -36,14 +37,14 @@ function BotonInfo({ id }: { id: string }) {
   return <button className="boton info" aria-haspopup="dialog" aria-label="Más información" onClick={() => abrir(id)}><Info size={20} /><span>Más información</span></button>;
 }
 
-function escena(b: Bloque): Escena | null {
+function escena(b: Bloque, fase: Fase | null): Escena | null {
   if (b.tipo === 'semana') {
     const s = semana(); if (!s) return null;
     const p = s.parashot[0];
     const v = s.episodio;
     return {
-      clave: 'semana', imagen: v ? imagenVideo(v, 'grande') : arte('elenco-plaza', true), color: v ? color(v.id) : color('elenco-plaza'), encuadre: '50% 40%',
-      hebreo: s.parashot.map((x) => x.hebreo).join(' – '), titulo: s.parashot.map((x) => x.nombre).join(' y '), texto: `${new Date().getDay() === 5 ? 'Esta noche empieza Shabat' : `La parashá de este Shabat, ${fechaLarga(s.fecha)}`}. ${p.resumen}`,
+      clave: 'semana', velas: fase === 'vispera' || fase === 'shabat', imagen: v ? imagenVideo(v, 'grande') : arte('elenco-plaza', true), color: v ? color(v.id) : color('elenco-plaza'), encuadre: '50% 40%',
+      hebreo: s.parashot.map((x) => x.hebreo).join(' – '), titulo: s.parashot.map((x) => x.nombre).join(' y '), texto: `${fase === 'shabat' ? 'Shabat Shalom' : new Date().getDay() === 5 ? 'Esta noche empieza Shabat' : `La parashá de este Shabat, ${fechaLarga(s.fecha)}`}. ${p.resumen}`,
       acciones: <>{v && <Link className="boton oro" to={rutaDe(v.parasha!, v)} viewTransition><Play size={20} fill="currentColor" />Ver episodio</Link>}<Link className={`boton ${v ? '' : 'oro'}`} to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />Leer la historia</Link>{new Date().getDay() === 5 ? <Link className="boton" to="/aprender/shabat" viewTransition><Printer size={20} />Hoja de Shabat</Link> : v && <BotonInfo id={v.id} />}</>,
     };
   }
@@ -139,11 +140,12 @@ export function Inicio() {
   const c = usarConfig();
   const { activo } = useEstado();
   const perfil = usePerfil();
+  const fase = usarShabat();
   const o = (esPeques(perfil) && c.peques) || c;
   if (!activo) return <Navigate to="/quien" replace />;
   return (
     <>
-      <Portada key={perfil.id} escenas={o.portada.map(escena).filter((x): x is Escena => !!x)} />
+      <Portada key={perfil.id} escenas={o.portada.map((b) => escena(b, fase)).filter((x): x is Escena => !!x)} />
       <Fiesta />
       {o.filas.map((b, i) => <Bloques key={i} b={b} />)}
     </>
