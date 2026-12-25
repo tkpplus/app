@@ -43,6 +43,7 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 | Trivia, berajot y letras | `src/data/trivia.json`, `berajot.ts`, `alefbet.ts` |
 | Amigos, juegos y fiestas | `src/lib/datos.ts` |
 | Imprimibles | PDF en `public/imprimibles` (cuatro hojas por fecha), lista en `src/data/colorear.json`. Con una versión nueva de los PDF: `scripts/imprimibles.mjs`. Las estampas del álbum: `scripts/colorear.mjs` y `scripts/estampas.mjs` |
+| Hojas de la semana | `scripts/hojas-semana.mjs` hace un PDF por parashá con la hoja de la mesa y sus cuatro hojas, en `public/imprimibles/semana`. Correrlo de nuevo si cambian los PDF o los textos de una parashá |
 | Unir y sopas de letras | Palabras y letras en `src/data/hojas.json` (salen de los mismos PDF); se juegan con `src/ui/Hojas.tsx` |
 | Modo Shabat | Horario en `src/lib/fase.ts` (`ANTES` y `DESPUES`, en minutos), aspecto en `src/estilos/shabat.css`. Para verlo cualquier día: `/?shabat=vispera`, `/?shabat=shabat` o `/?shabat=salida` |
 | Tienda | `src/data/tienda.json`: `titulo`, `texto`, `imagen`, `enlace`. Vacía avisa que los libros vienen en camino |

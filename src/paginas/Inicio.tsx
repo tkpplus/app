@@ -47,15 +47,15 @@ function escenaShabat(f: Fase): Escena | null {
   const s = semanaDe(f); if (!s) return null;
   const nombres = s.parashot.map((x) => x.nombre).join(' y ');
   const leer = (n: number, t: string, oro = true) => <Link className={`boton ${oro ? 'oro' : ''}`} to={`/aprender/parasha/${n}`} viewTransition><BookOpen size={20} />{t}</Link>;
-  const v = video('ndf9CmDBHWY')!;
   if (f === 'salida') {
     const p = s.parashot[0];
     return { clave: 'salida', imagen: arte('elenco-atardecer', true), color: color('elenco-atardecer'), encuadre: '50% 60%', hebreo: 'שבוע טוב', titulo: 'Shavua Tov', texto: `Que tengan una buena semana. La parashá que viene es ${p.nombre}. ${p.resumen}`, acciones: leer(p.n, `Leer ${p.nombre}`) };
   }
-  return { clave: 'shabat', imagen: imagenVideo(v, 'grande'), color: '#7a3d1c', encuadre: '82% 40%', velas: true, hebreo: 'שבת שלום', titulo: 'Shabat Shalom',
-    ...(f === 'vispera'
-      ? { texto: `Esta noche empieza Shabat. Leemos ${nombres}. Aún hay tiempo de imprimir la hoja para la mesa.`, acciones: <><Link className="boton oro" to="/aprender/shabat" viewTransition><Printer size={20} />Hoja de Shabat</Link><Link className="boton" to={`/reproducir/${v.id}`} viewTransition><Play size={20} fill="currentColor" />Ver {v.titulo}</Link></> }
-      : { texto: `De parte de los siete amigos, para tu casa. Esta semana leemos ${nombres}.`, acciones: leer(s.parashot[0].n, 'Leer la parashá') }) };
+  // La portada es la de la parashá de la semana, con su episodio; Shabat solo la viste.
+  const v = s.episodio;
+  return { clave: 'shabat', imagen: v ? imagenVideo(v, 'grande') : arte('elenco-plaza', true), color: '#7a3d1c', encuadre: '50% 40%', velas: true, hebreo: 'שבת שלום', titulo: `Shabat ${nombres}`,
+    texto: `${f === 'vispera' ? 'Esta noche empieza Shabat.' : 'Shabat Shalom de parte de los siete amigos.'} ${s.parashot[0].resumen}`,
+    acciones: f === 'shabat' ? leer(s.parashot[0].n, 'Leer la parashá') : <>{v && <Link className="boton oro" to={rutaDe(v.parasha!, v)} viewTransition><Play size={20} fill="currentColor" />Ver episodio</Link>}{leer(s.parashot[0].n, 'Leer la historia', !v)}<Link className="boton" to="/aprender/shabat" viewTransition><Printer size={20} />Imprimir las hojas</Link></> };
 }
 
 function escena(b: Bloque): Escena | null {
@@ -115,7 +115,7 @@ function Semana({ titulo }: { titulo: string }) {
       </div>
       {/* En Shabat no se invita a imprimir ni a colorear. */}
       {!shabat && <div className="para-casa">
-        <Link to="/aprender/shabat" viewTransition><Printer size={24} /><span><strong>La hoja de Shabat</strong>Para leer y platicar en la mesa, en papel</span></Link>
+        <Link to="/aprender/shabat" viewTransition><Printer size={24} /><span><strong>La hoja de Shabat</strong>El resumen, preguntas y todas las hojas de {p.nombre}</span></Link>
         <Link to={`/aprender/pintar/${dibujoDeParasha(p.n).id}`} viewTransition><Paintbrush size={24} /><span><strong>Colorea {p.nombre}</strong>{dibujoDeParasha(p.n).escena}</span></Link>
       </div>}
     </section>

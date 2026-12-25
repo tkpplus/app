@@ -16,7 +16,7 @@ for (const c of await fs.readdir(pdfs)) {
 for (let i = 0; i < ids.length; i += 6) await Promise.all(ids.slice(i, i + 6).map(async (id) => {
   const s = id.slice(3), p = (n) => path.join(paginas, `${id}-${n}.png`);
   await sharp(p(1)).resize(420).webp({ quality: 72 }).toFile(`${M}/mini/${s}.webp`);
-  for (const [n, t] of [[1, ''], [2, '-2']]) await sharp(p(n)).grayscale().png({ palette: true, colours: 8 }).toFile(`${M}/hoja/${s}${t}.png`);
+  for (const [n, t] of [[1, ''], [2, '-2'], [3, '-3'], [4, '-4']]) await sharp(p(n)).grayscale().png({ palette: true, colours: 8 }).toFile(`${M}/hoja/${s}${t}.png`);
 }));
 for (const f of await fs.readdir(objetos)) await sharp(path.join(objetos, f)).extract({ left: 6, top: 6, width: 260, height: 178 }).webp({ quality: 70 }).toFile(`${M}/objeto/${f.replace('png', 'webp')}`);
 console.log(ids.length, 'fechas');

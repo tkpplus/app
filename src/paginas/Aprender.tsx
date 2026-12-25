@@ -5,7 +5,7 @@ import { fechaHebrea } from '../lib/calendario';
 import { ALEF_BET } from '../data/alefbet';
 import { BERAJOT } from '../data/berajot';
 import { type Parasha, LIBROS, color, fechaLarga, parashot, proximasFiestas, publicados, retrato, semana, videos, videosDeParasha, arte, poster, EN_HEBREO } from '../lib/datos';
-import { dibujoDeParasha, estampa, mini } from '../lib/colorear';
+import { pdfSemana, dibujoDeParasha, estampa, mini } from '../lib/colorear';
 import { estampasDe } from '../lib/estampas';
 import { esPeques, ganarEstampa, usePerfil } from '../lib/perfil';
 import { CineParasha } from '../ui/Parasha';
@@ -129,7 +129,7 @@ function Hoja({ p }: { p: Parasha }) {
           <div aria-live="polite"><h2>{ganada ? '¡Esta estampa es tuya!' : 'Gana esta estampa'}</h2><p>{ganada ? 'Ya está pegada en tu álbum.' : 'Lee la historia, contesta el reto o mira un video hasta el final.'}</p>
             <div className="acciones">{!ganada && <button className="boton" onClick={() => ganarEstampa(p.n)}><Check size={20} />Ya la leí</button>}<Link className="boton" to="/mi-album" viewTransition>Ver mi álbum</Link></div></div></div>
         <div className="pastel durazno"><img className="hojita" src={mini(d.id)} alt="" loading="lazy" width="420" height="544" />
-          <div><h2>Colorea {p.nombre}</h2><p>{d.escena}</p><div className="acciones"><Link className="boton" to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><a className="boton" href={d.pdf} target="_blank" rel="noreferrer" aria-label={`Imprimir el dibujo de ${p.nombre}`}><Printer size={20} />Imprimir</a></div></div></div>
+          <div><h2>Colorea {p.nombre}</h2><p>{d.escena}</p><div className="acciones"><Link className="boton" to={`/aprender/pintar/${d.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><a className="boton" href={pdfSemana([p.n])} target="_blank" rel="noreferrer" aria-label={`Imprimir las 5 hojas de ${p.nombre}`}><Printer size={20} />Imprimir</a></div></div></div>
       </section>
       <nav className="vecinas" aria-label="Otras parashot">
         {ant ? <Link className="boton" to={`/aprender/parasha/${ant.n}`}><ArrowLeft size={20} />{ant.nombre}</Link> : <span />}
