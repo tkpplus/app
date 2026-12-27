@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Paintbrush, Play, Printer, Square, Volume
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { fechaHebrea } from '../lib/calendario';
 import { ALEF_BET } from '../data/alefbet';
-import { BERAJOT } from '../data/berajot';
+import { BERAJOT, fotoComida } from '../data/berajot';
 import { type Parasha, LIBROS, color, fechaLarga, parashot, proximasFiestas, publicados, retrato, semana, videos, videosDeParasha, arte, poster, EN_HEBREO } from '../lib/datos';
 import { cuantasHojas, pdfSemana, dibujoDeParasha, estampa, mini } from '../lib/colorear';
 import { estampasDe } from '../lib/estampas';
@@ -163,18 +163,20 @@ export function AlefBet() {
 export function Berajot() {
   const nav = useNavigate();
   const [i, setI] = useState(0);
+  const [comida, setComida] = useState(BERAJOT[0].comidas[0]);
   const b = BERAJOT[i];
   return (
     <div className="pagina">
-      <div className="cabeza"><h1>¿Qué vas a comer?</h1><p>Elige la comida y aparece su berajá.</p></div>
+      <div className="cabeza con-amigo"><div><h1>¿Qué vas a comer?</h1><p>Elige la comida y aparece su berajá.</p></div><img src={arte('aharon-sirve')} alt="Aharón, el chef, trae una charola con pan, fruta y galletas" width="900" height="1848" /></div>
       <div className="beraja">
         <div style={{ display: 'grid', gap: 22 }}>
           {BERAJOT.map((x, k) => (
             <section key={x.id} aria-label={x.para}><h2 style={{ fontSize: '1.125rem', marginBottom: 10 }}>{x.para}</h2>
-              <div className="fichas" style={{ marginBottom: 0 }}>{x.comidas.map((c) => <button key={c} className="ficha" aria-pressed={k === i} onClick={() => { setI(k); if (innerWidth < 900) document.getElementById('beraja')?.scrollIntoView({ block: 'center' }); }}>{c}</button>)}</div></section>
+              <div className="despensa">{x.comidas.map((c) => <button key={c} className="bocado" aria-pressed={c === comida} onClick={() => { setI(k); setComida(c); if (innerWidth < 900) document.getElementById('beraja')?.scrollIntoView({ block: 'center' }); }}><img src={fotoComida(c)} alt="" loading="lazy" width="320" height="320" /><span>{c}</span></button>)}</div></section>
           ))}
         </div>
         <article id="beraja" className="pergamino hoja" aria-live="polite" style={{ position: 'sticky', top: 96 }}>
+          <img key={comida} className="servida" src={fotoComida(comida)} alt={comida} width="320" height="320" />
           <h2>{b.nombre}</h2><p className="he" lang="he">{b.hebreo}</p><p style={{ fontSize: '1.1875rem', fontWeight: 600 }}>{b.fonetica}</p><p>{b.significado}</p>
           <button className="boton papel" style={{ justifySelf: 'start' }} onClick={() => nav('/jugar/que-beraja-digo?jugar=1')}>Practicar jugando</button>
         </article>

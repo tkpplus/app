@@ -7,7 +7,6 @@ import { esPeques, usePerfil } from '../lib/perfil';
 import tienda from '../data/tienda.json';
 import { usarShabat } from '../lib/shabat';
 import { Descanso } from '../ui/Descanso';
-import { TrasElCristal } from '../ui/EnProduccion';
 import { usarAmbiente } from '../ui/Portada';
 
 /* ---------- Nosotros ---------- */
@@ -88,7 +87,7 @@ export function Tienda() {
       <div className="tienda-pronto">
         <div><h1>Los libros vienen en camino</h1><p>Estamos preparando los primeros libros de Torah Kids Puppets. Se venderán en Amazon y aquí pondremos el enlace.</p>
           <div className="acciones"><Link className="boton oro" to="/aprender/imprimibles" viewTransition>Imprimir dibujos gratis</Link>{!peques && <a className="boton" href={REDES[1].a} target="_blank" rel="noreferrer">Enterarme en Instagram</a>}</div></div>
-        <TrasElCristal src={arte('patio', true)} />
+        <img className="suelto" src={arte('keter-libros')} alt="Keter abraza un libro junto a dos pilas de libros" width="1400" height="1218" />
       </div>
     </div>
   );

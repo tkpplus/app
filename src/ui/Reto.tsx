@@ -36,6 +36,7 @@ export function Reto({ preguntas, alTerminar, salir }: { preguntas: Pregunta[]; 
   return (
     <div className="trivia">
       <div className="progreso" role="progressbar" aria-label="Preguntas contestadas" aria-valuemin={0} aria-valuemax={lista.length} aria-valuenow={i}><i style={{ transform: `scaleX(${(i + (elegida !== null ? 1 : 0)) / lista.length})` }} /></div>
+      {q.img && <img key={q.img} className="servida" src={q.img} alt="" width="320" height="320" />}
       <h2 ref={titulo} tabIndex={-1} style={{ outline: 'none' }}>{q.p}</h2>
       <div className="opciones">
         {q.ops.map((o, n) => (

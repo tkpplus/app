@@ -13,3 +13,5 @@ export const BERAJOT: Beraja[] = [
   { id: 'shehakol', nombre: 'Shehakol', para: 'Para todo lo demás', hebreo: "בָּרוּךְ אַתָּה ה' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ",
     fonetica: 'Baruj Atá Adon-ai Elo-heinu Mélej Haolám Shehakól Nihiá Bidvaró.', significado: 'Bendito eres Tú Hashem, nuestro Dios, Rey del Universo, que todo fue hecho por Su palabra.', comidas: ['Agua', 'Leche', 'Carne', 'Huevo', 'Dulces', 'Queso'] },
 ];
+/** Cada comida tiene su foto en public/media/comida, con el nombre sin acentos ni espacios. */
+export const fotoComida = (c: string) => `/media/comida/${c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-')}.webp`;

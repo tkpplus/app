@@ -106,3 +106,16 @@
 @media (max-width: 900px) { .hoja-juego { width: 100%; } }
 @media (max-width: 560px) { .pagina.infantil .hoja-juego { padding: 20px 14px; } .parejas ul { grid-template-rows: repeat(5, 108px); } .parejas b { font-size: 1.5rem; } .parejas img { height: 74px; } }
 @media (prefers-reduced-motion: reduce) { .parejas [data-falla] { animation: none; } }
+
+/* Berajot: la comida de fieltro y los amigos recortados, sin marco */
+.con-amigo { grid-template-columns: minmax(0, 1fr) 164px; align-items: end; max-width: none; margin-bottom: var(--e-5); } .con-amigo > div { display: grid; gap: var(--e-3); align-self: center; } .con-amigo img, .suelto { width: 100%; height: auto; }
+.vacio .suelto { width: auto; max-width: 100%; height: min(46dvh, 400px); margin-top: -24px; }
+.despensa { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: var(--e-2); }
+.bocado { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px 10px; border-radius: 18px; font-weight: 500; line-height: 1.2; text-align: center; transition: background-color var(--rapido), color var(--rapido); }
+.bocado img { width: min(100%, 92px); height: auto; aspect-ratio: 1; transition: transform 320ms cubic-bezier(.3, 1.5, .5, 1); } .bocado:hover { background: rgb(255 255 255 / .1); } .bocado:hover img { transform: translateY(-4px) rotate(-3deg); }
+.bocado[aria-pressed=true] { background: var(--hueso-0); color: var(--tinta-0); }
+.servida { width: 176px; height: 176px; animation: servir 420ms cubic-bezier(.3, 1.4, .5, 1); } .trivia .servida { width: 150px; height: 150px; margin-bottom: -12px; } .partida .trivia .servida { width: clamp(84px, 20cqh, 150px); height: auto; }
+@container tablon (max-height: 480px) and (orientation: landscape) { .partida .trivia .servida { display: none; } }
+@keyframes servir { from { opacity: 0; transform: translateY(14px) scale(.86); } }
+@media (max-width: 700px) { .con-amigo { grid-template-columns: minmax(0, 1fr) 132px; gap: var(--e-3); } .despensa { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } .servida { width: 140px; height: 140px; } }
+@media (prefers-reduced-motion: reduce) { .servida { animation: none; } .bocado img { transition: none; } .bocado:hover img { transform: none; } }

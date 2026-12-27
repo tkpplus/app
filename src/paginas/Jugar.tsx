@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Gamepad2, Maximize, Minimize, RotateCcw, RotateCwSquare, X } from 'lucide-react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { BERAJOT } from '../data/berajot';
+import { BERAJOT, fotoComida } from '../data/berajot';
 import { type Juego, LIBROS, type Pregunta, amigos, arte, color, dePeques, enTaller, juego, juegos, parashot, retrato, trivia } from '../lib/datos';
 import { anotarRecord, esPeques, usePerfil } from '../lib/perfil';
 import { Fila } from '../ui/Fila';
@@ -186,7 +186,7 @@ function GranReto({ id }: { id: string }) {
 function QueBeraja({ id }: { id: string }) {
   const preguntas = useMemo<Pregunta[]>(() => barajar(BERAJOT.flatMap((b) => b.comidas.map((c) => ({ c, b })))).slice(0, 8).map(({ c, b }) => {
     const o = [b, ...barajar(BERAJOT.filter((x) => x !== b)).slice(0, 3)];
-    return { p: `Antes de comer o beber ${c.toLowerCase()}, ¿qué berajá decimos?`, o: o.map((x) => x.nombre), r: 0, e: `${b.nombre}: ${b.para.toLowerCase()}.` };
+    return { img: fotoComida(c), p: `Antes de comer o beber ${c.toLowerCase()}, ¿qué berajá decimos?`, o: o.map((x) => x.nombre), r: 0, e: `${b.nombre}: ${b.para.toLowerCase()}.` };
   }), []);
   return <div className="pieza reto"><Reto preguntas={preguntas} alTerminar={(n) => anotarRecord(id, n)} salir={<Link className="boton" to="/aprender/berajot">Repasar las berajot</Link>} /></div>;
 }

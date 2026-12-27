@@ -13,7 +13,7 @@ export interface Video {
   cc?: boolean;
 }
 export interface Serie { id: string; titulo: string; grupo: string; desc: string; n: number }
-export interface Pregunta { p: string; o: string[]; r: number; e?: string }
+export interface Pregunta { p: string; o: string[]; r: number; e?: string; /** Foto de lo que se pregunta. */ img?: string }
 export interface Parasha {
   n: number; nombre: string; hebreo: string; libro: string; resumen: string; texto: string[];
   mensaje: string; actividad: string | null; dato: string | null; preguntas: Pregunta[];
