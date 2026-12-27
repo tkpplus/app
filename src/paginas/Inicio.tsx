@@ -144,9 +144,12 @@ export function Inicio() {
   const fase = usarShabat();
   const o = (esPeques(perfil) && c.peques) || c;
   if (!activo) return <Navigate to="/quien" replace />;
+  // En Shabat la portada es solo la parashá, también en el inicio de peques, que no la trae entre las suyas. Si esa semana no hay, queda la de siempre.
+  const descanso = fase === 'shabat' ? escena({ tipo: 'semana' }, fase) : null;
+  const escenas = descanso ? [descanso] : o.portada.map((b) => escena(b, fase)).filter((x): x is Escena => !!x);
   return (
     <>
-      <Portada key={`${perfil.id}${fase === 'shabat'}`} escenas={o.portada.filter((b) => fase !== 'shabat' || b.tipo === 'semana').map((b) => escena(b, fase)).filter((x): x is Escena => !!x)} />
+      {escenas.length > 0 && <Portada key={`${perfil.id}${fase === 'shabat'}`} escenas={escenas} />}
       <Fiesta />
       {o.filas.map((b, i) => <Bloques key={i} b={b} />)}
     </>
