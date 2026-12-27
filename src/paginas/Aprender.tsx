@@ -76,12 +76,12 @@ export function Berajot() {
   const b = BERAJOT[i];
   return (
     <div className="pagina">
-      <div className="cabeza con-amigo"><div><h1>¿Qué vas a comer?</h1><p>Elige la comida y aparece su berajá.</p></div><img src={arte('aharon-sirve')} alt="Aharón, el chef, trae una charola con pan, fruta y galletas" width="900" height="1848" /></div>
+      <div className="cabeza con-amigo"><div><h1>¿Qué vas a comer?</h1><p>Elige la comida y aparece su berajá.</p></div><img fetchPriority="high" src={arte('aharon-sirve')} alt="Aharón, el chef, trae una charola con pan, fruta y galletas" width="900" height="1848" /></div>
       <div className="beraja">
         <div style={{ display: 'grid', gap: 22 }}>
           {BERAJOT.map((x, k) => (
             <section key={x.id} aria-label={x.para}><h2 style={{ fontSize: '1.125rem', marginBottom: 10 }}>{x.para}</h2>
-              <div className="despensa">{x.comidas.map((c) => <button key={c} className="bocado" aria-pressed={c === comida} onClick={() => { setI(k); setComida(c); if (innerWidth < 900) document.getElementById('beraja')?.scrollIntoView({ block: 'center' }); }}><img src={fotoComida(c)} alt="" loading="lazy" width="320" height="320" /><span>{c}</span></button>)}</div></section>
+              <div className="despensa">{x.comidas.map((c) => <button key={c} className="bocado" aria-pressed={c === comida} onClick={() => { setI(k); setComida(c); if (innerWidth < 900) document.getElementById('beraja')?.scrollIntoView({ block: 'center' }); }}><img src={fotoComida(c)} fetchPriority="low" decoding="async" alt="" loading="lazy" width="320" height="320" /><span>{c}</span></button>)}</div></section>
           ))}
         </div>
         <article id="beraja" className="pergamino hoja" aria-live="polite" style={{ position: 'sticky', top: 96 }}>
