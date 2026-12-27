@@ -52,3 +52,21 @@ export function conVista(html: string, v: Vista, sitio: string, foto: string) {
   return cambios.reduce((h, [r, x]) => { if (!r.test(h)) throw new Error(`index.html ya no trae ${r}`); return h.replace(r, (_, antes) => (typeof antes === 'string' ? antes + x : x)); }, html)
     .replace(/(<meta property="og:image" [^>]*>)/, '$1\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />');
 }
+
+/** La página (src/paginas) que atiende cada dirección. Si falta una, solo se pierde la ventaja de pedirla antes. */
+const PAGINAS: [RegExp, string][] = [
+  [/^\/(ver|serie\/.+)$/, 'Ver'], [/^\/(amigos(\/.+)?|quien|mi-lista|buscar)$/, 'Otros'], [/^\/cortos/, 'Cortos'], [/^\/jugar/, 'Jugar'], [/^\/reproducir\//, 'Reproducir'],
+  [/^\/aprender\/parasha\//, 'Lectura'], [/^\/aprender\/calendario$/, 'Calendario'], [/^\/aprender\/la-tora$/, 'LaTora'], [/^\/aprender\/shabat$/, 'HojaShabat'],
+  [/^\/(aprender\/(imprimibles|pintar\/.+)|mi-album)$/, 'Taller'], [/^\/aprender/, 'Aprender'], [/^\/(nosotros|contacto|privacidad|terminos|tienda)$/, 'Casa'],
+];
+export const paginaDe = (ruta: string) => PAGINAS.find(([r]) => r.test(ruta))?.[1];
+
+type Mapa = Record<string, { file: string; imports?: string[] }>;
+/** Pide desde el HTML el código de la página, en lugar de esperar a que arranque la plataforma para descubrirlo. */
+export function conCodigo(html: string, mapa: Mapa, pagina?: string) {
+  const van = new Set<string>();
+  const sumar = (k: string) => { const f = mapa[k]?.file; if (!f || van.has(f)) return; van.add(f); mapa[k].imports?.forEach(sumar); };
+  if (pagina) sumar(`src/paginas/${pagina}.tsx`);
+  const l = [...van].filter((f) => !html.includes(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`);
+  return html.replace('</head>', `${l.join('')}</head>`);
+}

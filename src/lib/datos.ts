@@ -1,7 +1,6 @@
 import videosJson from '../data/videos.json';
 import seriesJson from '../data/series.json';
 import parashotJson from '../data/parashot.json';
-import triviaJson from '../data/trivia.json';
 import calendario from '../data/calendario.json';
 import coloresJson from '../data/colores.json';
 
@@ -15,18 +14,14 @@ export interface Video {
 export interface Serie { id: string; titulo: string; grupo: string; desc: string; n: number }
 export interface Pregunta { p: string; o: string[]; r: number; e?: string; /** Foto de lo que se pregunta. */ img?: string }
 export interface Parasha {
-  n: number; nombre: string; hebreo: string; libro: string; resumen: string; texto: string[];
-  mensaje: string; actividad: string | null; dato: string | null; preguntas: Pregunta[];
-  /** Palabra clave de la parashá y lo que significa. */
-  palabra?: [string, string];
-  /** La historia entera, para quien quiere leer más. `texto` es la versión media y `resumen` la corta. */
-  completo: string[];
+  n: number; nombre: string; hebreo: string; libro: string; resumen: string;
+  /** Cuántas preguntas trae su reto. La historia y las preguntas están en lib/lecturas, que solo se baja al leerlas. */
+  retos: number;
 }
 
 export const videos = videosJson as Video[];
 export const series = seriesJson as Serie[];
 export const parashot = parashotJson as Parasha[];
-export const trivia = triviaJson as { tema: string; preguntas: Pregunta[] }[];
 const colores = coloresJson as Record<string, string>;
 
 export const LIBROS = [
@@ -182,14 +177,6 @@ export const ayudantes: Amigo[] = [
   { id: 'meri', nombre: 'Meri Muuu', papel: 'La vaca de Keter', tono: '#b8596b', bio: 'Lleva a Keter a cualquier lugar y todas las mañanas comparte su leche con los demás. También se asoma cuando se habla de comida kosher.' },
 ];
 export const amigo = (id?: string) => [...amigos, ...ayudantes].find((a) => a.id === id);
-/** La palabra de cada parashá, con letras hebreas. La clave es la transliteración de `palabra` en parashot.json. */
-export const EN_HEBREO: Record<string, string> = {
-  Bereshit: 'בראשית', Teivá: 'תיבה', Emuná: 'אמונה', 'Hajnasat Orjim': 'הכנסת אורחים', Jesed: 'חסד', Jésed: 'חסד', Bejorá: 'בכורה', Sulam: 'סולם', Israel: 'ישראל', Ketonet: 'כתונת',
-  Jalom: 'חלום', Slijá: 'סליחה', Jazak: 'חזק', Sneh: 'סנה', Makot: 'מכות', Jerut: 'חירות', Shirá: 'שירה', Torá: 'תורה', Tzedek: 'צדק', Tzédek: 'צדק', Mikdash: 'מקדש',
-  'Ner Tamid': 'נר תמיד', Shabat: 'שבת', Kavod: 'כבוד', Korbán: 'קרבן', 'Esh Tamid': 'אש תמיד', Kasher: 'כשר', 'Lashón Hará': 'לשון הרע', Teshuvá: 'תשובה', Kipur: 'כיפור',
-  Kadosh: 'קדוש', Moadim: 'מועדים', Shemitá: 'שמיטה', Berajá: 'ברכה', Midbar: 'מדבר', Shalom: 'שלום', Menorá: 'מנורה', Tzitzit: 'ציצית', Majlóket: 'מחלוקת', Jok: 'חוק',
-  Ohel: 'אוהל', Brit: 'ברית', Néder: 'נדר', Masá: 'מסע', Devarim: 'דברים', Ejad: 'אחד', Todá: 'תודה', Tzedaká: 'צדקה', Bikurim: 'ביכורים', Simjá: 'שמחה',
-};
 export const retrato = (id: string) => `/media/elenco/${id}.webp`;
 
 /* ---------- Juegos ---------- */

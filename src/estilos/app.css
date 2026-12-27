@@ -22,7 +22,7 @@ main:focus { outline: none; }
 
 /* ---------- Armazón ---------- */
 .app { min-height: 100dvh; background: linear-gradient(180deg, var(--ambiente), var(--fondo) min(92vh, 900px)); transition: --ambiente 900ms ease; }
-.app > main { min-height: 80dvh; display: flow-root; }
+.app > main { min-height: 80dvh; display: flow-root; } .pagina[aria-busy=true] { min-height: 130dvh; } /* mientras llega la página, el pie espera fuera de la vista y no salta */
 .pagina { padding: calc(var(--barra-alto) + var(--e-6)) var(--orilla) var(--e-8); }
 .cabeza { display: grid; gap: var(--e-3); max-width: 46rem; margin-bottom: var(--e-6); }
 .cabeza h1 { font-size: var(--t-2xl); }

@@ -204,8 +204,8 @@ function Sala({ v, n }: { v: Video; n: number }) {
         <div className="info">
           <div><p>{v.desc}</p>
             <div className="acciones">
-              {p && p.texto.length > 0 && <Link className="boton" to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />Leer {p.nombre}</Link>}
-              {p && p.preguntas.length > 0 && <Link className="boton" to={`/aprender/parasha/${p.n}#reto`} viewTransition><CircleHelp size={20} />Contestar el reto</Link>}
+              {p && <Link className="boton" to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />Leer {p.nombre}</Link>}
+              {p && p.retos > 0 && <Link className="boton" to={`/aprender/parasha/${p.n}#reto`} viewTransition><CircleHelp size={20} />Contestar el reto</Link>}
               <Guardar clave={`v:${v.id}`} titulo={v.titulo} texto />
               <MeGusta v={v} texto />
               {!peques && <a className="boton" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer"><ExternalLink size={20} />Ver en YouTube</a>}
@@ -283,7 +283,7 @@ function Final({ v, peques, sig, n, ruta, tope, seguir, repetir }: { v: Video; p
       {pregunta ? <p>Ya vieron varios seguidos. ¿Quieren otro?</p> : sig && !quieto && <p>Empieza en {seg} segundos</p>}
       <div className="acciones">
         {sig && <Link ref={boton} className="boton oro" to={ruta(sig)} replace onClick={() => { solos = 0; }}><Play size={20} fill="currentColor" />Ver ahora</Link>}
-        {p && p.preguntas.length > 0 && <Link className="boton" to={`/aprender/parasha/${p.n}#reto`} onClick={() => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }}><CircleHelp size={20} />Reto de {p.nombre}</Link>}
+        {p && p.retos > 0 && <Link className="boton" to={`/aprender/parasha/${p.n}#reto`} onClick={() => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }}><CircleHelp size={20} />Reto de {p.nombre}</Link>}
         {otra && <Link ref={boton} className="boton oro" to={rutaDe(otra.n, seguidos(otra.n)[0].v)} replace><Play size={20} fill="currentColor" />Empezar {otra.nombre}</Link>}
         <button className="boton" onClick={repetir}><RotateCcw size={20} />Verlo otra vez</button>
         {sig && !quieto && <button className="boton" onClick={() => setQuieto(true)}>Quedarme aquí</button>}

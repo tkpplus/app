@@ -75,3 +75,7 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 - **Letras de TKP+.** Son un solo archivo, `public/media/tkpplus.svg`, hecho con la tipografía Fredoka.
 - **Vistas al compartir.** Cada página tiene su título, texto y foto para WhatsApp y redes. La lista está en `src/lib/vistas.ts` y `scripts/vistas.ts` las genera en cada `npm run build` (1200 × 630, en `dist/media/compartir`). Un video, parashá o serie nueva sale solo; una sección nueva se agrega a `SECCIONES`.
 - **Dibujos coloreados.** Se guardan por perfil (`src/lib/pinturas.ts`) y se borran con él.
+
+## Imágenes ligeras
+
+Si cambias o agregas un retrato (`public/media/elenco`) o un cartel (`public/media/poster`), corre `node scripts/ligeras.mjs`: hace la versión que se baja en celular. Los textos largos de las parashot están en `src/data/lecturas.json` y solo se bajan al abrir una lectura.

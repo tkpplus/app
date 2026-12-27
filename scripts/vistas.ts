@@ -2,10 +2,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { type Vista, conVista, vistas } from '../src/lib/vistas';
+import { type Vista, conVista, conCodigo, paginaDe, vistas } from '../src/lib/vistas';
 
 const SITIO = 'https://tkpplus.vercel.app', W = 1200, H = 630;
 const base = fs.readFileSync('dist/index.html', 'utf8');
+const mapa = JSON.parse(fs.readFileSync('dist/.vite/manifest.json', 'utf8'));
+fs.rmSync('dist/.vite', { recursive: true });
 fs.mkdirSync('dist/media/compartir', { recursive: true });
 
 async function foto({ foto: f, entera }: Vista, a: string) {
@@ -25,7 +27,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     if (!hechas.has(a)) hechas.set(a, foto(v, a));
     await hechas.get(a);
     fs.mkdirSync(`dist${v.ruta}`, { recursive: true });
-    fs.writeFileSync(`dist${v.ruta}/index.html`, conVista(base, v, SITIO, a));
+    fs.writeFileSync(`dist${v.ruta}/index.html`, conCodigo(conVista(base, v, SITIO, a), mapa, paginaDe(v.ruta)));
   }
 }));
 console.log(`vistas: ${vistas.length} páginas, ${hechas.size} fotos`);

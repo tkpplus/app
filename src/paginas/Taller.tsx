@@ -1,8 +1,9 @@
-import { Fragment, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, Eraser, Grid3x3, Paintbrush, Printer, Undo2 } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { type Dibujo, GRUPOS, type Hoja, cuantasHojas, dibujo, dibujoDeParasha, dibujos, estampa, hoja, hojasDe, mini, pdfSemana, pintarZona } from '../lib/colorear';
-import { EN_HEBREO, LIBROS, amigos, fechaLarga, parashot, retrato, semana } from '../lib/datos';
+import { LIBROS, amigos, parashot, retrato, semana } from '../lib/datos';
+import { ligera } from '../lib/ligera';
 import { TOTAL, cuantas, estampasDe } from '../lib/estampas';
 import { usePerfil } from '../lib/perfil';
 import { clavePintura } from '../lib/pinturas';
@@ -22,7 +23,6 @@ function Papel({ d }: { d: Dibujo }) {
     </li>
   );
 }
-const DESCANSO = 'Shabat Shalom. En Shabat descansamos de imprimir; los botones vuelven cuando termine.';
 export function Imprimibles() {
   usarAmbiente('#2c5a78');
   const [q, setQ] = useSearchParams();
@@ -43,7 +43,7 @@ export function Imprimibles() {
         </div>
         <div className="hojas" aria-hidden><img src={hoja(hoy.id, 2)} alt="" width="1224" height="1584" /><img src={hoja(hoy.id)} alt="" width="1224" height="1584" /></div>
       </div>}
-      <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img src={retrato('yosef')} alt="" /><span><strong>La hoja de Shabat</strong>El resumen y las preguntas de {hoy.nombre} para la mesa, con todas sus hojas</span><Printer size={26} /></Link>
+      <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img {...ligera(retrato('yosef'))} alt="" /><span><strong>La hoja de Shabat</strong>El resumen y las preguntas de {hoy.nombre} para la mesa, con todas sus hojas</span><Printer size={26} /></Link>
       <div className="fichas" role="group" aria-label="Elegir dibujos">{GRUPOS.map((x) => <button key={x.g} className="ficha" aria-pressed={x.g === grupo.g} onClick={() => setQ({ de: String(x.g) }, { replace: true, preventScrollReset: true })}>{x.nombre}</button>)}</div>
       <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Las {l.reduce((a, d) => a + hojasDe(d.id).length, 0)} hojas en un PDF</a></div>
       <ul className="papeles" key={grupo.g}>{l.map((d) => <Papel key={d.id} d={d} />)}</ul>
@@ -143,50 +143,6 @@ function Lienzo({ d, n, perfil }: { d: Dibujo; n: Hoja; perfil: string }) {
   );
 }
 
-/* ---------- La hoja de Shabat ---------- */
-export function HojaShabat() {
-  usarAmbiente('#6d4034');
-  const [q, setQ] = useSearchParams();
-  const s = semana(), shabat = usarShabat() === 'shabat';
-  // ?parasha=12 (o 22-23) abre las hojas de otra semana.
-  const pedidas = (q.get('parasha') ?? '').split('-').map((n) => parashot[Number(n) - 1]).filter(Boolean);
-  const ps = pedidas.length ? pedidas : s?.parashot ?? [parashot[0]];
-  const suya = !pedidas.length || q.get('parasha') === s?.parashot.map((p) => p.n).join('-');
-  const nombres = ps.map((x) => x.nombre).join(' y '), cuantas = cuantasHojas(ps.map((p) => p.n));
-  return (
-    <div className="pagina infantil hoja-shabat">
-      <div className="cabeza"><h1>La hoja de Shabat</h1><p>{suya && s ? `Este Shabat, ${fechaLarga(s.fecha)}, leemos ${nombres}.` : `Las hojas de ${nombres}.`} Son {cuantas} hojas: el resumen con preguntas para la mesa, la escena para colorear, el retrato, la palabra en hebreo, unir y sopas de letras.</p>
-        {shabat && <p className="descanso">{DESCANSO}</p>}
-        <div className="acciones"><a className="boton oro" href={pdfSemana(ps.map((p) => p.n))} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir las {cuantas} hojas</a>
-          <label className="otra">Otra parashá<select value={suya ? '' : ps[0].n} onChange={(e) => setQ(e.target.value ? { parasha: e.target.value } : {}, { replace: true, preventScrollReset: true })}><option value="">La de esta semana</option>{parashot.map((p) => <option key={p.n} value={p.n}>{p.nombre}</option>)}</select></label></div></div>
-      {ps.map((p) => { const d = dibujoDeParasha(p.n); return (
-        <Fragment key={p.n}>
-          <Mesa p={p} />
-          {hojasDe(d.id).map((n) => <img key={n} className="impresa dibujo" src={hoja(d.id, n)} alt={{ 1: `Para colorear: ${d.escena}`, 5: `La palabra de ${d.nombre} con su dibujo`, 6: `Otra escena de ${d.nombre} para colorear`, 2: `Retrato con la palabra de ${d.nombre}`, 3: 'Une el dibujo con su palabra', 4: 'Sopas de letras en español, inglés y hebreo' }[n]} width="1224" height="1584" />)}
-        </Fragment>); })}
-    </div>
-  );
-}
-/** La hoja de la mesa: resumen, preguntas y palabra de la semana. */
-function Mesa({ p }: { p: (typeof parashot)[number] }) {
-  const preguntas = p.preguntas.slice(0, 4);
-  return (
-    <article className="impresa">
-      <header><img src="/media/logo.webp" alt="Torah Kids Puppets" width="640" height="572" /><div><h2>{p.nombre}</h2><p>Para la mesa de Shabat</p></div><span className="he" lang="he" dir="rtl">{p.hebreo}</span></header>
-      <section><h3>De qué trata</h3>{p.texto.slice(0, 3).map((t, i) => <p key={i}>{t}</p>)}</section>
-      <div className="dos">
-        {preguntas.length > 0 && <section><h3>Para preguntar en la mesa</h3><ol>{preguntas.map((x) => <li key={x.p}>{x.p}</li>)}</ol></section>}
-        <div>
-          {p.palabra && <section><h3>Palabra de la semana</h3><p className="gran"><span className="he" lang="he" dir="rtl">{EN_HEBREO[p.palabra[0]]}</span><b>{p.palabra[0]}</b>, {p.palabra[1].charAt(0).toLowerCase() + p.palabra[1].slice(1)}</p></section>}
-          {p.actividad && <section><h3>Para hacer en familia</h3><p>{p.actividad}</p></section>}
-        </div>
-      </div>
-      {p.mensaje && <mark>{p.mensaje}</mark>}
-      {preguntas.length > 0 && <footer><b>Respuestas:</b> {preguntas.map((x, i) => `${i + 1}. ${x.o[x.r].replace(/\.$/, '')}`).join('; ')}.</footer>}
-    </article>
-  );
-}
-
 /* ---------- El álbum ---------- */
 export function Album() {
   usarAmbiente('#4a3a78');
@@ -197,7 +153,7 @@ export function Album() {
     <div className="pagina infantil album">
       <div className="cabeza"><h1>Mi álbum</h1><p>{n === 0 ? 'Mira un episodio, lee una parashá o contesta su reto, y ganas la primera estampa.' : n === TOTAL ? '¡Lo llenaste! Ya tienes todas las estampas.' : `Ya tienes ${n} de ${TOTAL} estampas. Se ganan viendo episodios, leyendo la parashá o contestando su reto.`}</p>
         <div className="progreso" role="progressbar" aria-label="Estampas" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={n}><i style={{ transform: `scaleX(${n / TOTAL})` }} /></div></div>
-      <section><h2>Los amigos</h2><ul className="caras">{amigos.map((a) => <li key={a.id}><Link to={`/amigos/${a.id}`} viewTransition data-falta={!e.amigos.has(a.id) || undefined} style={tono(a.tono)} aria-label={`${a.nombre}${e.amigos.has(a.id) ? '' : ', todavía no la tienes'}`}><img src={retrato(a.id)} alt="" loading="lazy" /><strong>{a.nombre}</strong></Link></li>)}</ul></section>
+      <section><h2>Los amigos</h2><ul className="caras">{amigos.map((a) => <li key={a.id}><Link to={`/amigos/${a.id}`} viewTransition data-falta={!e.amigos.has(a.id) || undefined} style={tono(a.tono)} aria-label={`${a.nombre}${e.amigos.has(a.id) ? '' : ', todavía no la tienes'}`}><img {...ligera(retrato(a.id))} alt="" loading="lazy" /><strong>{a.nombre}</strong></Link></li>)}</ul></section>
       {LIBROS.map((l) => (
         <section key={l.id}><h2>{l.nombre}</h2>
           <ul className="estampas">{parashot.filter((x) => x.libro === l.id).map((x) => { const d = dibujoDeParasha(x.n), ya = e.parashot.has(x.n); return <li key={x.n}><Link to={`/aprender/parasha/${x.n}`} viewTransition data-falta={!ya || undefined} aria-label={`${x.nombre}${ya ? '' : ', todavía no la tienes'}`}><img src={estampa(d.id)} alt="" loading="lazy" width="440" height="378" /><strong>{x.nombre}</strong></Link></li>; })}</ul></section>

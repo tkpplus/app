@@ -1,3 +1,4 @@
+import { ligera } from '../lib/ligera';
 import { Link } from 'react-router-dom';
 import { PROYECTO, REDES } from '../lib/contacto';
 import { esPeques, usePerfil } from '../lib/perfil';
@@ -15,7 +16,7 @@ export function Pie() {
         </div>
         <nav aria-label="Pie de página"><ul>{(peques ? ENLACES : [...ENLACES, ['/tienda', 'Tienda']]).map(([a, t]) => <li key={a}><Link to={a} viewTransition>{t}</Link></li>)}</ul></nav>
         <div className="firma">
-          <img src="/media/logo.webp" alt="Torah Kids Puppets" loading="lazy" width="640" height="572" />
+          <img {...ligera('/media/logo.webp', 120)} alt="Torah Kids Puppets" loading="lazy" width="640" height="572" />
           <p>© {new Date().getFullYear()} Torah Kids Puppets. Todos los derechos reservados.</p>
           <ul>
             {!peques && REDES.map((r) => <li key={r.t}><a href={r.a} target="_blank" rel="noreferrer">{r.t}</a></li>)}

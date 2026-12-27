@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LIBROS, parashot, retrato } from '../lib/datos';
+import { ligera } from '../lib/ligera';
 
 const MITZVOT = [
   { t: 'Edut', s: 'Testimonios', p: 'Nos recuerdan algo que pasó. En Shabat recordamos que Hashem creó el mundo en seis días.' },
@@ -13,7 +14,7 @@ export function LaTora() {
       <div className="tora-cabeza">
         <div className="cabeza"><h1>¿Qué es la Torá?</h1>
           <p>Torá significa instrucción. Es el mensaje de Hashem para nosotros, escrito por Moshé palabra por palabra y letra por letra.</p></div>
-        <img src={retrato('yosef')} alt="Yosef" />
+        <img {...ligera(retrato('yosef'))} alt="Yosef" />
       </div>
       <h2 className="titulo">Los cinco libros</h2>
       <ol className="rollos">

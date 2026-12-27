@@ -3,6 +3,7 @@ import { Mail, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { REDES } from '../lib/contacto';
 import { amigo, arte, imagenSerie, retrato } from '../lib/datos';
+import { ligera } from '../lib/ligera';
 import { esPeques, usePerfil } from '../lib/perfil';
 import tienda from '../data/tienda.json';
 import { usarShabat } from '../lib/shabat';
@@ -36,7 +37,7 @@ export function Nosotros() {
           <p>Un espacio donde las historias acercan, conectan y dejan huella.</p>
           <div className="acciones"><Link className="boton oro" to="/ver" viewTransition><Play size={20} fill="currentColor" />Explorar TKP+</Link><Link className="boton" to="/amigos" viewTransition>Conocer a los amigos</Link></div>
         </div>
-        <ul className="funcion" aria-label="Los siete amigos">{ESCENA.map(([id, w, h], i) => <li key={id} style={{ '--i': Math.abs(i - 3), '--ancho': (w / h).toFixed(3) } as CSSProperties}><Link to={`/amigos/${id}`} viewTransition><img src={retrato(id)} alt="" width={w} height={h} /><span>{amigo(id)!.nombre}</span></Link></li>)}</ul>
+        <ul className="funcion" aria-label="Los siete amigos">{ESCENA.map(([id, w, h], i) => <li key={id} style={{ '--i': Math.abs(i - 3), '--ancho': (w / h).toFixed(3) } as CSSProperties}><Link to={`/amigos/${id}`} viewTransition><img {...ligera(retrato(id))} alt="" width={w} height={h} /><span>{amigo(id)!.nombre}</span></Link></li>)}</ul>
       </div>
       <section className="herencia">
         <h2>Nuestra herencia, cobrando vida</h2>
@@ -100,7 +101,7 @@ export function Contacto() {
     <div className="pagina">
       <div className="contacto">
         <div><h1>Contacto</h1><p>Escríbenos por nuestras redes con preguntas, ideas para un episodio, invitaciones a tu escuela o comunidad, o para contarnos qué amigo es el favorito de tu casa.</p></div>
-        <img src={retrato('ezra')} alt="Ezra, el policía, con el pulgar arriba" width="600" height="600" />
+        <img {...ligera(retrato('ezra'))} alt="Ezra, el policía, con el pulgar arriba" width="600" height="600" />
       </div>
       <ul className="redes">{REDES.map((r) => <li key={r.t}><a href={r.a} target="_blank" rel="noreferrer"><strong>{r.t}</strong><span>{r.q}</span></a></li>)}</ul>
     </div>

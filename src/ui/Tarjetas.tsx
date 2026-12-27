@@ -2,13 +2,14 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Check, Heart, Info, Play, Plus } from 'lucide-react';
 import { Link, useViewTransitionState } from 'react-router-dom';
 import { type Juego, type Serie, type Video, amigo, amigos, arte, color, colorSerie, duracion, imagenVideo, poster, posterConTitulo, retrato, serie as buscarSerie } from '../lib/datos';
+import { ligera } from '../lib/ligera';
 import { alternarGusta, alternarLista, usePerfil } from '../lib/perfil';
 import { usarInfo } from '../lib/info';
 
 export const tono = (c: string) => ({ '--tono': c }) as CSSProperties;
 
 export function Avatar({ id }: { id: string }) {
-  return <span className="avatar" style={tono(amigo(id)?.tono ?? '#444')}><img src={retrato(id)} alt="" /></span>;
+  return <span className="avatar" style={tono(amigo(id)?.tono ?? '#444')}><img {...ligera(retrato(id))} alt="" /></span>;
 }
 
 export function Guardar({ clave, titulo, texto }: { clave: string; titulo: string; texto?: boolean }) {
@@ -31,7 +32,7 @@ export function MeGusta({ v, texto }: { v: Video; texto?: boolean }) {
 /** La imagen tocada viaja hasta la pantalla siguiente (View Transitions). */
 export function Viajera({ a, src, alto = 360 }: { a: string; src: string; alto?: number }) {
   const va = useViewTransitionState(a);
-  return <img src={src} alt="" loading="lazy" decoding="async" width="640" height={alto} style={va ? { viewTransitionName: 'escena' } : undefined} />;
+  return <img {...ligera(src)} alt="" loading="lazy" decoding="async" width="640" height={alto} style={va ? { viewTransitionName: 'escena' } : undefined} />;
 }
 
 export function TarjetaVideo({ v, detalle, h = 'strong', a: destino }: { v: Video; detalle?: ReactNode; h?: 'strong'; a?: string }) {
@@ -41,7 +42,7 @@ export function TarjetaVideo({ v, detalle, h = 'strong', a: destino }: { v: Vide
   if (v.proximo) {
     return (
       <article className="tarjeta pronto">
-        <span className="marco" style={tono(amigo('avraham')!.tono)}><img src={retrato('avraham')} alt="" loading="lazy" /></span>
+        <span className="marco" style={tono(amigo('avraham')!.tono)}><img {...ligera(retrato('avraham'))} alt="" loading="lazy" /></span>
         <div className="pies"><T>{v.titulo}</T><small>Próximamente</small></div>
       </article>
     );
@@ -69,7 +70,7 @@ export function TarjetaSerie({ s }: { s: Serie }) {
   return (
     <article className="tarjeta serie" data-previa={`s:${s.id}`} style={tono(colorSerie(s.id))}>
       <Link to={a} viewTransition>
-        <span className="marco"><Viajera a={a} src={poster(s.id)} alto={853} />{!posterConTitulo(s.id) && <span className="rotulo" aria-hidden>{s.titulo}</span>}</span>
+        <span className="marco"><Viajera a={a} {...ligera(poster(s.id))} alto={853} />{!posterConTitulo(s.id) && <span className="rotulo" aria-hidden>{s.titulo}</span>}</span>
         <span className="pies"><strong>{s.titulo}</strong><small>{s.n === 1 ? '1 episodio' : `${s.n} episodios`}</small></span>
       </Link>
     </article>
@@ -80,7 +81,7 @@ export function TarjetaJuego({ j, grande }: { j: Juego; grande?: boolean }) {
   return (
     <article className="tarjeta juego" style={tono(color(j.imagen))}>
       <Link to={`/jugar/${j.id}`} viewTransition>
-        <span className="marco"><img src={j.tarjeta ? arte(j.tarjeta) : arte(j.imagen, grande)} alt="" loading="lazy" style={{ objectPosition: j.tarjeta ? undefined : j.encuadre }} /><span className="rotulo"><strong>{j.titulo}</strong><small>{j.genero}, desde {parseInt(j.edad)} años</small></span></span>
+        <span className="marco"><img {...ligera(j.tarjeta ? arte(j.tarjeta) : arte(j.imagen, grande), 400)} alt="" loading="lazy" style={{ objectPosition: j.tarjeta ? undefined : j.encuadre }} /><span className="rotulo"><strong>{j.titulo}</strong><small>{j.genero}, desde {parseInt(j.edad)} años</small></span></span>
       </Link>
     </article>
   );
@@ -90,7 +91,7 @@ export function TarjetaAmigo({ id }: { id: string }) {
   const m = amigo(id)!;
   return (
     <Link to={`/amigos/${id}`} viewTransition className="asoma" data-quien={id} style={tono(m.tono)}>
-      <span className="escena"><span className="telon" /><span className="ventana"><img src={retrato(id)} alt="" loading="lazy" /></span></span>
+      <span className="escena"><span className="telon" /><span className="ventana"><img {...ligera(retrato(id))} alt="" loading="lazy" /></span></span>
       <span className="nombre">{m.nombre}</span><small>{m.papel}</small>
     </Link>
   );

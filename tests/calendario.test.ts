@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { cuadricula, dia, fechaHebrea, letras, marcasDe } from '../src/lib/calendario';
 import { ayudantes, buscar, parashot, retrato } from '../src/lib/datos';
+import { lecturas } from '../src/lib/lecturas';
 
 const nombres = (a: number, m: number, d: number) => marcasDe(dia(a, m - 1, d)).map((x) => x.nombre);
 
@@ -31,12 +32,12 @@ test('cuadrícula: semanas completas de domingo a Shabat', () => {
 });
 test('lo rescatado del sitio anterior está completo', () => {
   for (const a of ayudantes) assert.ok(fs.existsSync('public' + retrato(a.id)), a.id);
-  assert.equal(parashot.filter((p) => p.palabra).length, 54);
+  assert.equal(lecturas.filter((p) => p.palabra).length, 54);
   assert.equal(buscar('calendario').paginas.length, 1); assert.equal(buscar('gamalin').amigos.length, 1);
 });
 test('las 54 parashot tienen lectura corta, para niños y completa, con preguntas, dato y enlace propio', () => {
   assert.equal(parashot.length, 54);
-  for (const p of parashot) {
+  for (const p of lecturas) { assert.equal(p.retos, p.preguntas.length, p.nombre);
     assert.ok(p.resumen && p.mensaje && p.dato && p.texto.length > 1 && p.completo.length > 2, p.nombre);
     const n = p.completo.join(' ').split(/\s+/).length; assert.ok(n > 120 && n < 320, `${p.nombre}: ${n} palabras`);
     assert.ok(p.preguntas.length >= 3, p.nombre);

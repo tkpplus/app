@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Gamepad2, Maximize, Minimize, RotateCcw, RotateCwSquare, X } from 'lucide-react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BERAJOT, fotoComida } from '../data/berajot';
-import { type Juego, LIBROS, type Pregunta, amigos, arte, color, dePeques, enTaller, juego, juegos, parashot, retrato, trivia } from '../lib/datos';
+import { type Juego, type Pregunta, amigos, arte, color, dePeques, enTaller, juego, juegos, retrato } from '../lib/datos';
+import { ligera } from '../lib/ligera';
 import { anotarRecord, esPeques, usePerfil } from '../lib/perfil';
 import { Fila } from '../ui/Fila';
 import { EnProduccion } from '../ui/EnProduccion';
@@ -10,6 +11,8 @@ import { usarAmbiente } from '../ui/Portada';
 import { Reto, barajar } from '../ui/Reto';
 import { Guardar, TarjetaJuego, tono } from '../ui/Tarjetas';
 import { NoEncontrado } from './NoEncontrado';
+
+const GranReto = lazy(() => import('./GranReto'));
 
 const FILTROS: [string, string, (j: Juego) => boolean][] = [
   ['', 'Todos', () => true],
@@ -125,7 +128,7 @@ function Partida({ j, cerrar }: { j: Juego; cerrar: () => void }) {
         </header>
         <div className="tablon" tabIndex={-1}>
           {j.url ? <iframe key={n} ref={marco} src={j.url} title={j.titulo} allow="fullscreen; autoplay; gamepad" onLoad={() => marco.current?.focus({ preventScroll: true })} />
-            : j.pieza === 'memoria' ? <Memoria key={n} id={j.id} /> : j.pieza === 'reto' ? <GranReto key={n} id={j.id} /> : <QueBeraja key={n} id={j.id} />}
+            : j.pieza === 'memoria' ? <Memoria key={n} id={j.id} /> : j.pieza === 'reto' ? <Suspense fallback={<div className="pieza reto" aria-busy="true" />}><GranReto key={n} id={j.id} /></Suspense> : <QueBeraja key={n} id={j.id} />}
         </div>
       </div></div></div>
     </dialog>
@@ -162,25 +165,12 @@ function Memoria({ id }: { id: string }) {
       <div className="tablero" style={{ '--cols': cols, '--prop': cols / Math.ceil((pares * 2) / cols), '--cols-m': movil, '--prop-m': movil / Math.ceil((pares * 2) / movil) } as React.CSSProperties}>
         {mazo.map((a, i) => {
           const par = hechas.includes(a.id); const ab = par || abiertas.includes(i);
-          return <button key={i} className={`naipe ${ab ? 'abierto' : ''} ${par ? 'par' : ''}`} style={tono(a.tono)} onClick={() => tocar(i)} aria-label={ab ? `Tarjeta ${i + 1}: ${a.nombre}` : `Tarjeta ${i + 1}, tapada`}><span><i className="dorso"><img src="/media/tkpplus.svg" alt="" /></i><i className="cara"><img src={retrato(a.id)} alt="" /></i></span></button>;
+          return <button key={i} className={`naipe ${ab ? 'abierto' : ''} ${par ? 'par' : ''}`} style={tono(a.tono)} onClick={() => tocar(i)} aria-label={ab ? `Tarjeta ${i + 1}: ${a.nombre}` : `Tarjeta ${i + 1}, tapada`}><span><i className="dorso"><img src="/media/tkpplus.svg" alt="" /></i><i className="cara"><img {...ligera(retrato(a.id))} alt="" /></i></span></button>;
         })}
       </div>
       <div className="marcador" aria-live="polite">{gano ? <><b>¡Encontraste a todos en {turnos} turnos!</b><button className="boton oro" onClick={() => setRonda(ronda + 1)}>Jugar otra vez</button></> : <><span>Parejas <b>{hechas.length} de {pares}</b></span><span>Turnos <b>{turnos}</b></span></>}</div>
     </div>
   );
-}
-
-function GranReto({ id }: { id: string }) {
-  const [tema, setTema] = useState<string | null>(null);
-  const temas = useMemo(() => [
-    ...trivia.map((t) => ({ t: t.tema === 'Parashá Semanal' ? 'La Torá' : t.tema, l: t.preguntas })),
-    ...LIBROS.map((b) => ({ t: `Libro de ${b.nombre}`, l: parashot.filter((p) => p.libro === b.id).flatMap((p) => p.preguntas) })),
-  ].filter((t) => t.l.length >= 5), []);
-  const preguntas = useMemo<Pregunta[]>(() => barajar(temas.find((t) => t.t === tema)?.l ?? []).slice(0, 10), [tema, temas]);
-  if (!tema) return (
-    <div className="pieza reto"><div className="trivia"><h2>¿De qué quieres que te pregunten?</h2><div className="opciones">{temas.map((t) => <button key={t.t} className="opcion" onClick={() => setTema(t.t)}>{t.t}</button>)}</div></div></div>
-  );
-  return <div className="pieza reto"><Reto preguntas={preguntas} alTerminar={(n) => anotarRecord(id, n)} salir={<button className="boton" onClick={() => setTema(null)}>Cambiar de tema</button>} /></div>;
 }
 
 function QueBeraja({ id }: { id: string }) {

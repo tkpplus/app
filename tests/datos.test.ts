@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FIESTAS, buscar, imagenSerie, imagenVideo, juegos, arte, parashot, proximasFiestas, publicados, retrato, amigos, semana, series, siguiente, trivia, video, videos, videosDe } from '../src/lib/datos';
+import { FIESTAS, buscar, imagenSerie, imagenVideo, juegos, arte, parashot, proximasFiestas, publicados, retrato, amigos, semana, series, siguiente, video, videos, videosDe } from '../src/lib/datos';
+import { lecturas, trivia } from '../src/lib/lecturas';
 
 const existe = (u: string) => assert.ok(fs.existsSync('public' + u), `falta ${u}`);
 
@@ -17,7 +18,7 @@ test('ids únicos y series con contenido', () => {
 });
 test('las 54 parashot y sus preguntas son válidas', () => {
   assert.equal(parashot.length, 54);
-  for (const q of [...parashot.flatMap((p) => p.preguntas), ...trivia.flatMap((t) => t.preguntas)]) assert.ok(q.r >= 0 && q.r < q.o.length, q.p);
+  for (const q of [...lecturas.flatMap((p) => p.preguntas), ...trivia.flatMap((t) => t.preguntas)]) assert.ok(q.r >= 0 && q.r < q.o.length, q.p);
 });
 test('semana: 23 dic 2026 es Vaiejí y el propio Shabat aún cuenta', () => {
   for (const d of [23, 26]) { const s = semana(new Date(2026, 11, d)); assert.equal(s?.fecha, '2026-12-26'); assert.equal(s?.parashot[0].nombre, 'Vaiejí'); assert.equal(s?.episodio?.id, 'WsR2TAyVZoY'); }

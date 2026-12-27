@@ -87,8 +87,8 @@ function Semana({ titulo }: { titulo: string }) {
           <h3>{p.nombre}</h3><p>{p.resumen}</p>
           <Link className="boton papel" to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />{piezas(p.n).length > 1 ? 'La parashá completa' : 'Leer la historia'}</Link>
         </div>
-        {p.preguntas.length > 0
-          ? <Link className="reto" to={`/aprender/parasha/${p.n}#reto`} viewTransition>Contesta {p.preguntas.length} preguntas de {p.nombre}<CircleHelp size={28} /></Link>
+        {p.retos > 0
+          ? <Link className="reto" to={`/aprender/parasha/${p.n}#reto`} viewTransition>Contesta {p.retos} preguntas de {p.nombre}<CircleHelp size={28} /></Link>
           : <Link className="reto" to="/jugar/reto-de-la-tora" viewTransition>Juega el reto de la Torá<Gamepad2 size={28} /></Link>}
       </div>
       <div className="para-casa">

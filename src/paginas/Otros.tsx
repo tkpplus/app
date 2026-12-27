@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Pencil, Plus, Search, Sticker } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { amigo, amigos, ayudantes, buscar, juego, publicados, retrato, serie, video, videos } from '../lib/datos';
+import { ligera } from '../lib/ligera';
 import { type Perfil, borrarPerfil, crearPerfil, editarPerfil, elegirPerfil, useEstado, usePerfil, esPeques } from '../lib/perfil';
 import { usarAmbiente } from '../ui/Portada';
 import { Avatar, TarjetaAmigo, TarjetaJuego, TarjetaSerie, TarjetaVideo, todosLosAmigos, tono } from '../ui/Tarjetas';
@@ -20,7 +21,7 @@ export function Quien() {
       <ul>
         {perfiles.map((p) => (
           <li key={p.id}><button className="asoma" data-quien={p.amigo} style={tono(amigo(p.amigo)?.tono ?? '#444')} onClick={() => { if (editando) setFicha(p); else { elegirPerfil(p.id); nav('/', { viewTransition: true }); } }}>
-            <span className="escena"><span className="telon" /><span className="ventana"><img src={retrato(p.amigo)} alt="" /></span></span>
+            <span className="escena"><span className="telon" /><span className="ventana"><img {...ligera(retrato(p.amigo))} alt="" /></span></span>
             <span className="nombre">{p.nombre}</span><small>{esPeques(p) ? 'Cuentos, juegos y amigos' : 'Todo TKP+'}</small></button></li>
         ))}
       </ul>
