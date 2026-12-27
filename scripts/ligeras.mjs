@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import sharp from 'sharp';
 
 const M = 'public/media', de = async (c, ancho) => (await fs.readdir(`${M}/${c}`)).filter((f) => !f.endsWith('.m.webp')).map((f) => [`${c}/${f}`, ancho]);
-const lista = [...await de('elenco', 400), ...await de('poster', 400), ['arte/juego-januca-c.webp', 560], ['arte/benny-descansa.webp', 800], ['logo.webp', 240]];
+const lista = [...await de('elenco', 400), ...await de('poster', 400), ...await de('comida', 220), ['arte/juego-januca-c.webp', 560], ['arte/benny-descansa.webp', 800], ['logo.webp', 240]];
 const anchos = {};
 for (const [f, m] of lista) {
   const { width } = await sharp(`${M}/${f}`).metadata();

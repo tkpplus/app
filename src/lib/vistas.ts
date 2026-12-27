@@ -61,12 +61,16 @@ const PAGINAS: [RegExp, string][] = [
 ];
 export const paginaDe = (ruta: string) => PAGINAS.find(([r]) => r.test(ruta))?.[1];
 
+/** La foto grande que abre una página, si siempre es la misma. */
+export const primeraFoto = (ruta: string) => (ruta === '/aprender/berajot' ? arte('aharon-sirve') : undefined);
+
 type Mapa = Record<string, { file: string; imports?: string[] }>;
 /** Pide desde el HTML el código de la página, en lugar de esperar a que arranque la plataforma para descubrirlo. */
-export function conCodigo(html: string, mapa: Mapa, pagina?: string) {
+export function conCodigo(html: string, mapa: Mapa, pagina?: string, foto?: string) {
   const van = new Set<string>();
   const sumar = (k: string) => { const f = mapa[k]?.file; if (!f || van.has(f)) return; van.add(f); mapa[k].imports?.forEach(sumar); };
   if (pagina) sumar(`src/paginas/${pagina}.tsx`);
   const l = [...van].filter((f) => !html.includes(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`);
+  if (foto) l.unshift(`<link rel="preload" as="image" fetchpriority="high" href="${foto}">`);
   return html.replace('</head>', `${l.join('')}</head>`);
 }

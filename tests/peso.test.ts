@@ -4,8 +4,8 @@ import test from 'node:test';
 import { ligera } from '../src/lib/ligera';
 import { conCodigo, paginaDe, vistas } from '../src/lib/vistas';
 
-test('cada retrato y cada cartel tiene su versión ligera al día', () => {
-  for (const c of ['elenco', 'poster']) for (const f of fs.readdirSync(`public/media/${c}`).filter((x) => !x.endsWith('.m.webp'))) {
+test('cada retrato, cartel y comida tiene su versión ligera al día', () => {
+  for (const c of ['elenco', 'poster', 'comida']) for (const f of fs.readdirSync(`public/media/${c}`).filter((x) => !x.endsWith('.m.webp'))) {
     const m = `public/media/${c}/${f.replace('.webp', '.m.webp')}`;
     assert.ok(ligera(`/media/${c}/${f}`).srcSet && fs.existsSync(m), `Falta ${m}: corre node scripts/ligeras.mjs`);
     assert.ok(fs.statSync(m).size < fs.statSync(`public/media/${c}/${f}`).size, m);

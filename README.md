@@ -78,4 +78,4 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 
 ## Imágenes ligeras
 
-Si cambias o agregas un retrato (`public/media/elenco`) o un cartel (`public/media/poster`), corre `node scripts/ligeras.mjs`: hace la versión que se baja en celular. Los textos largos de las parashot están en `src/data/lecturas.json` y solo se bajan al abrir una lectura.
+Si cambias o agregas un retrato (`public/media/elenco`), un cartel (`public/media/poster`) o una comida (`public/media/comida`), corre `node scripts/ligeras.mjs`: hace la versión que se baja en celular. Los textos largos de las parashot están en `src/data/lecturas.json` y solo se bajan al abrir una lectura.

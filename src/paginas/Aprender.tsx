@@ -81,7 +81,7 @@ export function Berajot() {
         <div style={{ display: 'grid', gap: 22 }}>
           {BERAJOT.map((x, k) => (
             <section key={x.id} aria-label={x.para}><h2 style={{ fontSize: '1.125rem', marginBottom: 10 }}>{x.para}</h2>
-              <div className="despensa">{x.comidas.map((c) => <button key={c} className="bocado" aria-pressed={c === comida} onClick={() => { setI(k); setComida(c); if (innerWidth < 900) document.getElementById('beraja')?.scrollIntoView({ block: 'center' }); }}><img src={fotoComida(c)} fetchPriority="low" decoding="async" alt="" loading="lazy" width="320" height="320" /><span>{c}</span></button>)}</div></section>
+              <div className="despensa">{x.comidas.map((c) => <button key={c} className="bocado" aria-pressed={c === comida} onClick={() => { setI(k); setComida(c); if (innerWidth < 900) document.getElementById('beraja')?.scrollIntoView({ block: 'center' }); }}><img {...ligera(fotoComida(c), 110)} fetchPriority="low" decoding="async" alt="" loading="lazy" width="320" height="320" /><span>{c}</span></button>)}</div></section>
           ))}
         </div>
         <article id="beraja" className="pergamino hoja" aria-live="polite" style={{ position: 'sticky', top: 96 }}>
