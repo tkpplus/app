@@ -9,4 +9,5 @@
 @media (prefers-reduced-motion: reduce) { .velas .halo, .velas .llama { animation: none; } }
 /* Mientras dura Shabat no se ofrece imprimir. */
 html[data-shabat=shabat] :is(a[href$='.pdf'], .para-casa, .aviso-shabat > svg, .pie a[href='/aprender/imprimibles'], .tienda-pronto a[href='/aprender/imprimibles']) { display: none; }
+.reposo { margin-bottom: var(--e-6); } .reposo > img { width: 100%; height: auto; padding: 0 2%; background: radial-gradient(50% 46% at 50% 58%, rgb(245 196 99 / .2), transparent); } .tienda-pronto.reposo .descanso { margin-bottom: 0; } .reposo .descanso + p { margin-top: var(--e-2); }
 .descanso { color: var(--oro-1) !important; font-weight: 600; }

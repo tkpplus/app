@@ -10,6 +10,7 @@ import { Letras, Unir } from '../ui/Hojas';
 import { usarAmbiente } from '../ui/Portada';
 import { tono } from '../ui/Tarjetas';
 import { NoEncontrado } from './NoEncontrado';
+import { Descanso } from '../ui/Descanso';
 
 /* ---------- Para imprimir ---------- */
 function Papel({ d }: { d: Dibujo }) {
@@ -33,15 +34,14 @@ export function Imprimibles() {
   const shabat = usarShabat() === 'shabat';
   return (
     <div className="pagina infantil">
-      <div className="mesa-papel">
+      {shabat ? <Descanso titulo="Hoy la impresora descansa">Benny cambió la impresora por un buen libro. Los dibujos para imprimir vuelven cuando termine Shabat.</Descanso> : <div className="mesa-papel">
         <div>
           <h1>Para imprimir y colorear</h1>
-          {shabat && <p className="descanso">{DESCANSO}</p>}
           <p>El dibujo de {hoy.nombre} es el de este Shabat. Cada fecha trae al menos cinco hojas: la escena, un retrato, la palabra en hebreo, un juego de unir y sopas de letras. Las respuestas van al final del PDF de cada grupo.</p>
           <div className="acciones"><Link className="boton oro" to={`/aprender/pintar/${hoy.id}`} viewTransition><Paintbrush size={20} />Colorear aquí</Link><Link className="boton" to={`/aprender/pintar/${hoy.id}?hoja=letras`} viewTransition><Grid3x3 size={20} />Sopa de letras</Link><a className="boton" href={pdfSemana(ns)} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir las {cuantasHojas(ns)} hojas</a></div>
         </div>
         <div className="hojas" aria-hidden><img src={hoja(hoy.id, 2)} alt="" width="1224" height="1584" /><img src={hoja(hoy.id)} alt="" width="1224" height="1584" /></div>
-      </div>
+      </div>}
       <Link className="pergamino aviso-shabat" to="/aprender/shabat" viewTransition><img src={retrato('yosef')} alt="" /><span><strong>La hoja de Shabat</strong>El resumen y las preguntas de {hoy.nombre} para la mesa, con todas sus hojas</span><Printer size={26} /></Link>
       <div className="fichas" role="group" aria-label="Elegir dibujos">{GRUPOS.map((x) => <button key={x.g} className="ficha" aria-pressed={x.g === grupo.g} onClick={() => setQ({ de: String(x.g) }, { replace: true, preventScrollReset: true })}>{x.nombre}</button>)}</div>
       <div className="de-grupo"><h2>{grupo.nombre}</h2><a className="boton" href={`/imprimibles/${grupo.cuaderno}.pdf`} target="_blank" rel="noreferrer"><Download size={20} />Las {l.reduce((a, d) => a + hojasDe(d.id).length, 0)} hojas en un PDF</a></div>

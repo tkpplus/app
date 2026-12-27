@@ -5,6 +5,8 @@ import { REDES } from '../lib/contacto';
 import { amigo, arte, imagenSerie, retrato } from '../lib/datos';
 import { esPeques, usePerfil } from '../lib/perfil';
 import tienda from '../data/tienda.json';
+import { usarShabat } from '../lib/shabat';
+import { Descanso } from '../ui/Descanso';
 import { TrasElCristal } from '../ui/EnProduccion';
 import { usarAmbiente } from '../ui/Portada';
 
@@ -75,7 +77,8 @@ interface Libro { titulo: string; texto: string; imagen: string; enlace: string 
 export function Tienda() {
   usarAmbiente('#5a3a22');
   const peques = esPeques(usePerfil());
-  const libros = tienda as Libro[];
+  const libros = tienda as Libro[], shabat = usarShabat() === 'shabat';
+  if (shabat) return <div className="pagina"><Descanso titulo="La tienda está cerrada por Shabat">Benny se quedó leyendo en su puff. Volvemos a abrir cuando termine Shabat.</Descanso></div>;
   if (libros.length) return (
     <div className="pagina"><div className="cabeza"><h1>Tienda</h1><p>Los libros se compran en Amazon, que se encarga del pago y del envío.</p></div>
       <ul className="libros">{libros.map((l) => <li key={l.enlace}><img src={l.imagen} alt="" loading="lazy" /><h2>{l.titulo}</h2><p>{l.texto}</p>{!peques && <a className="boton oro" href={l.enlace} target="_blank" rel="noreferrer">Ver en Amazon</a>}</li>)}</ul></div>
