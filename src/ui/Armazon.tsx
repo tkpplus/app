@@ -22,7 +22,7 @@ const TITULOS: Record<string, string> = {
 };
 const tituloDe = (ruta: string) => {
   const [, grupo, id] = ruta.split('/');
-  return grupo === 'serie' ? serie(id)?.titulo : grupo === 'amigos' && id ? amigo(id)?.nombre : TITULOS[ruta];
+  return grupo === 'serie' ? serie(id)?.titulo : grupo === 'amigos' && id ? amigo(id)?.nombre : TITULOS[grupo === 'cortos' ? '/cortos' : ruta];
 };
 
 export function Armazon() {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BookOpen, Check, ChevronDown, ChevronUp, Play, Share2, Volume2, VolumeX } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { LIBROS, type Video, color, cortos, imagenVideo, parashot, videosDeParasha } from '../lib/datos';
 import { cambiarGustos, usarGustos } from '../lib/gustos';
 import { anotarAvance } from '../lib/perfil';
@@ -15,7 +15,8 @@ const CON_VIDEOS = TEMAS.filter(([id]) => !id || cortos.some((v) => libroDe(v) =
 export function Cortos() {
   const [q, setQ] = useSearchParams();
   const tema = q.get('tema') ?? '';
-  const pedido = q.get('v');
+  const deRuta = useParams().id;
+  const pedido = q.get('v') ?? deRuta;
   const lista = useMemo(() => {
     const l = cortos.filter((v) => !tema || libroDe(v) === tema);
     const n = l.findIndex((v) => v.id === pedido);
@@ -53,7 +54,7 @@ function Corto({ v, n, ultimo, activo, cerca, ir }: { v: Video; n: number; ultim
   const largo = p ? videosDeParasha(p.n).find((x) => !x.corto) : undefined;
   useEffect(() => { if (!copiado) return; const t = setTimeout(() => setCopiado(false), 2500); return () => clearTimeout(t); }, [copiado]);
   const compartir = async () => {
-    const url = `${location.origin}/cortos?v=${v.id}`;
+    const url = `${location.origin}/cortos/${v.id}`;
     try { if (navigator.share) await navigator.share({ title: `${v.titulo} | TKP+`, url }); else { await navigator.clipboard.writeText(url); setCopiado(true); } } catch { /* se canceló */ }
   };
   return (

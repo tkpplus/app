@@ -73,3 +73,5 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 - **Más información.** El botón de la «i» en cada video abre una ventana sobre la página. Tiene dirección propia (`?info=ID`), así que se puede compartir.
 - **Pósters.** Las series y fiestas usan `public/media/poster/ID.webp` (600 × 800). Para cambiar uno, se reemplaza ese archivo.
 - **Letras de TKP+.** Son un solo archivo, `public/media/tkpplus.svg`, hecho con la tipografía Fredoka.
+- **Vistas al compartir.** Cada página tiene su título, texto y foto para WhatsApp y redes. La lista está en `src/lib/vistas.ts` y `scripts/vistas.ts` las genera en cada `npm run build` (1200 × 630, en `dist/media/compartir`). Un video, parashá o serie nueva sale solo; una sección nueva se agrega a `SECCIONES`.
+- **Dibujos coloreados.** Se guardan por perfil (`src/lib/pinturas.ts`) y se borran con él.

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { borrarPinturas, mudarPinturas } from './pinturas';
 
 export interface Avance { t: number; d: number; cuando: number; visto: boolean }
 /** Peques: cuentos, juegos y amigos primero, lectura corta, descanso antes y sin enlaces que salgan de TKP+. */
@@ -16,8 +17,8 @@ export interface Perfil {
 interface Estado { perfiles: Perfil[]; activo: string | null }
 
 const CLAVE = 'tkp.plus.v1';
-const nuevo = (nombre: string, amigo: string, tipo: Tipo): Perfil => ({ tipo,
-  id: Math.random().toString(36).slice(2, 9), nombre, amigo, avance: {}, lista: [], records: {},
+const nuevo = (nombre: string, amigo: string, tipo: Tipo, id = Math.random().toString(36).slice(2, 9)): Perfil => ({ tipo,
+  id, nombre, amigo, avance: {}, lista: [], records: {},
 });
 
 function leer(): Estado {
@@ -25,10 +26,12 @@ function leer(): Estado {
     const e = JSON.parse(localStorage.getItem(CLAVE) ?? 'null');
     if (e && Array.isArray(e.perfiles) && e.perfiles.length) return e;
   } catch { /* datos dañados o almacenamiento bloqueado: se empieza de cero */ }
-  return { perfiles: [nuevo('Familia', 'yosef', 'familia'), nuevo('Peques', 'benny', 'peques')], activo: null };
+  // Con id fijo: hasta que se elige perfil no se guardan, y sus dibujos deben encontrarse en la siguiente visita.
+  return { perfiles: [nuevo('Familia', 'yosef', 'familia', 'familia'), nuevo('Peques', 'benny', 'peques', 'peques')], activo: null };
 }
 
 let estado = leer();
+try { mudarPinturas(localStorage, estado.perfiles.map((p) => p.id)); } catch { /* sin espacio o almacenamiento bloqueado */ }
 const oyentes = new Set<() => void>();
 function guardar(e: Estado) {
   estado = e;
@@ -60,6 +63,7 @@ export const editarPerfil = (id: string, c: Partial<Pick<Perfil, 'nombre' | 'ami
 export function borrarPerfil(id: string) {
   if (estado.perfiles.length < 2) return;
   guardar({ perfiles: estado.perfiles.filter((p) => p.id !== id), activo: estado.activo === id ? null : estado.activo });
+  try { borrarPinturas(localStorage, id); } catch { /* almacenamiento bloqueado */ }
 }
 
 export function alternarLista(clave: string) {

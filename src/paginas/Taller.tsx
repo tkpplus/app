@@ -5,6 +5,7 @@ import { type Dibujo, GRUPOS, type Hoja, cuantasHojas, dibujo, dibujoDeParasha, 
 import { EN_HEBREO, LIBROS, amigos, fechaLarga, parashot, retrato, semana } from '../lib/datos';
 import { TOTAL, cuantas, estampasDe } from '../lib/estampas';
 import { usePerfil } from '../lib/perfil';
+import { clavePintura } from '../lib/pinturas';
 import { usarShabat } from '../lib/shabat';
 import { Letras, Unir } from '../ui/Hojas';
 import { usarAmbiente } from '../ui/Portada';
@@ -57,12 +58,12 @@ const COLORES: [string, string][] = [
 ];
 const aNumero = (h: string) => (255 << 24 | parseInt(h.slice(5, 7), 16) << 16 | parseInt(h.slice(3, 5), 16) << 8 | parseInt(h.slice(1, 3), 16)) >>> 0;
 type Toque = [x: number, y: number, color: number];
-const claveDe = (id: string, n: Hoja) => `tkp.plus.pintura3.${id}${n > 1 ? `-${n}` : ''}`;
 const guardados = (k: string): Toque[] => { try { const l = JSON.parse(localStorage.getItem(k) ?? '[]'); return Array.isArray(l) ? l.filter((t) => Array.isArray(t) && t.length === 3 && t.every(Number.isInteger) && COLORES[t[2]]) : []; } catch { return []; } };
 
 export function Pintar() {
   usarAmbiente('#2c5a78');
   const d = dibujo(useParams().id);
+  const perfil = usePerfil().id;
   const nav = useNavigate();
   const [q, setQ] = useSearchParams();
   const suyas = HOJAS.filter(([, , n]) => d && hojasDe(d.id).includes(n));
@@ -75,13 +76,13 @@ export function Pintar() {
       <header><button className="icono" aria-label="Volver" onClick={() => (history.state?.idx ? nav(-1) : nav('/aprender/imprimibles'))}><ArrowLeft size={24} /></button><h1>{d.nombre}</h1>
         <div className="fichas" role="group" aria-label="Qué hoja">{suyas.map(([k, t]) => <button key={k} className="ficha" aria-pressed={k === cual} onClick={() => setQ(k === 'escena' ? {} : { hoja: k }, { replace: true, preventScrollReset: true })}>{t}</button>)}</div>
         {juego && <a className="boton" href={d.pdf} target="_blank" rel="noreferrer"><Printer size={20} />Imprimir las {hojasDe(d.id).length} hojas</a>}</header>
-      {cual === 'unir' ? <Unir key={d.id} d={d} /> : cual === 'letras' ? <Letras key={d.id} d={d} /> : <Lienzo key={`${d.id}${cual}`} d={d} n={num} />}
+      {cual === 'unir' ? <Unir key={d.id} d={d} /> : cual === 'letras' ? <Letras key={d.id} d={d} /> : <Lienzo key={`${perfil}${d.id}${cual}`} d={d} n={num} perfil={perfil} />}
     </div>
   );
 }
 const HOJAS = [['escena', 'La escena', 1], ['otra', 'Otra escena', 6], ['retrato', 'El retrato', 2], ['palabra', 'La palabra', 5], ['unir', 'Une', 3], ['letras', 'Sopa de letras', 4]] as const;
-function Lienzo({ d, n }: { d: Dibujo; n: Hoja }) {
-  const clave = claveDe(d.id, n);
+function Lienzo({ d, n, perfil }: { d: Dibujo; n: Hoja; perfil: string }) {
+  const clave = clavePintura(perfil, d.id, n);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const papel = useRef<{ raya: Uint8Array; capa: Uint32Array; w: number; h: number } | null>(null);
   const [toques, setToques] = useState<Toque[]>(() => guardados(clave));

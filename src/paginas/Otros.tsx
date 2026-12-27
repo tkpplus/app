@@ -51,7 +51,7 @@ function FichaPerfil({ p, solo, cerrar }: { p: Perfil | null; solo: boolean; cer
         <fieldset style={{ border: 0, padding: 0 }}><legend style={{ fontWeight: 500, marginBottom: 12 }}>Tu amigo</legend>
           <div className="elegir">{amigos.map((a) => <button type="button" key={a.id} aria-pressed={quien === a.id} aria-label={a.nombre} onClick={() => setQuien(a.id)}><Avatar id={a.id} /></button>)}</div></fieldset>
         <div className="acciones"><button className="boton oro" type="submit">Guardar</button><button className="boton" type="button" onClick={cerrar}>Cancelar</button>
-          {p && !solo && <button className="boton" type="button" onClick={() => { if (!seguro) { setSeguro(true); return; } borrarPerfil(p.id); cerrar(); }}>{seguro ? 'Sí, borrar con su progreso' : 'Borrar perfil'}</button>}</div>
+          {p && !solo && <button className="boton" type="button" onClick={() => { if (!seguro) { setSeguro(true); return; } borrarPerfil(p.id); cerrar(); }}>{seguro ? 'Sí, borrar con su progreso y sus dibujos' : 'Borrar perfil'}</button>}</div>
       </form>
     </dialog>
   );

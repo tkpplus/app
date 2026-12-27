@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node --import tsx scripts/vistas.ts",
     "preview": "vite preview",
-    "test": "node --import tsx --test tests/januca.test.ts tests/datos.test.ts tests/parasha.test.ts tests/sugerir.test.ts tests/calendario.test.ts tests/agregar.test.ts tests/casa.test.ts tests/taller.test.ts tests/shabat.test.ts",
+    "test": "node --import tsx --test tests/januca.test.ts tests/datos.test.ts tests/parasha.test.ts tests/sugerir.test.ts tests/calendario.test.ts tests/agregar.test.ts tests/casa.test.ts tests/taller.test.ts tests/shabat.test.ts tests/vistas.test.ts",
     "video": "node scripts/agregar-video.mjs"
   },
   "dependencies": {

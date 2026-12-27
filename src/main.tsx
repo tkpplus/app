@@ -50,6 +50,7 @@ const rutas = createBrowserRouter([{ errorElement: <Tropiezo />, children: [
       { path: '/amigos', element: perezoso(deOtros, 'Amigos') },
       { path: '/amigos/:id', element: perezoso(deOtros, 'FichaAmigo') },
       { path: '/cortos', element: perezoso(() => import('./paginas/Cortos'), 'Cortos') },
+      { path: '/cortos/:id', element: perezoso(() => import('./paginas/Cortos'), 'Cortos') },
       { path: '/jugar', element: perezoso(deJugar, 'Jugar') },
       { path: '/jugar/:id', element: perezoso(deJugar, 'FichaJuego') },
       { path: '/aprender', element: perezoso(deAprender, 'Aprender') },
