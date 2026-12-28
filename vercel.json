@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm test && npm run build",
   "outputDirectory": "dist",
   "rewrites": [{ "source": "/((?!juegos/|media/|fuentes/|assets/|.*\\..*).*)", "destination": "/index.html" }],
   "headers": [

@@ -6,7 +6,8 @@ La plataforma de Torah Kids Puppets: ver, jugar y aprender en un solo lugar.
 
     npm install
     npm run dev       # desarrollo
-    npm test          # datos y motor del juego de Janucá
+    npm test          # pruebas; Vercel las corre antes de publicar y si fallan no publica
+    npm run revisar   # revisa los dos sitios ya publicados
     npm run build     # versión final en dist/
 
 `dist/` es un sitio estático. `vercel.json` ya redirige todas las rutas a `index.html`.
@@ -37,7 +38,7 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 | Portada y orden de las filas del inicio | `public/inicio.json` (sin recompilar). `peques` es el inicio de los perfiles para niños chicos |
 | Videos | `src/data/videos.json` y sus miniaturas en `public/media/video/<id>.webp`, `<id>-g.webp` (grande) y `<id>-v.webp` (cortos). `<id>-e.webp` es la escena sin letras de las portadas grandes: se elige con `--escena 1`, `2` o `3` al agregar un video, o en `scripts/escenas.json` y luego `node scripts/escenas.mjs <id>` |
 | Series | `src/data/series.json` |
-| Textos y preguntas de cada parashá | `src/data/parashot.json`: `resumen` (corta), `texto` (para niños) y `completo` (completa) |
+| Textos y preguntas de cada parashá | `src/data/parashot.json` tiene `resumen` (corta). Las lecturas para niños, las completas y las preguntas están en `src/data/lecturas.json` |
 | Animación de entrada | `src/ui/Entrada.tsx` |
 | Pie de página | `src/ui/Pie.tsx` |
 | Trivia, berajot y letras | `src/data/trivia.json`, `berajot.ts`, `alefbet.ts` |
@@ -79,3 +80,7 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 ## Imágenes ligeras
 
 Si cambias o agregas un retrato (`public/media/elenco`), un cartel (`public/media/poster`) o una comida (`public/media/comida`), corre `node scripts/ligeras.mjs`: hace la versión que se baja en celular. Los textos largos de las parashot están en `src/data/lecturas.json` y solo se bajan al abrir una lectura.
+
+## Revisión semanal
+
+Cada domingo GitHub corre `npm run revisar`: páginas, fotos al compartir, videos de YouTube, PDF, enlaces del sitio del proyecto, direcciones viejas y cuánto le queda al calendario. Si algo falla manda un correo a quien publicó la revisión, y el informe queda en la pestaña Actions del repositorio. Ahí también se puede correr a mano. GitHub apaga estas revisiones si el repositorio pasa 60 días sin cambios; se encienden otra vez con un botón en esa misma pestaña.
