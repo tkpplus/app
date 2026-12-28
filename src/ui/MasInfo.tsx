@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { BookOpen, Captions, Play, X } from 'lucide-react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { type Video, FIESTAS, color, imagenVideo, minutos, parashot, publicados, serie, siguiente, video, videosDe } from '../lib/datos';
+import { type Video, FIESTAS, color, escena, minutos, parashot, publicados, serie, siguiente, video, videosDe } from '../lib/datos';
 import { esPeques, usePerfil } from '../lib/perfil';
 import { Guardar, MeGusta, Salen, TarjetaVideo, tono } from './Tarjetas';
 
@@ -44,6 +44,7 @@ function Ventana({ v }: { v: Video }) {
     else setQ((q) => { q.delete('info'); return q; }, { replace: true, preventScrollReset: true });
   };
   const cerrar = () => caja.current?.close();
+  const foto = escena(v);
 
   return (
     <dialog ref={caja} className="mas-info" tabIndex={-1} aria-labelledby="info-titulo" style={tono(color(v.id))} onClose={alCerrar}
@@ -51,7 +52,7 @@ function Ventana({ v }: { v: Video }) {
       <div className="hoja-info">
         <button className="icono cerrar" aria-label="Cerrar" onClick={cerrar}><X size={22} /></button>
         <div className="arriba">
-          <img src={imagenVideo(v, 'grande')} alt="" />
+          <img src={foto.src} alt="" style={{ objectPosition: `${foto.x} 25%` }} />
           <div>
             <h2 id="info-titulo">{v.titulo}</h2>
             {aMedias && <div className="llevas"><span className="avance"><i style={{ transform: `scaleX(${av.t / av.d})` }} /></span>Te faltan {minutos(Math.max(60, av.d - av.t))}</div>}

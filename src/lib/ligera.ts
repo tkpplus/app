@@ -10,4 +10,4 @@ export function ligera(src: string, pc = 300) {
   return { src, srcSet: `${src.replace('.webp', '.m.webp')} ${a[1]}w, ${src} ${a[0]}w`, sizes: `(max-width: 700px) ${Math.floor(a[1] / 3)}px, ${pc}px` };
 }
 /** Una foto de video grande: en celular basta la de tarjeta. */
-export const ancha = (src: string) => (src.endsWith('-g.webp') ? { src, srcSet: `${src.replace('-g.webp', '.webp')} 640w, ${src} 1280w`, sizes: '(max-width: 700px) 210px, 100vw' } : { src });
+export const ancha = (src: string) => (src.endsWith('-e.webp') ? { src, srcSet: `${src.replace('.webp', '.m.webp')} 640w, ${src} 1280w`, sizes: '(max-width: 700px) 210px, 100vw' } : src.endsWith('-g.webp') ? { src, srcSet: `${src.replace('-g.webp', '.webp')} 640w, ${src} 1280w`, sizes: '(max-width: 700px) 210px, 100vw' } : { src });

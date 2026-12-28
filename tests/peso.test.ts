@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { escena, escenaSerie, series, video } from '../src/lib/datos';
 import { ligera } from '../src/lib/ligera';
 import { conCodigo, paginaDe, vistas } from '../src/lib/vistas';
 
@@ -10,6 +11,13 @@ test('cada retrato, cartel y comida tiene su versión ligera al día', () => {
     assert.ok(ligera(`/media/${c}/${f}`).srcSet && fs.existsSync(m), `Falta ${m}: corre node scripts/ligeras.mjs`);
     assert.ok(fs.statSync(m).size < fs.statSync(`public/media/${c}/${f}`).size, m);
   }
+});
+
+test('cada escena limpia es de un episodio publicado y tiene sus dos tamaños', () => {
+  const ids = Object.keys(JSON.parse(fs.readFileSync('src/data/escenas.json', 'utf8')));
+  assert.ok(ids.length >= 52);
+  for (const id of ids) { const v = video(id); assert.ok(v && !v.corto && !v.proximo, id); const e = escena(v); assert.equal(e.src, `/media/video/${id}-e.webp`); for (const s of ['', '.m']) assert.ok(fs.existsSync(`public/media/video/${id}-e${s}.webp`), id); }
+  for (const s of series) assert.ok(fs.existsSync(`public${escenaSerie(s.id).src}`), s.id);
 });
 
 test('los textos largos no viajan con el inicio', () => {

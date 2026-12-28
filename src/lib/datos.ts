@@ -3,6 +3,7 @@ import seriesJson from '../data/series.json';
 import parashotJson from '../data/parashot.json';
 import calendario from '../data/calendario.json';
 import coloresJson from '../data/colores.json';
+import escenasJson from '../data/escenas.json';
 
 export interface Video {
   id: string; titulo: string; desc: string; seg: number; serie: string; otras: string[];
@@ -57,10 +58,11 @@ export function siguiente(v: Video): Video | undefined {
 }
 
 // Cuatro videos antiguos solo tienen miniatura chica en YouTube.
+const escenas = escenasJson as unknown as Record<string, [number, string]>;
 const SIN_HD = new Set(['--Z6J-rIgrk', '6YoVDp5Jeqs', 've0VT8f00fY', 'bUu2W_fGqo8']);
 
 /** Si hay foto grande y nítida para una portada. */
-export const tieneFoto = (v: Video) => !SIN_HD.has(v.id);
+export const tieneFoto = (v: Video) => v.id in escenas || !SIN_HD.has(v.id);
 
 /** El episodio de antes dentro de la misma serie. */
 export function anterior(v: Video): Video | undefined {
@@ -75,6 +77,18 @@ export function imagenVideo(v: Video, forma: 'tarjeta' | 'grande' | 'vertical' =
 }
 export const arte = (n: string, grande = false) => `/media/arte/${n}${grande ? '-g' : ''}.webp`;
 export const color = (clave: string) => colores[clave] ?? '#1e1b23';
+
+/** La foto para las portadas: una escena del video sin letras, porque ahí el título va escrito encima. En listas y tarjetas va la miniatura (imagenVideo).
+    `x` es dónde queda el personaje cuando la foto se recorta en celular. */
+export interface EscenaLimpia { src: string; x: string; color: string }
+export function escena(v: Video): EscenaLimpia {
+  const e = escenas[v.id];
+  return e ? { src: `/media/video/${v.id}-e.webp`, x: `${e[0]}%`, color: e[1] } : { src: imagenVideo(v, 'grande'), x: '50%', color: color(v.id) };
+}
+export function escenaSerie(id: string): EscenaLimpia {
+  const p = PORTADAS[id];
+  return p.startsWith('arte:') ? { src: arte(p.slice(5), true), x: '50%', color: color(p.slice(5)) } : escena(video(p)!);
+}
 
 const PORTADAS: Record<string, string> = {
   'relatos-avraham': '-pTIAA1UqLM', bereshit: 'sMd0opDs2Ss', shemot: 'arte:shemot', vaikra: 'NwwUrSSDRvQ', devarim: 'wTbLKrP-bGw',

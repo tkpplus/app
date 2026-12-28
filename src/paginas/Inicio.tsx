@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useState } from 'react';
 import { BookOpen, CircleHelp, Gamepad2, Info, Paintbrush, Play, Printer, Users } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
 import respaldo from '../../public/inicio.json';
-import { arte, color, colorSerie, cortos, dePeques, fechaLarga, imagenSerie, imagenVideo, juego, juegos, masVistos, poster, publicados, semana, serie, video, videos, videosDe } from '../lib/datos';
+import { arte, color, cortos, dePeques, fechaLarga, escena, escenaSerie, juego, juegos, masVistos, poster, publicados, semana, serie, video, videos, videosDe } from '../lib/datos';
 import { esPeques, useEstado, usePerfil } from '../lib/perfil';
 import { dibujo, dibujoDeParasha, mini } from '../lib/colorear';
 import { cuandoEs, festejo } from '../lib/festejo';
@@ -37,13 +37,13 @@ function BotonInfo({ id }: { id: string }) {
   return <button className="boton info" aria-haspopup="dialog" aria-label="Más información" onClick={() => abrir(id)}><Info size={20} /><span>Más información</span></button>;
 }
 
-function escena(b: Bloque, fase: Fase | null): Escena | null {
+function deBloque(b: Bloque, fase: Fase | null): Escena | null {
   if (b.tipo === 'semana') {
     const s = semana(); if (!s) return null;
     const p = s.parashot[0];
-    const v = s.episodio; const leer = (t: string, oro: boolean) => <Link className={`boton ${oro ? 'oro' : ''}`} to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />{t}</Link>;
+    const v = s.episodio, foto = v && escena(v); const leer = (t: string, oro: boolean) => <Link className={`boton ${oro ? 'oro' : ''}`} to={`/aprender/parasha/${p.n}`} viewTransition><BookOpen size={20} />{t}</Link>;
     return {
-      clave: 'semana', velas: fase === 'vispera' || fase === 'shabat', imagen: v ? imagenVideo(v, 'grande') : arte('elenco-plaza', true), color: v ? color(v.id) : color('elenco-plaza'), encuadre: '50% 40%',
+      clave: 'semana', velas: fase === 'vispera' || fase === 'shabat', imagen: foto?.src ?? arte('elenco-plaza', true), color: foto?.color ?? color('elenco-plaza'), encuadre: `${foto?.x ?? '50%'} 40%`,
       hebreo: s.parashot.map((x) => x.hebreo).join(' – '), titulo: s.parashot.map((x) => x.nombre).join(' y '), texto: `${fase === 'shabat' ? 'Shabat Shalom' : new Date().getDay() === 5 ? 'Esta noche empieza Shabat' : `La parashá de este Shabat, ${fechaLarga(s.fecha)}`}. ${p.resumen}`,
       acciones: fase === 'shabat' ? leer('Leer la parashá', true) : <>{v && <Link className="boton oro" to={rutaDe(v.parasha!, v)} viewTransition><Play size={20} fill="currentColor" />Ver episodio</Link>}{leer('Leer la historia', !v)}{new Date().getDay() === 5 ? <Link className="boton" to="/aprender/shabat" viewTransition><Printer size={20} />Hoja de Shabat</Link> : v && <BotonInfo id={v.id} />}</>,
     };
@@ -52,8 +52,9 @@ function escena(b: Bloque, fase: Fase | null): Escena | null {
     const s = serie(b.id); if (!s) return null;
     const primero = publicados(videosDe(s.id))[0];
     const v = b.imagen?.startsWith('video:') ? video(b.imagen.slice(6)) : undefined;
+    const foto = v ? escena(v) : escenaSerie(s.id);
     return {
-      clave: `s-${s.id}`, imagen: v ? imagenVideo(v, 'grande') : imagenSerie(s.id, true), color: v ? color(v.id) : colorSerie(s.id), titulo: s.titulo, texto: b.texto ?? s.desc,
+      clave: `s-${s.id}`, imagen: foto.src, color: foto.color, encuadre: `${foto.x} 30%`, titulo: s.titulo, texto: b.texto ?? s.desc,
       acciones: <><Link className="boton oro" to={`/reproducir/${primero.id}`} viewTransition><Play size={20} fill="currentColor" />Empezar</Link><Link className="boton" to={`/serie/${s.id}`} viewTransition><Info size={20} />Más información</Link></>,
     };
   }
@@ -78,7 +79,7 @@ function Semana({ titulo }: { titulo: string }) {
       <header><h2>{titulo}</h2><p>Shabat {fechaLarga(s.fecha)}</p></header>
       <div className="mesa">
         {v ? (
-          <Link className="cine" to={rutaDe(v.parasha!, v)} viewTransition style={tono(color(v.id))}><img src={imagenVideo(v, 'grande')} alt="" loading="lazy" /><span><i className="redondo"><Play size={24} fill="currentColor" /></i>Ver el episodio de {v.titulo}</span></Link>
+          <Link className="cine" to={rutaDe(v.parasha!, v)} viewTransition style={tono(color(v.id))}><img src={escena(v).src} alt="" loading="lazy" style={{ objectPosition: `${escena(v).x} 50%` }} /><span><i className="redondo"><Play size={24} fill="currentColor" /></i>Ver el episodio de {v.titulo}</span></Link>
         ) : (
           <Link className="cine" to="/amigos" viewTransition style={tono(color('estudio'))}><img src={arte('estudio', true)} alt="" loading="lazy" /><span>Estamos produciendo algo asombroso para ti. Mientras tanto, conoce a los amigos</span></Link>
         )}
@@ -145,8 +146,8 @@ export function Inicio() {
   const o = (esPeques(perfil) && c.peques) || c;
   if (!activo) return <Navigate to="/quien" replace />;
   // En Shabat la portada es solo la parashá, también en el inicio de peques, que no la trae entre las suyas. Si esa semana no hay, queda la de siempre.
-  const descanso = fase === 'shabat' ? escena({ tipo: 'semana' }, fase) : null;
-  const escenas = descanso ? [descanso] : o.portada.map((b) => escena(b, fase)).filter((x): x is Escena => !!x);
+  const descanso = fase === 'shabat' ? deBloque({ tipo: 'semana' }, fase) : null;
+  const escenas = descanso ? [descanso] : o.portada.map((b) => deBloque(b, fase)).filter((x): x is Escena => !!x);
   return (
     <>
       {escenas.length > 0 && <Portada key={`${perfil.id}${fase === 'shabat'}`} escenas={escenas} />}

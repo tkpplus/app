@@ -35,7 +35,7 @@ Solo acepta videos públicos u ocultos del canal de Torah Kids Puppets.
 | Quiero cambiar | Archivo |
 | --- | --- |
 | Portada y orden de las filas del inicio | `public/inicio.json` (sin recompilar). `peques` es el inicio de los perfiles para niños chicos |
-| Videos | `src/data/videos.json` y sus miniaturas en `public/media/video/<id>.webp`, `<id>-g.webp` (grande) y `<id>-v.webp` (cortos) |
+| Videos | `src/data/videos.json` y sus miniaturas en `public/media/video/<id>.webp`, `<id>-g.webp` (grande) y `<id>-v.webp` (cortos). `<id>-e.webp` es la escena sin letras de las portadas grandes: se elige con `--escena 1`, `2` o `3` al agregar un video, o en `scripts/escenas.json` y luego `node scripts/escenas.mjs <id>` |
 | Series | `src/data/series.json` |
 | Textos y preguntas de cada parashá | `src/data/parashot.json`: `resumen` (corta), `texto` (para niños) y `completo` (completa) |
 | Animación de entrada | `src/ui/Entrada.tsx` |

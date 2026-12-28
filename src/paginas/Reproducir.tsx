@@ -145,6 +145,7 @@ function Sala({ v, n }: { v: Video; n: number }) {
       </div>
       <div className={`cine ${conLista && g.lista && !g.cine ? 'con-lista' : ''}`}>
         <div className={`escenario ${v.corto ? 'vertical-v' : ''} ${quieta ? 'quieta' : ''}`} ref={escenario}>
+          <button className="salto-mandos" onClick={() => consola.current?.querySelector<HTMLElement>('.icono.grande')?.focus()}>Ir a los controles del video</button>
           <div className="pantalla">
             {(fase === 'cargando' || fase === 'error') && <img className="poster" src={imagenVideo(v, v.corto ? 'vertical' : 'grande')} alt="" />}
             <div ref={caja} title={v.titulo} />

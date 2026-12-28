@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Info, Play } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { LIBROS, type Serie as TipoSerie, caratula, color, colorSerie, cortos, imagenSerie, imagenVideo, masVistos, minutos, parashot, video, poster, proximasFiestas, publicados, semana, serie, series, videos, videosDe, videosDeParasha } from '../lib/datos';
+import { LIBROS, type Serie as TipoSerie, caratula, color, colorSerie, cortos, escenaSerie, imagenVideo, masVistos, minutos, parashot, video, poster, proximasFiestas, publicados, semana, serie, series, videos, videosDe, videosDeParasha } from '../lib/datos';
 import { paraTi, sugerir } from '../lib/parati';
 import { usePerfil } from '../lib/perfil';
 import { parashotCompletas } from '../lib/parasha';
@@ -133,6 +133,7 @@ function Serie({ id }: { id: string }) {
   const empezo = listos.some((v) => avance[v.id]);
   const vertical = listos.every((v) => v.corto);
   const abrirInfo = usarInfo();
+  const foto = escenaSerie(id);
   const total = Math.round(listos.reduce((t, v) => t + v.seg, 0) / 60);
   const dura = total < 60 ? `${total} minutos` : `${Math.floor(total / 60)} h ${total % 60} min`;
   const vistos = listos.filter((v) => avance[v.id]?.visto).length;
@@ -140,7 +141,7 @@ function Serie({ id }: { id: string }) {
   return (
     <>
       <div className="serie-cabeza">
-        <img src={imagenSerie(id, true)} alt="" />
+        <img src={foto.src} alt="" style={{ objectPosition: `${foto.x} 25%` }} />
         <div>
           <h1>{s.titulo}</h1><p>{s.desc}</p>
           <p className="cuenta"><strong>{s.n === 1 ? '1 episodio' : `${s.n} episodios`}</strong><span>{dura} en total</span>{vistos > 0 && <span>Has visto {vistos}</span>}</p>

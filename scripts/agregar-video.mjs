@@ -73,7 +73,7 @@ async function miniatura(id) {
   throw new Error('No se pudo descargar la miniatura.');
 }
 /** Color dominante oscurecido, para el ambiente de la pantalla. */
-async function tono(img) {
+export async function tono(img) {
   const px = await sharp(img).resize(48, 27, { fit: 'fill' }).removeAlpha().toColourspace('srgb').raw().toBuffer();
   const grupos = Array.from({ length: 12 }, () => [0, 0, 0, 0]);
   for (let i = 0; i < px.length; i += 3) {
@@ -124,6 +124,10 @@ async function main() {
     const seg = Number(o.segundos) || yt.seg;
     if (!seg) throw new Error('YouTube no dio la duración. Agrégala así: --segundos 312');
 
+    const n = corto ? 0 : Number(o.escena ?? (await pregunta('Escena sin letras para la portada: 1, 2 o 3, al 25, 50 o 75 % del video (o «no»)', 'no'))) || 0;
+    if (n && ![1, 2, 3].includes(n)) throw new Error('La escena es 1, 2 o 3.');
+    const x = Math.min(100, Math.max(0, Number(o.centro ?? 50) || 0)); // dónde está el personaje, de 0 (izquierda) a 100
+
     const v = { id, titulo, desc: desc ?? '', seg, serie, otras: previo?.otras ?? [], parasha, fiesta, corto, orden: previo?.orden ?? null, quien, vistas: 0, fecha: new Date().toLocaleDateString('sv'), proximo: false, ...(yt.cc ? { cc: true } : {}) };
     console.log('\n' + JSON.stringify(v, null, 1));
     if (o.simular) { console.log('\nSolo era una simulación: no se guardó nada.'); return; }
@@ -141,6 +145,8 @@ async function main() {
     if (corto) await sharp(vertical).resize(360, 640).webp({ quality: 80 }).toFile(path.join(media, `${id}-v.webp`));
     else await sharp(base).resize(1280, 720).webp({ quality: 80 }).toFile(path.join(media, `${id}-g.webp`));
     colores[id] = await tono(corto ? vertical : base);
+    // La portada grande lleva una escena sin letras: --escena 1, 2 o 3 (al 25, 50 o 75 % del video). Sin ella usa la miniatura.
+    const limpia = corto || !n ? null : await (await import('./escenas.mjs')).hacerEscena(raiz, id, { n, x });
 
     if (previo) videos[videos.indexOf(previo)] = v; else videos.push(v);
     const s = series.find((x) => x.id === serie);
@@ -148,6 +154,13 @@ async function main() {
     fs.writeFileSync(ruta('colores.json'), JSON.stringify(colores, null, 1).replace(/^ /gm, ''));
     fs.writeFileSync(ruta('series.json'), JSON.stringify(series, null, 1));
     fs.writeFileSync(ruta('videos.json'), JSON.stringify(videos, null, 1));
+    if (limpia) {
+      await limpia.guardar();
+      const f = path.join(raiz, 'scripts/escenas.json');
+      const l = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+      l[id] = { titulo, n, x };
+      fs.writeFileSync(f, `{\n${Object.entries(l).map(([k, e]) => ` ${JSON.stringify(k)}: ${JSON.stringify(e)}`).join(',\n')}\n}\n`);
+    }
     console.log(`\nListo: «${titulo}» ya está en TKP+.`);
   } finally { rl?.close(); }
 }
